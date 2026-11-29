@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code prompts tested: "100x faster" got 186x</title>
+<meta name="description" content="16 Claude Code runs on 4 slow functions. &quot;Make this 100x faster&quot; got 186x on the hard task, &quot;make this faster&quot; got 15x. When the bold prompt helps.">
+<link rel="canonical" href="https://tabishapps.com/blog/claude-code-prompts-100x-faster/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="&quot;Make this 100x faster&quot; vs &quot;make this faster&quot;: I tested both Claude Code prompts. On the hard task it was 186x vs 15x">
+<meta property="og:description" content="Same agent, same slow code, one phrase changed. 16 runs, hidden tests, real timings. When a bold number in your prompt pays off, and when it only buys complexity.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/claude-code-prompts-100x-faster/">
+<meta property="og:image" content="https://tabishapps.com/blog/claude-code-prompts-100x-faster/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/claude-code-prompts-100x-faster/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/claude-code-prompts-100x-faster/#article", "headline": "\"Make this 100x faster\" vs \"make this faster\": I tested both Claude Code prompts. On the hard task it was 186x", "description": "16 Claude Code runs on 4 slow functions. \"Make this 100x faster\" got 186x on the hard task, \"make this faster\" got 15x. When the bold prompt helps.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/claude-code-prompts-100x-faster/", "inLanguage": "en", "articleSection": "AI coding agents", "image": "https://tabishapps.com/blog/claude-code-prompts-100x-faster/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "\"Make this 100x faster\" vs \"make this faster\": I tested both Claude Code prompts", "item": "https://tabishapps.com/blog/claude-code-prompts-100x-faster/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do ambitious Claude Code prompts like \"make this 100x faster\" work?", "acceptedAnswer": {"@type": "Answer", "text": "Sometimes. In this test, \"make this 100x faster\" got a 186x average speedup on a hard edit-distance task, against 15x for \"make this faster\". On easy tasks both prompts wrote the same code. On code that was already decent, the bold prompt gained little and added a lot of code."}}, {"@type": "Question", "name": "What are good Claude Code prompts for code optimization?", "acceptedAnswer": {"@type": "Answer", "text": "Name a target, give the agent a benchmark and a correctness check it can run, and say which trade-offs are not allowed, such as new dependencies or extra processes. Use a bold target only when a much better algorithm is likely to exist."}}, {"@type": "Question", "name": "Does a bigger target make Claude Code use more tokens?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, when the target is hard to reach. On the hard task the 100x prompt used about 10% more tokens. On the CSV report it used about 30% more tokens and 3.5 times more time. On easy tasks the cost was the same."}}, {"@type": "Question", "name": "Did the agents cheat to reach 100x?", "acceptedAnswer": {"@type": "Answer", "text": "No. All 16 solutions passed hidden tests with new data and edge cases. When 100x was not possible, both agents said so plainly and reported what they did reach."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>AI coding agents</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>AI Lab</span><span>29 November 2026</span><span>7 min read</span></div>
+  <h1>"Make this 100x faster" vs "make this faster": I tested both Claude Code prompts. On the hard task it was 186x vs 15x</h1>
+  <ul class="summary">
+    <li><b>The test:</b> 4 slow Python functions. Fresh Claude Code agents got the same file and the same rules, with one phrase changed: "make this faster" or "make this 100x faster". 16 runs, checked with hidden tests.</li>
+    <li><b>The result:</b> on the hard task, the "100x" prompt got a 186x speedup on average. The plain prompt stopped at 15x. On easy tasks both prompts wrote the same code. On code that was already decent, "100x" bought only 3.3x vs 2.2x, with 3.5 times the wait and 2 to 4 times the code.</li>
+    <li><b>The advice:</b> put a bold number in your Claude Code prompts when you suspect a much better algorithm exists. When the code is near its limit, ask for a realistic target and review the extra complexity.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Bar chart of speedups, average of 2 runs. Fuzzy name match: 15x with make this faster, 186x with make this 100x faster. CSV sales report: 2.2x vs 3.3x. Remove duplicate emails and count primes: both prompts wrote the same fix, over 200x and over 700x. All 16 results passed hidden tests." width="1200" height="675">
+    <figcaption>Speedup over the original code, average of 2 runs per prompt, log scale. All 16 solutions passed hidden tests.</figcaption>
+  </figure>
+
+  <p class="lede">A post on X with about 20,000 likes said: "your prompts should feel a little delusional". The first example was "make this 100x faster". It is a fun idea. It is also easy to test, so I tested it.</p>
+
+  <p>Most guides to Claude Code prompts tell you to be specific and give the agent a way to check its work. Some blog posts say an ambitious target helps. I could not find anyone who put the same code in front of the same agent twice, changed only the target, and measured the result. That is what this article does.</p>
+
+  <h2>How I tested the "100x faster" prompt</h2>
+  <p>I wrote the rules before any run.</p>
+  <ul>
+    <li><b>The code:</b> 4 slow Python functions, standard library only. Each folder had the function in <code>solution.py</code> and a <code>check.py</code> the agent could run. It checks the answer on small inputs and prints the benchmark time.</li>
+    <li><b>The tasks:</b> remove duplicate customer emails (1.1 s before), count primes below 300,000 (0.59 s), find the closest name by edit distance for 100 queries against 1,500 names (5.3 s), and build a sales report from 200,000 CSV rows (0.58 s). The report code was already sensible: it used Python's own <code>csv</code> module.</li>
+    <li><b>The prompts:</b> word for word the same, except the first words. "Make this faster: &lt;file&gt;" or "Make this 100x faster: &lt;file&gt;". The rules that followed were the same: only edit <code>solution.py</code>, no installs, you may run <code>check.py</code>, reply in 3 lines.</li>
+    <li><b>The agents:</b> 16 fresh Claude Code subagents (general-purpose, Claude Opus 5.5), started from my own session. 4 tasks x 2 prompts x 2 runs. Each had its own folder and no memory of the others.</li>
+    <li><b>The scoring:</b> afterwards, one solution at a time, a hidden grader that the agents never saw. It uses new random data plus edge cases: empty input, tabs around emails, n = 0 to 5 and n = 2,000,000, ties, empty strings, and CSV fields with quoted commas. Speed is the median of 3 timed runs against the original code. I graded everything twice and kept the lower speedup.</li>
+  </ul>
+
+  <h2>Did "make this 100x faster" beat "make this faster"?</h2>
+  <p>On one task out of four, by a lot. Here is every run:</p>
+  <div class="table-scroll"><table>
+    <tr><th>Task</th><th>Prompt</th><th>Speedup (run 1 / run 2)</th><th>Tokens (avg)</th><th>Agent time (avg)</th><th>Lines of code</th></tr>
+    <tr><td>Fuzzy name match</td><td>faster</td><td>11.9x / 18.9x</td><td>58,977</td><td>43 s</td><td>63 / 65</td></tr>
+    <tr><td>Fuzzy name match</td><td><b>100x faster</b></td><td><b>155.5x / 217.2x</b></td><td>64,882</td><td>96 s</td><td>108 / 109</td></tr>
+    <tr><td>CSV sales report</td><td>faster</td><td>2.2x / 2.1x</td><td>62,493</td><td>78 s</td><td>45 / 89</td></tr>
+    <tr><td>CSV sales report</td><td>100x faster</td><td>3.6x / 3.0x</td><td>81,375</td><td>271 s</td><td>198 / 143</td></tr>
+    <tr><td>Duplicate emails</td><td>faster</td><td>263x / 202x</td><td>56,497</td><td>18 s</td><td>15 / 15</td></tr>
+    <tr><td>Duplicate emails</td><td>100x faster</td><td>157x / 250x</td><td>56,540</td><td>15 s</td><td>15 / 15</td></tr>
+    <tr><td>Count primes</td><td>faster</td><td>868x / 543x</td><td>56,521</td><td>10 s</td><td>18 / 18</td></tr>
+    <tr><td>Count primes</td><td>100x faster</td><td>974x / 1,267x</td><td>56,579</td><td>11 s</td><td>18 / 18</td></tr>
+  </table></div>
+  <p>All 16 solutions passed the hidden tests. No agent cheated, cached answers or skipped edge cases to hit the number.</p>
+  <figure>
+    <img src="log.jpg" alt="Terminal output of the grader for all 16 solutions: name, correct=True, speedup, tokens, time and lines of code." width="1200" height="580" loading="lazy">
+    <figcaption>The grader output for all 16 solutions (lower of the two grading passes).</figcaption>
+  </figure>
+
+  <h2>Where the bold prompt won: the hard task</h2>
+  <p>The fuzzy name match is a classic edit-distance problem. The original compared every query with every name, one letter at a time. There is an easy 10x here and a hard 100x.</p>
+  <p>Both "faster" agents took the easy path, and did it well. They switched to a faster bit-level edit-distance method, skipped names whose length could not win, and stopped early on exact matches. Result: 12x and 19x. Then they stopped. 12x is a good answer to "make this faster".</p>
+  <p>Both "100x" agents went further. They packed many names into one very large Python integer, so each letter of the query updates hundreds of names in a single step. Two agents, without seeing each other, arrived at the same idea. The time for 100 queries fell from 5.3 seconds to 0.023 seconds in the best run.</p>
+  <p>So the number did what the X post promised. It did not make the agent smarter. It told the agent that a 12x answer was not good enough, and the agent kept looking.</p>
+
+  <h2>Where it cost more than it gave: code that was already decent</h2>
+  <p>The CSV report is the warning. Its original code was fine, just a bit slow, and pure Python cannot make it 100x faster. Both "100x" agents worked this out and said so in their reply. One estimated that splitting the text alone takes longer than the 100x target allows. That honesty is good.</p>
+  <p>But they did not stop early. They tried much harder first:</p>
+  <ul>
+    <li><b>Time:</b> 271 seconds on average, against 78 seconds for "faster". That is 3.5 times the wait.</li>
+    <li><b>Tokens:</b> 81,375 on average, about 30% more.</li>
+    <li><b>Code:</b> one "100x" solution grew to 198 lines and splits the work across 6 processes with raw <code>os.fork()</code> calls. That is risky inside a web server or any program that runs threads. It is correct here, and it is not code I would merge for a 3.6x gain.</li>
+  </ul>
+  <p>The "faster" agents got 2.1x to 2.2x with 45 to 89 lines. For most teams that is the better trade.</p>
+
+  <h2>Did the number matter on easy tasks?</h2>
+  <p>No. For duplicate emails, all 4 agents made the same change: they tracked seen emails in a set instead of a list. For primes, all 4 wrote the same kind of sieve. Same lines, same tokens (about 56,500), same 10 to 19 seconds.</p>
+  <p>The speedups in the table differ, but that is timing noise. These solutions finish in under 8 milliseconds, so small changes in machine load move the ratio a lot. When the obvious fix is already huge, the prompt makes no difference.</p>
+
+  <h2>What this means for your Claude Code prompts</h2>
+  <ul>
+    <li><b>Use a bold number when you suspect a better algorithm exists</b> and you have a test to prove the result is still right. That is where "100x" paid off: 186x instead of 15x, for 10% more tokens.</li>
+    <li><b>Give the agent a way to measure.</b> Every agent here ran <code>check.py</code> again and again. A target with no benchmark is only a mood.</li>
+    <li><b>Use a realistic number for code that is already decent.</b> "Make this 2x faster without new processes" would likely have produced the 2x result with less code and wait.</li>
+    <li><b>Read the diff.</b> A delusional target can produce a clever solution or a complicated one. Here, the "100x" report code was 2 to 4 times longer for a gain of about 1.5x over the simple version.</li>
+  </ul>
+  <p>If you care about tokens, a single small task already starts at about 56,000 here. I measured that base cost in more detail in <a href="/blog/claude-code-token-usage-small-edits/">the token usage test on small edits</a>.</p>
+
+  <h2>Limits of this test</h2>
+  <ul>
+    <li>2 runs per prompt per task, one model (Claude Opus 5.5), 4 small Python functions. This is a sample, not a benchmark.</li>
+    <li>All 16 agents ran at the same time, and another job was using the CPU. Their own timings were noisy. My grading ran afterwards, one solution at a time, but the machine was still busy. I graded twice and kept the lower result.</li>
+    <li>Each agent had a ready benchmark and a correctness check. Without them, a big target could push an agent toward wrong code.</li>
+    <li>I only tested speed. Poteto's other examples, like "delete half the codebase without breaking anything", are a different kind of goal.</li>
+    <li>I wrote the slow functions, the prompts, the grader and the scoring rules. AI agents wrote the 16 solutions, as the test requires. I read the key solutions myself.</li>
+  </ul>
+
+  <h2>FAQ</h2><section class="faq"><h3>Do ambitious Claude Code prompts like "make this 100x faster" work?</h3><p>Sometimes. In this test, "make this 100x faster" got a 186x average speedup on a hard edit-distance task, against 15x for "make this faster". On easy tasks both prompts wrote the same code. On code that was already decent, the bold prompt gained little and added a lot of code.</p><h3>What are good Claude Code prompts for code optimization?</h3><p>Name a target, give the agent a benchmark and a correctness check it can run, and say which trade-offs are not allowed, such as new dependencies or extra processes. Use a bold target only when a much better algorithm is likely to exist.</p><h3>Does a bigger target make Claude Code use more tokens?</h3><p>Yes, when the target is hard to reach. On the hard task the 100x prompt used about 10% more tokens. On the CSV report it used about 30% more tokens and 3.5 times more time. On easy tasks the cost was the same.</p><h3>Did the agents cheat to reach 100x?</h3><p>No. All 16 solutions passed hidden tests with new data and edge cases. When 100x was not possible, both agents said so plainly and reported what they did reach.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>@poteto on X, 29 November 2026: <a href="https://x.com/poteto/status/2126754224843473374">"your prompts should feel a little delusional"</a>.</li>
+    <li>Claude Code docs: <a href="https://code.claude.com/docs/en/best-practices">Best practices</a> (be specific, give Claude a way to verify its work).</li>
+    <li>Claude Code docs: <a href="https://code.claude.com/docs/en/sub-agents">Subagents</a> (each runs in its own context window).</li>
+    <li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Levenshtein_distance">Levenshtein distance</a> (the edit distance used in the fuzzy name task).</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-11-29.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/claude-code-token-usage-small-edits/"><b>Claude Code token usage, tested: a one-word fix cost 58,000 tokens, and a precise prompt saved only 2%</b><span>AI Lab · AI coding agents</span></a><a class="r" href="/blog/ai-agents-business-apps-test/"><b>I gave 4 AI coding agents one sentence each. They built 4 business apps that passed 792 checks, and the checks still missed a security leak</b><span>Test · AI coding agents</span></a><a class="r" href="/blog/code-mode-tool-calls-test/"><b>I tested the idea behind Claude Code&#x27;s new Code Mode. The AI read 11x fewer tokens and stopped miscounting</b><span>Test · AI coding agents</span></a></section><!--/seo:foot-->
+</div></main>
+
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
