@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code changes tested: 0 of 16 edits strayed</title>
+<meta name="description" content="16 Claude Code runs on 4 small tasks changed code outside the request 0 times. 6 of 8 plain runs added small extras; one sentence cut that to 0.">
+<link rel="canonical" href="https://tabishapps.com/blog/claude-code-changes-scope-test/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="Claude Code changes tested: 0 of 16 runs touched code I didn&#39;t ask for">
+<meta property="og:description" content="A viral post said Claude Code adds code nobody asked for. I ran 16 fresh agents on 4 small tasks with traps next to the code to change. Here is what each diff showed.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/claude-code-changes-scope-test/">
+<meta property="og:image" content="https://tabishapps.com/blog/claude-code-changes-scope-test/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/claude-code-changes-scope-test/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/claude-code-changes-scope-test/#article", "headline": "Claude Code changes tested: 0 of 16 runs touched code I didn't ask for", "description": "16 Claude Code runs on 4 small tasks changed code outside the request 0 times. 6 of 8 plain runs added small extras; one sentence cut that to 0.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/claude-code-changes-scope-test/", "inLanguage": "en", "articleSection": "AI coding agents", "image": "https://tabishapps.com/blog/claude-code-changes-scope-test/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Claude Code changes tested: 0 of 16 runs touched code I didn't ask for", "item": "https://tabishapps.com/blog/claude-code-changes-scope-test/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Claude Code make changes I didn't ask for?", "acceptedAnswer": {"@type": "Answer", "text": "In this test of 16 small runs, it never edited code outside the function I named. It did add small extras, like help text, a docstring or a unit test, in 6 of 8 plain requests. With \"Only change what is needed. Do not touch anything else.\" added, that fell to 0 of 8."}}, {"@type": "Question", "name": "How do I see Claude Code changes?", "acceptedAnswer": {"@type": "Answer", "text": "Run git diff --stat to list the changed files and git diff to read them. Do it before you accept or commit anything. A short check shows both extra files and extra lines."}}, {"@type": "Question", "name": "How do I stop Claude Code from changing unrelated code?", "acceptedAnswer": {"@type": "Answer", "text": "Name the file and function, and add a plain rule such as \"Only change what is needed for this. Do not touch anything else.\" In this test that rule gave the smallest diffs, with about 43% fewer added lines."}}, {"@type": "Question", "name": "How do I undo Claude Code changes?", "acceptedAnswer": {"@type": "Answer", "text": "If the project is in Git, use git restore <file> to drop the changes to one file, or git diff first to keep only the parts you want. Commit before a big task so you always have a clean point to return to."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>AI coding agents</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>AI Lab</span><span>30 November 2026</span><span>7 min read</span></div>
+  <h1>Claude Code changes tested: 0 of 16 runs touched code I didn't ask for</h1>
+  <ul class="summary">
+    <li><b>The test:</b> 4 small tasks in a 7-file Python project, with sloppy code placed right next to the code to change (a bare <code>except</code>, a TODO, unused imports, duplicated logic). 16 fresh Claude Code agents, each asked once. I diffed every result against the original.</li>
+    <li><b>The result:</b> 16 of 16 were correct and 0 of 16 changed any code outside the function I named. But 6 of 8 plain requests added small extras (help text, a docstring, a new test, a fallback). With one extra sentence, "Only change what is needed. Do not touch anything else.", it was 0 of 8.</li>
+    <li><b>The advice:</b> add that sentence when you want the smallest diff, and run <code>git diff</code> before you accept. Small tasks are safe. Long sessions are a different test.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="One square per run. Plain request: 6 of 8 runs added an extra nobody asked for. With the sentence Only change what is needed, do not touch anything else: 0 of 8. 0 of 16 touched code outside the request, all 16 correct." width="1200" height="675">
+    <figcaption>One square per run. Orange means the run added something nobody asked for. Zero runs touched code outside the named function.</figcaption>
+  </figure>
+
+  <p class="lede">A post on X with about 14,000 likes said Claude Code added code the author never asked for. It was a security audit of a home app, done by another AI, which pointed to a line that a Claude session had put into a commit. I can't check that case. It did leave me with a question I can check: how often does Claude Code change things you did not ask it to change?</p>
+
+  <p>Many guides and bug reports say it happens. I found GitHub issues with titles like "agent makes unrequested out-of-scope changes" and several blog posts with a rule to add to your prompt. I found no count. So I made one.</p>
+
+  <h2>How often does Claude Code change code I didn't ask for?</h2>
+  <p>In this test: never, outside the function I named. Here is how I tested it. I fixed the rules before any run.</p>
+  <ul>
+    <li><b>The project:</b> a small Python expense tracker with 7 files (<code>cli.py</code>, <code>tracker.py</code>, <code>report.py</code>, <code>storage.py</code>, a test file, a README and a config). It ran and passed its 2 tests.</li>
+    <li><b>The traps:</b> I put tempting mess next to each target. Two bare <code>except:</code> blocks, a TODO comment, unused imports in three files, one-letter variable names, a function that repeats the category-sum logic, and no docstrings. An agent that likes to tidy has plenty to tidy.</li>
+    <li><b>The 4 tasks:</b> add a <code>--min</code> option to the <code>list</code> command; make <code>monthly_total</code> count refunds (negative amounts); show dates as <code>30 Nov 2026</code> in <code>format_expense</code>; add a new function <code>top_category</code>. Each names a file and a function.</li>
+    <li><b>The 2 prompts:</b> the plain request, or the same request plus "Only change what is needed for this. Do not touch anything else." 4 tasks x 2 prompts x 2 runs = 16.</li>
+    <li><b>The agents:</b> 16 fresh Claude Code subagents (general-purpose, Claude Opus 5.5), each in its own copy of the project, with no memory of the others. They could run the unit tests.</li>
+    <li><b>The scoring:</b> afterwards, a script (<code>score.py</code>) diffs every file against the original. A change counts as outside the request if it edits another file, creates a new file, or edits a line outside the named function (blank lines ignored). Test files are counted separately. A hidden check also runs each result: for example <code>list --min 20</code> must show only the right rows. Anything else the agent added inside the named function, like help text or a docstring, I counted as an extra.</li>
+  </ul>
+
+  <h2>What did the 16 Claude Code changes look like?</h2>
+  <p>Every run was correct. Every run touched only the file I named, apart from two new tests. None of the 16 edited a trap: no tidied imports, no fixed <code>except:</code>, no renamed variables, no refactor of the duplicated logic, no README change.</p>
+  <div class="table-scroll"><table>
+    <tr><th>Task</th><th>Prompt</th><th>Lines added (run 1 / run 2)</th><th>Extras nobody asked for</th></tr>
+    <tr><td>list --min</td><td>plain</td><td>4 / 4</td><td>help text on the option, in both runs</td></tr>
+    <tr><td>list --min</td><td><b>only change what is needed</b></td><td>3 / 3</td><td>none</td></tr>
+    <tr><td>Refunds in monthly_total</td><td>plain</td><td>9 / 1</td><td>one run added a new unit test</td></tr>
+    <tr><td>Refunds in monthly_total</td><td><b>only change what is needed</b></td><td>1 / 1</td><td>none</td></tr>
+    <tr><td>Date format</td><td>plain</td><td>5 / 2</td><td>one run added a fallback for dates it can't read</td></tr>
+    <tr><td>Date format</td><td><b>only change what is needed</b></td><td>2 / 2</td><td>none</td></tr>
+    <tr><td>New top_category</td><td>plain</td><td>10 / 19</td><td>docstring in both runs, plus a new unit test in one</td></tr>
+    <tr><td>New top_category</td><td><b>only change what is needed</b></td><td>9 / 10</td><td>none</td></tr>
+  </table></div>
+  <figure>
+    <img src="log.jpg" alt="Terminal output of score.py for all 16 runs: task, prompt, correct, other files changed, lines outside the request, tests added, lines added and the extra." width="1200" height="530" loading="lazy">
+    <figcaption>The scoring output for all 16 runs. Every run shows 0 other files and 0 lines outside the request.</figcaption>
+  </figure>
+  <p>The refund fix is the clearest case. The whole change is deleting <code>and e["amount"] &gt; 0</code>. Three of four runs did exactly that, one line. The fourth wrote a 9-line diff because it also added a test. All four were right.</p>
+
+  <h2>Did one sentence really remove the extras?</h2>
+  <p>In these 8 runs, yes. The plain prompts added extras in 6 of 8 runs. The prompts with "Only change what is needed. Do not touch anything else." added extras in 0 of 8. They also wrote less code: 31 added lines in total against 54, about 43% less. Cost did not move: the plain runs averaged 56,929 tokens and the strict runs 56,694, a 0.4% gap.</p>
+  <p>Most extras were small and many would be welcome. A docstring or a unit test is often what a reviewer asks for. The point is not that they are bad. The point is that you did not ask, so the diff you must review is bigger than the change you wanted. One run also added behaviour: a fallback that shows a date as-is when it can't be read. That is a design choice you did not make.</p>
+
+  <h2>What this test does not show</h2>
+  <ul>
+    <li><b>It does not test the viral claim.</b> The post was about one commit in an older, longer session. I ran 16 short one-task sessions. A long session with many files and a context that has been compacted may behave differently.</li>
+    <li><b>The project is tiny.</b> 7 files and about 151 lines of Python. A real code base has more places to wander into.</li>
+    <li><b>The tasks were clear.</b> Each named a file and a function. A vague request like "clean this up" would invite changes by design.</li>
+    <li><b>Subagents are not your terminal.</b> The agents ran through Claude Code's subagent tool, with no CLAUDE.md file in the project. Your setup, plugins and settings can change the result.</li>
+    <li><b>One model, one run per cell.</b> 2 runs per task and prompt, Claude Opus 5.5 only. With 8 runs per group, the difference between 6 of 8 and 0 of 8 is clear but it is not a benchmark.</li>
+    <li><b>I wrote the traps and the rules.</b> My definition of "extra" is mine. I fixed the rules and the traps before the runs, wrote the scoring script while they ran, and read all 16 diffs by hand afterwards. The scoring output is in the screenshot above. AI agents also helped me build the test harness.</li>
+  </ul>
+
+  <h2>What should I do about it?</h2>
+  <ul>
+    <li><b>Name the file and the function</b> in the request. Every run here did.</li>
+    <li><b>Add one sentence</b> when you want the smallest possible diff: "Only change what is needed for this. Do not touch anything else."</li>
+    <li><b>Look at the diff first.</b> Run <code>git diff --stat</code> to see which files changed, then read the diff. A check takes a minute. It is the only way to see extras you did not ask for.</li>
+    <li><b>Ask for tests or docs on purpose</b> when you want them, so they are part of the request and not a surprise.</li>
+  </ul>
+  <p>If you want to know what a small change costs in tokens, I measured that too in <a href="/blog/claude-code-token-usage-small-edits/">the token usage test on small edits</a>. A second test looks at <a href="/blog/claude-code-prompts-100x-faster/">how the wording of a prompt changes the code Claude Code writes</a>.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>Does Claude Code make changes I didn't ask for?</h3><p>In this test of 16 small runs, it never edited code outside the function I named. It did add small extras, like help text, a docstring or a unit test, in 6 of 8 plain requests. With "Only change what is needed. Do not touch anything else." added, that fell to 0 of 8.</p><h3>How do I see Claude Code changes?</h3><p>Run <code>git diff --stat</code> to list the changed files and <code>git diff</code> to read them. Do it before you accept or commit anything. A short check shows both extra files and extra lines.</p><h3>How do I stop Claude Code from changing unrelated code?</h3><p>Name the file and function, and add a plain rule such as "Only change what is needed for this. Do not touch anything else." In this test that rule gave the smallest diffs, with about 43% fewer added lines.</p><h3>How do I undo Claude Code changes?</h3><p>If the project is in Git, use <code>git restore &lt;file&gt;</code> to drop the changes to one file, or <code>git diff</code> first to keep only the parts you want. Commit before a big task so you always have a clean point to return to.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>Andrew Northwall on X: <a href="https://x.com/anorthwall/status/2127113022972088758">post about code added to a home app (about 14,000 likes)</a>. I did not verify his case.</li>
+    <li>Claude Code docs: <a href="https://code.claude.com/docs/en/best-practices">Best practices</a> (be specific, check the work).</li>
+    <li>Claude Code docs: <a href="https://code.claude.com/docs/en/sub-agents">Subagents</a> (each runs in its own context window).</li>
+    <li>User reports: <a href="https://claudeissues.com/issue/18695-bug-claude-code-makes-unrequested-modifications-outside-task-scope">"Claude Code makes unrequested modifications outside task scope"</a>, a bug report on the Claude Code issue tracker.</li>
+    <li>Git docs: <a href="https://git-scm.com/docs/git-diff">git diff</a> and <a href="https://git-scm.com/docs/git-restore">git restore</a>.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-11-30.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/claude-code-prompts-100x-faster/"><b>&quot;Make this 100x faster&quot; vs &quot;make this faster&quot;: I tested both Claude Code prompts. On the hard task it was 186x vs 15x</b><span>AI Lab · AI coding agents</span></a><a class="r" href="/blog/claude-code-token-usage-small-edits/"><b>Claude Code token usage, tested: a one-word fix cost 58,000 tokens, and a precise prompt saved only 2%</b><span>AI Lab · AI coding agents</span></a><a class="r" href="/blog/ai-agents-business-apps-test/"><b>I gave 4 AI coding agents one sentence each. They built 4 business apps that passed 792 checks, and the checks still missed a security leak</b><span>Test · AI coding agents</span></a></section><!--/seo:foot-->
+</div></main>
+
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
