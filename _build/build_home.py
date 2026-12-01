@@ -10,6 +10,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "_build" / "data"
 APPS = json.loads((D / "apps.json").read_text())
+# The app count and categories come from apps.json, so they stay right when apps are added.
+N_APPS = len(APPS)
+N_CATS = len({a["cat"] for a in APPS})
 DETAILS = json.loads((D / "details.json").read_text())
 WORK = json.loads((D / "work.json").read_text())
 E = lambda s: html.escape(str(s), quote=True)
@@ -55,7 +58,7 @@ index_rows = [
     ("product:mlx-caption", "MLX Caption", "Mac app · AI subtitles in 100 languages", "Python · MLX · Whisper", "sass-products-hub/images/mlx-caption.jpg"),
     ("#systems", "17 business management systems", "Multi-tenant SaaS with live demos", "MERN · Expo", WORK["systems"]["GymWren"]),
     ("#templates", "Website templates", "18 animated Next.js sites", "Next.js · GSAP · Lenis", "assets/work/templates/aurelo.jpg"),
-    ("#apps", "71 iOS apps", "Live on the App Store", "SwiftUI · StoreKit 2", "type:71 apps · 15 categories"),
+    ("#apps", f"{N_APPS} iOS apps", "Live on the App Store", "SwiftUI · StoreKit 2", f"type:{N_APPS} apps · {N_CATS} categories"),
 ]
 
 
@@ -114,10 +117,10 @@ page = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tabish Hassan — iOS apps, SaaS, business systems and websites</title>
-<meta name="description" content="Independent developer in Pakistan: 71 iOS apps on the App Store, 17 business management systems with live demos, client systems in production, and animated website templates. Available for new projects.">
+<meta name="description" content="Independent developer in Pakistan: {N_APPS} iOS apps on the App Store, 17 business management systems with live demos, client systems in production, and animated website templates. Available for new projects.">
 <meta name="theme-color" content="#f5f4ef">
 <meta property="og:title" content="Tabish Hassan — iOS apps, SaaS, business systems and websites">
-<meta property="og:description" content="71 iOS apps on the App Store, 17 business systems with live demos, and production systems for clients. Available for new projects.">
+<meta property="og:description" content="{N_APPS} iOS apps on the App Store, 17 business systems with live demos, and production systems for clients. Available for new projects.">
 <link rel="canonical" href="https://tabishapps.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tabishapps.com/">
@@ -156,7 +159,7 @@ page = f'''<!doctype html>
     <div class="cta reveal" data-d=".5"><a class="btn primary" href="{MAIL}">Start a project <span class="arr">↗</span></a><a class="btn" href="#work">See the work</a></div>
   </div>
   <div class="ledger">
-    <div><b data-count="71">71</b><span>iOS apps live on the App Store</span></div>
+    <div><b data-count="{N_APPS}">{N_APPS}</b><span>iOS apps live on the App Store</span></div>
     <div><b data-count="17">17</b><span>business systems with live demos</span></div>
     <div><b data-count="18">18</b><span>animated website templates</span></div>
     <div><b data-count="3">3</b><span>client systems in production</span></div>
@@ -203,11 +206,11 @@ page = f'''<!doctype html>
 </div></section>
 
 <section class="block" id="apps" style="padding-top:40px"><div class="wrap">
-  <div class="head"><div><p class="eyebrow mono">On the App Store</p><h2 class="title" data-split>71 iOS apps, <em>shipped in six months.</em></h2></div>
-  <p class="lead reveal">Native SwiftUI apps across 15 categories, from finance and health to education and sport. Tap any app to open it on the App Store.</p></div>
+  <div class="head"><div><p class="eyebrow mono">On the App Store</p><h2 class="title" data-split>{N_APPS} iOS apps, <em>shipped since April 2026.</em></h2></div>
+  <p class="lead reveal">Native SwiftUI apps across {N_CATS} categories, from finance and health to education and sport. Tap any app to open it on the App Store.</p></div>
   <div class="chips" id="chips"></div>
   <div class="apps" id="app-grid"></div>
-  <div class="apps-more"><button class="btn" id="more" type="button">Show all 71 apps</button><a class="btn" href="apps/">Browse all apps <span class="arr">→</span></a><a class="btn" href="https://apps.apple.com/us/developer/tabish-hassan/id1885918100" target="_blank" rel="noopener">View on the App Store <span class="arr">↗</span></a></div>
+  <div class="apps-more"><button class="btn" id="more" type="button">Show all {N_APPS} apps</button><a class="btn" href="apps/">Browse all apps <span class="arr">→</span></a><a class="btn" href="https://apps.apple.com/us/developer/tabish-hassan/id1885918100" target="_blank" rel="noopener">View on the App Store <span class="arr">↗</span></a></div>
 </div></section>
 
 <section class="block" id="products" style="padding-top:40px"><div class="wrap">
