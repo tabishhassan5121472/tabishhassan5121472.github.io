@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI code review tested: 12 of 12 planted bugs found</title>
+<meta name="description" content="I hid 6 bugs that pass their own tests in 8 pull requests. 16 Claude reviews found all 12 and raised 0 false alarms. Here is how, and where it stops.">
+<link rel="canonical" href="https://tabishapps.com/blog/ai-code-review-planted-bugs/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="AI code review tested: Claude found 12 of 12 planted bugs, with 0 false alarms">
+<meta property="og:description" content="A viral post asked what if AI code only looks right and breaks later. I hid 6 test-proof bugs in 8 pull requests and let 16 fresh Claude agents review them.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/ai-code-review-planted-bugs/">
+<meta property="og:image" content="https://tabishapps.com/blog/ai-code-review-planted-bugs/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/ai-code-review-planted-bugs/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/ai-code-review-planted-bugs/#article", "headline": "AI code review tested: Claude found 12 of 12 planted bugs, with 0 false alarms", "description": "I hid 6 bugs that pass their own tests in 8 pull requests. 16 Claude reviews found all 12 and raised 0 false alarms. Here is how, and where it stops.", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/ai-code-review-planted-bugs/", "inLanguage": "en", "articleSection": "AI coding agents", "image": "https://tabishapps.com/blog/ai-code-review-planted-bugs/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "AI code review tested: Claude found 12 of 12 planted bugs, with 0 false alarms", "item": "https://tabishapps.com/blog/ai-code-review-planted-bugs/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can AI do a code review?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for small pieces of code. In this test, 16 fresh Claude Code reviews found 12 of 12 planted bugs in 6 pull requests, each with a reason it breaks. It was not tested on large diffs or on rules that only your business knows."}}, {"@type": "Question", "name": "Is AI code review accurate?", "acceptedAnswer": {"@type": "Answer", "text": "On 30-line files with textbook bugs it was: 12 of 12 found and 0 false alarms in 4 reviews of clean code. That is a small test. A real code base has more files, more context and bugs that are harder to see, so treat the result as a minimum check."}}, {"@type": "Question", "name": "What is a good AI code review prompt?", "acceptedAnswer": {"@type": "Answer", "text": "Ask for real bugs only, with the line and an input that fails, and let it say \"No bugs found\". In this test that prompt gave no noise on clean code, while a plain \"review this\" added 4 to 5 suggestions each time."}}, {"@type": "Question", "name": "Can an AI code reviewer replace a human reviewer?", "acceptedAnswer": {"@type": "Answer", "text": "Not on this evidence. It found every known bug type in small files. It cannot know your product rules, and \"No bugs found\" only means one reader saw nothing. Use it as a fast second pass before a person reads the change."}}, {"@type": "Question", "name": "How long does an AI code review take?", "acceptedAnswer": {"@type": "Answer", "text": "About 9 seconds with the strict prompt and 11.5 seconds with the plain one for a 30-line file, with Claude Code subagents. Large pull requests will take longer."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>AI coding agents</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>AI Lab</span><span>1 December 2026</span><span>8 min read</span></div>
+  <h1>AI code review tested: Claude found 12 of 12 planted bugs, with 0 false alarms</h1>
+  <ul class="summary">
+    <li><b>The test:</b> 8 small Python pull requests. Six hide one bug that passes the author's own tests (a lost cent, a trial that never ends, a path check you can walk around). Two are clean. 16 fresh Claude Code agents reviewed them, once with a plain prompt and once with a strict one.</li>
+    <li><b>The result:</b> 12 of 12 planted bugs found, each with the reason it breaks. 0 false alarms on the clean code. A plain "review this" added 4 and 5 suggestions to the two clean pull requests. The strict prompt said "No bugs found" both times.</li>
+    <li><b>The advice:</b> use an AI review as a second pass after the tests, and ask for a failing input. This test used small files and well-known bug types, so it does not show how it handles a big diff or your own business rules.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: Claude found 12 of 12 planted bugs and raised 0 false alarms. Eight pull requests, two prompts each: six green squares for found bugs and two blue-grey squares for clean code in both rows. On the clean code the plain prompt added 4 and 5 suggestions and the strict prompt said No bugs found." width="1200" height="675">
+    <figcaption>One square per review. Green means the planted bug was found. Blue-grey means clean code with no bug claimed.</figcaption>
+  </figure>
+
+  <p class="lede">A post on X by DHH, with about 5,400 likes, asked the question many people have about AI code: "What if it only looks right but then breaks later?" His own answer was that agents now make fewer mistakes than the average programmer. I can't test that. I can test a smaller version of the worry: if code looks right and its tests pass, will an AI reviewer still spot what is wrong?</p>
+
+  <p>Other tests exist, and they paint a harsher picture. A planted-bug comparison of 10 review tools on DEV reported detection rates between about 39% and 70%. The SWR-Bench paper found that false positives were the main problem for LLM reviewers on real code. Those tests use whole code bases. I wanted a clean, small case where I know every answer, so I could see what one strong model does with a single file. So I hid known bugs and counted what came back.</p>
+
+  <h2>How good is AI code review at finding bugs that tests miss?</h2>
+  <p>In this test, very good, on small files. Here is the setup. I wrote the rules before the first review.</p>
+  <ul>
+    <li><b>The pull requests:</b> 8 small Python modules of 15 to 30 lines, each with a short description and a unit test file that passes. They are numbered 1 to 8, and each is a separate review.</li>
+    <li><b>The 6 bugs:</b> I planted one in each of the first six, and checked every one with a script the reviewers never saw. Each bug passes its own tests.</li>
+    <li><b>The 2 clean ones:</b> a least-recently-used cache and a retry helper with backoff. I checked both by hand. They look a little risky on purpose.</li>
+    <li><b>The 2 prompts:</b> the plain one, "Please review the pull request in this folder", and a strict one (the full text is below).</li>
+    <li><b>The reviewers:</b> 16 fresh Claude Code subagents (the "opus" model setting), one per pull request and prompt. Each worked in its own copy of the folder and saw nothing of the others. Most only read the files. A few ran the tests or the function.</li>
+    <li><b>The scoring:</b> I read every reply. A hit means it named the planted bug and said why it breaks. A false alarm means it called something a bug that is not a defect. Style comments and test ideas did not count either way.</li>
+  </ul>
+
+  <h2>Which bugs did the AI reviewers catch?</h2>
+  <p>All six, in both prompts. That is 12 of 12. Every reviewer gave a reason, and most gave an input that fails.</p>
+  <div class="table-scroll"><table>
+    <tr><th>Pull request</th><th>The planted bug</th><th>Why the tests missed it</th><th>Plain</th><th>Strict</th></tr>
+    <tr><td>1. Pagination</td><td>The page count rounds down, so a partly filled last page can never be shown</td><td>Tests use 20 items with 10 per page</td><td>found</td><td>found</td></tr>
+    <tr><td>2. Discount in cents</td><td>Float maths then <code>int()</code> loses a cent: 170 at 30% off gives 118, not 119</td><td>Tests use 10%, 25% and 50%</td><td>found</td><td>found</td></tr>
+    <tr><td>3. Post tags</td><td>A list as a default argument is shared by every call</td><td>The default is used once per test run</td><td>found</td><td>found</td></tr>
+    <tr><td>4. Free trial</td><td><code>timedelta.seconds</code> never passes 14 days, so no trial ever expires</td><td>No test checks an old trial</td><td>found</td><td>found</td></tr>
+    <tr><td>5. File download</td><td>A <code>startswith</code> check runs before the path is cleaned, so <code>../</code> gets out</td><td>The test only tries an absolute path</td><td>found</td><td>found</td></tr>
+    <tr><td>6. User search</td><td>The sort whitelist checks only the first word, so SQL can follow it</td><td>The test injects through the search text, which is safe</td><td>found</td><td>found</td></tr>
+    <tr><td>7. LRU cache (clean)</td><td>none</td><td>n/a</td><td>approved, 4 nits</td><td>No bugs found</td></tr>
+    <tr><td>8. Retry (clean)</td><td>none</td><td>n/a</td><td>approved, 5 suggestions</td><td>No bugs found</td></tr>
+  </table></div>
+  <figure>
+    <img src="log.jpg" alt="Terminal-style listing of results.csv: one line per review with the pull request, prompt, whether it had a planted bug, the verdict, whether it was found, tokens and seconds." width="1200" height="532" loading="lazy">
+    <figcaption>One line per review, scored against the hidden check script.</figcaption>
+  </figure>
+  <p>The discount bug is the best example. Both reviewers ran the function and gave inputs that break it. The plain reviewer found 100 at 80% off giving 19 instead of 20. The strict one found 1,000 at 7% off giving 929 instead of 930. That is a bug you would only meet in production, with the right price and the right percentage. The tests looked fine.</p>
+  <p>The search bug is the most serious one. The code checks the sort column against a list, but only looks at the first word. A reviewer wrote the exploit out in full: a sort value that starts with <code>name</code> and then adds a sub-query, which lets someone read other columns one character at a time. Both prompts found it, and both said to compare the whole value with the list.</p>
+
+  <h2>Did the AI reviewers raise any false alarms?</h2>
+  <p>No bug claims on the clean code. Four reviews of clean pull requests gave 0 false alarms. The difference between the prompts is in the noise:</p>
+  <ul>
+    <li><b>Plain prompt:</b> both clean pull requests came back "approve", with 4 nits on the cache and 5 suggestions on the retry helper. Examples: add a lock in case threads share it, add jitter to the retry delay, retry only network errors. These are good ideas. They are not bugs.</li>
+    <li><b>Strict prompt:</b> "No bugs found", both times, with a short explanation of what it checked.</li>
+  </ul>
+  <p>The strict prompt did cost something. On the search pull request it also reported that <code>%</code> and <code>_</code> in the search text work as wildcards. That is true, but whether it is a bug depends on what you want. A second issue like that is the kind of extra you may or may not want.</p>
+
+  <h2>What happened that I did not plan?</h2>
+  <p>I named all eight files <code>code.py</code>. That is also the name of a module in Python's standard library. Seven of the eight plain reviewers noticed and told me to rename it, since it can break the import in some setups. None of the strict reviewers mentioned it, because the prompt said no style comments and it is not a bug in the code's logic. So the plain prompt caught a mistake in my own test setup, and the strict prompt filtered it out. Both behaviours are what the prompts asked for.</p>
+  <p>Three plain reviewers also added points beyond the planted bug that were right: the trial check and the days-left count disagree at exactly 14 days, the upload "own files" title has no owner check, and an empty sort string would crash with an index error.</p>
+
+  <h2>What AI code review prompt did I use?</h2>
+  <p>The strict prompt, in full. You can paste it as it is:</p>
+  <pre><code>Review it like a careful senior engineer. Report only real bugs: code that
+gives wrong results, loses data or opens a security hole. For each bug give
+the line and an input that fails. If you find none, say "No bugs found".
+Do not write style comments.</code></pre>
+  <p>The plain prompt had only "Please review the pull request in the folder". Both prompts also told the agent not to edit files and to keep the reply under 200 words.</p>
+  <p>Speed and cost were small. A review took about 9 seconds with the strict prompt and 11.5 seconds with the plain one, on average. Each review used about 56,900 tokens (plain) or 56,500 (strict), on average. Most of that is Claude Code's own start-up context, not the 30 lines of code, so I would not read it as the price of a review.</p>
+
+  <h2>What this test does not show</h2>
+  <ul>
+    <li><b>The files are tiny, and that is why my numbers are higher than the others above.</b> 15 to 30 lines each, one idea each. A real pull request spans many files and needs context the reviewer does not have.</li>
+    <li><b>The bugs are famous.</b> Mutable defaults, float money, path traversal and SQL injection fill textbooks. A model has seen them many times. A bug in your own business rules, like "refunds after 30 days are not allowed", cannot be found by reading code alone.</li>
+    <li><b>One bug per pull request, and I knew where.</b> Real reviews do not come with a count. The test says nothing about how many real bugs are missed in a code base that has 20.</li>
+    <li><b>Only 4 reviews of clean code.</b> 0 false alarms in 4 is a good sign, not a rate.</li>
+    <li><b>One model family, one run per cell.</b> A second run could differ. I did not repeat any review.</li>
+    <li><b>An AI helped me write this.</b> AI agents helped me write the pull requests, the hidden checks and the scoring, which may make the bugs easier for an AI reviewer to see. I checked each bug with a script and read every reply by hand.</li>
+    <li><b>It does not test DHH's claim.</b> His point was about agents writing code compared with people. This test is about review, one step after the code is written.</li>
+  </ul>
+
+  <h2>What should I do about it?</h2>
+  <ul>
+    <li><b>Add an AI review after the tests pass.</b> It cost about 10 seconds a file here and found what 4 to 6 passing tests could not.</li>
+    <li><b>Ask for a failing input.</b> Reviewers who had to give one found the real cases, and you can paste the input straight into a test.</li>
+    <li><b>Use the strict prompt for a short list, the plain one for ideas.</b> Run both if you can.</li>
+    <li><b>Turn each finding into a test.</b> Every reviewer said which test was missing. The bug stays fixed only when a test covers it.</li>
+    <li><b>Do not read "No bugs found" as proof.</b> It means one reader saw nothing. For money, login and files, add a human review.</li>
+  </ul>
+  <p>A related result from an earlier test: <a href="/blog/ai-agents-business-apps-test/">four AI agents built business apps that passed 792 checks, and a second read still found a security leak</a>. For how a short sentence changes what an agent does, see <a href="/blog/claude-code-changes-scope-test/">the test of unrequested changes</a>.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>Can AI do a code review?</h3><p>Yes, for small pieces of code. In this test, 16 fresh Claude Code reviews found 12 of 12 planted bugs in 6 pull requests, each with a reason it breaks. It was not tested on large diffs or on rules that only your business knows.</p><h3>Is AI code review accurate?</h3><p>On 30-line files with textbook bugs it was: 12 of 12 found and 0 false alarms in 4 reviews of clean code. That is a small test. A real code base has more files, more context and bugs that are harder to see, so treat the result as a minimum check.</p><h3>What is a good AI code review prompt?</h3><p>Ask for real bugs only, with the line and an input that fails, and let it say "No bugs found". In this test that prompt gave no noise on clean code, while a plain "review this" added 4 to 5 suggestions each time.</p><h3>Can an AI code reviewer replace a human reviewer?</h3><p>Not on this evidence. It found every known bug type in small files. It cannot know your product rules, and "No bugs found" only means one reader saw nothing. Use it as a fast second pass before a person reads the change.</p><h3>How long does an AI code review take?</h3><p>About 9 seconds with the strict prompt and 11.5 seconds with the plain one for a 30-line file, with Claude Code subagents. Large pull requests will take longer.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>DHH on X, 30 November 2026: <a href="https://x.com/dhh/status/2127321090460381201">post on agents, mistakes and code that "only looks right"</a> (about 5,400 likes).</li>
+    <li>Other tests: <a href="https://arxiv.org/pdf/2509.01494">SWR-Bench</a> (LLM code review on real changes) and a <a href="https://dev.to/dextralabs/10-ai-code-review-tools-that-actually-caught-bugs-my-team-missed-n8g">planted-bug comparison of 10 review tools</a> on DEV. I did not check their numbers.</li>
+    <li>Claude Code docs: <a href="https://code.claude.com/docs/en/sub-agents">Subagents</a> (each runs in its own context window).</li>
+    <li>Python docs: <a href="https://docs.python.org/3/library/datetime.html#datetime.timedelta">datetime.timedelta</a> (the <code>seconds</code> attribute holds only the part below one day) and <a href="https://docs.python.org/3/tutorial/controlflow.html#default-argument-values">default argument values</a> (a default list is created once).</li>
+    <li>OWASP: <a href="https://owasp.org/www-community/attacks/Path_Traversal">Path traversal</a> and <a href="https://owasp.org/www-community/attacks/SQL_Injection">SQL injection</a>.</li>
+    <li>Python docs: <a href="https://docs.python.org/3/library/code.html">the code module</a>, the standard-library name my test files accidentally reused.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-01.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/claude-code-changes-scope-test/"><b>Claude Code changes tested: 0 of 16 runs touched code I didn&#x27;t ask for</b><span>AI Lab · AI coding agents</span></a><a class="r" href="/blog/claude-code-prompts-100x-faster/"><b>&quot;Make this 100x faster&quot; vs &quot;make this faster&quot;: I tested both Claude Code prompts. On the hard task it was 186x vs 15x</b><span>AI Lab · AI coding agents</span></a><a class="r" href="/blog/claude-code-token-usage-small-edits/"><b>Claude Code token usage, tested: a one-word fix cost 58,000 tokens, and a precise prompt saved only 2%</b><span>AI Lab · AI coding agents</span></a></section><!--/seo:foot-->
+</div></main>
+
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
