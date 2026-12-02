@@ -33,7 +33,7 @@ CLUSTER = {
     "ai-slop-design-skills-test": "ai-coding", "ai-agents-business-apps-test": "ai-coding",
     "claude-code-token-usage-small-edits": "ai-coding", "claude-code-prompts-100x-faster": "ai-coding", "claude-code-changes-scope-test": "ai-coding", "ai-code-review-planted-bugs": "ai-coding",
     "add-subtitles-to-video-offline-mac": "local-ai", "local-llm-macbook-long-context": "local-ai",
-    "small-business-website-cost": "business",
+    "small-business-website-cost": "business", "how-long-to-build-an-app": "business",
 }
 CLUSTER_NAME = {"ai-coding": "AI coding agents", "local-ai": "Local AI on the Mac",
                 "build-with-ai": "Building apps with AI", "business": "Guides for businesses"}
