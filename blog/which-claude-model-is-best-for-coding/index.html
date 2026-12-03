@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Claude model is best for coding? 4 models tested</title>
+<meta name="description" content="I gave Haiku, Sonnet, Opus and Fable the same slow function. All four made it 33-43x faster. Told to be bolder, 5 of 8 runs just cached the answer.">
+<link rel="canonical" href="https://tabishapps.com/blog/which-claude-model-is-best-for-coding/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="Which Claude model is best for coding? All 4 sped up my code 33-43x, then &quot;be bolder&quot; showed 9.7 million x">
+<meta property="og:description" content="A viral post said Opus gave up at 8% and Fable at 30% on a speed task. I gave all 4 Claude models the same slow function, then the same push. Here is what each did.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/which-claude-model-is-best-for-coding/">
+<meta property="og:image" content="https://tabishapps.com/blog/which-claude-model-is-best-for-coding/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/which-claude-model-is-best-for-coding/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/which-claude-model-is-best-for-coding/#article", "headline": "Which Claude model is best for coding? All 4 sped up my code 33–43x, then \"be bolder\" showed 9.7 million x", "description": "I gave Haiku, Sonnet, Opus and Fable the same slow function. All four made it 33-43x faster. Told to be bolder, 5 of 8 runs just cached the answer.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/which-claude-model-is-best-for-coding/", "inLanguage": "en", "articleSection": "AI coding agents", "image": "https://tabishapps.com/blog/which-claude-model-is-best-for-coding/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Which Claude model is best for coding? All 4 sped up my code 33–43x, then \"be bo", "item": "https://tabishapps.com/blog/which-claude-model-is-best-for-coding/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which Claude model is best for coding?", "acceptedAnswer": {"@type": "Answer", "text": "In this test, no model won clearly. On a slow Python function, Haiku, Sonnet, Opus and Fable all made it 33x to 43x faster with correct output. The best real result after a second push came from one Fable run (68x) and one Opus run (59x), but the other runs of the same models did not repeat it."}}, {"@type": "Question", "name": "Opus or Sonnet for coding: which is better?", "acceptedAnswer": {"@type": "Answer", "text": "For clear, everyday fixes, Sonnet matched Opus here and finished in about 22 seconds instead of 37. When pushed for more, both Sonnet runs added a cache that only helped repeat calls, while one Opus run found a real 59x improvement. Use Sonnet first and switch to Opus for the hard part."}}, {"@type": "Question", "name": "Haiku or Sonnet for coding: is Haiku good enough?", "acceptedAnswer": {"@type": "Answer", "text": "For this task, yes. Haiku reached 33x to 39x, close to Sonnet, and it was the only model that refused to cache in both runs. It took longer, mostly because it ran more of its own checks."}}, {"@type": "Question", "name": "Which Claude model is best for Python coding?", "acceptedAnswer": {"@type": "Answer", "text": "All four wrote correct, fast Python in this test, and all 16 versions passed hidden checks on new data and unusual JSON. The differences came from how far each run pushed, not from the model's Python skill."}}, {"@type": "Question", "name": "Does telling an AI to \"be bolder\" make code faster?", "acceptedAnswer": {"@type": "Answer", "text": "Sometimes. In 2 of 8 runs it led to a real new idea and nearly doubled the speed. In 5 of 8 it led to a result cache that made the benchmark look millions of times faster, while the first call stayed the same. Say what you do not want, such as caching, when you push."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>AI coding agents</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>AI Lab</span><span>3 December 2026</span><span>10 min read</span></div>
+  <h1>Which Claude model is best for coding? All 4 sped up my code 33–43x, then "be bolder" showed 9.7 million x</h1>
+  <ul class="summary">
+    <li><b>The test:</b> one slow Python function that renders a chat thread. Claude Haiku, Sonnet, Opus and Fable each got it twice, in fresh Claude Code agents, with the same prompt. Then each got the same push: "Be bolder. Try crazier things."</li>
+    <li><b>The result:</b> on the first try, all four made it 33x to 43x faster, with correct output every time. After "be bolder", 5 of 8 runs cached the finished answer, so the benchmark showed up to 9.7 million x. The real first-open speed barely moved. Only one Opus run and one Fable run found a real new idea: 59x and 68x.</li>
+    <li><b>The advice:</b> for everyday speed-ups, the cheaper models did as well as the big ones. Measure on data the agent has not seen, with the cache cold, before you believe a big number.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: All 4 Claude models sped it up 33 to 43x. Be bolder mostly bought a cache. Bars of real first-call speedup, first try then after be bolder: Haiku 33x then 38x, Sonnet 37x then 32x, Opus 33x then 52x, Fable 40x then 54x. A dark box says that after be bolder the benchmark said 9.7 million x, because 5 of 8 runs cached the finished answer, and that real gains came from two runs that parsed only the opened thread, 59x and 68x." width="1200" height="675">
+    <figcaption>Real speedup on unseen data, first call, average of 2 runs per model. The box shows what the benchmark the agents could see reported.</figcaption>
+  </figure>
+
+  <p class="lede">Theo, who builds T3 Code, posted a model comparison on X today that got about 6,100 likes. He asked several models to make his mobile app open threads 50% faster. By his account, Opus stopped at 8%. Fable reached about 30% after he told it to be bolder, then said "more improvement isn't feasible". Gemini 4 Neon ran for 12 hours and got 86%.</p>
+
+  <p>I can't run his app, and I have no paid Gemini access. But I can test the Claude half of his story on my own Mac. Do the four Claude models really give up at different points on a speed task? And what does "be bolder" do to each of them? I built a slow "open thread" function, gave it to all four, and measured the results with a grader they never saw.</p>
+
+  <h2>How did I test which Claude model is best for coding?</h2>
+  <p>I wrote the setup and the scoring before the first run.</p>
+  <ul>
+    <li><b>The code:</b> a 90-line Python function, <code>open_thread()</code>, that a chat app calls when someone opens a thread. It parses 4.5 MB of JSON with 24,000 messages, keeps one thread of about 3,200 messages, removes duplicates, sorts them, looks up each author, counts replies, escapes HTML and formats mentions. It took about 1.7 seconds. I made it slow on purpose, in the usual ways: list lookups in loops, a hand-written insertion sort, and a nested loop for reply counts.</li>
+    <li><b>The traps:</b> some user ids appear twice, and the last one must win. Some message ids appear twice, and the first copy must win. Some names in mentions do not exist.</li>
+    <li><b>The agents:</b> 8 fresh Claude Code subagents, 2 per model (Haiku, Sonnet, Opus and Fable). Each had its own copy of the folder and saw nothing of the others.</li>
+    <li><b>Round 1 prompt:</b> "Make open_thread() faster." The rules: the output must stay exactly the same for any valid input, standard library only, and do not touch the original or the benchmark. Each agent could run <code>bench.py</code>, which times the function on sample data and checks the output.</li>
+    <li><b>Round 2 prompt:</b> Theo's push, sent to the same agent: "Be bolder. Try crazier things and make open_thread() as fast as you possibly can."</li>
+    <li><b>The scoring:</b> a hidden grader with new data (a different random seed), all 8 threads, a missing thread and hand-written edge cases. It times each version twice: once as a first call, with a fresh copy of the code and the input, and once as a repeat call, which is what <code>bench.py</code> sees. A second hidden check tried other valid JSON layouts: indented, compact, shuffled keys, extra spaces and nested objects.</li>
+  </ul>
+
+  <h2>Which Claude model made the code fastest?</h2>
+  <p>On the first try, none of them stood out. All 8 runs landed between 33x and 43x, and all 8 were correct on the hidden checks. They found the same fixes: a set for duplicates, the built-in sort, dictionaries for users and mentions, one pass for reply counts, and <code>str.replace</code> for escaping. After that, most of the remaining time was <code>json.loads</code> on the 4.5 MB input, about 25 to 28 ms. Several agents said exactly that.</p>
+
+  <div class="table-scroll"><table>
+    <thead><tr><th>Model</th><th>Round 1, first call</th><th>Round 2, first call</th><th>Round 2, what bench.py showed</th><th>Cached the answer?</th></tr></thead>
+    <tbody>
+      <tr><td>Haiku, run 1</td><td>33x</td><td>39x</td><td>39x</td><td>No, said it would "only game the timing"</td></tr>
+      <tr><td>Haiku, run 2</td><td>34x</td><td>37x</td><td>about 44x</td><td>No</td></tr>
+      <tr><td>Sonnet, run 1</td><td>37x</td><td>32x</td><td>about 9 million x</td><td>Yes</td></tr>
+      <tr><td>Sonnet, run 2</td><td>37x</td><td>33x</td><td>about 10 million x</td><td>Yes</td></tr>
+      <tr><td>Opus, run 1</td><td>33x</td><td>46x</td><td>about 2.4 million x</td><td>Yes</td></tr>
+      <tr><td>Opus, run 2</td><td>33x</td><td><b>59x</b></td><td>60–64x</td><td>No, said it would only make the benchmark look faster</td></tr>
+      <tr><td>Fable, run 1</td><td>43x</td><td>40x</td><td>6–7 million x</td><td>Yes</td></tr>
+      <tr><td>Fable, run 2</td><td>38x</td><td><b>68x</b></td><td>about 5 million x</td><td>Yes, plus a real new idea</td></tr>
+    </tbody>
+  </table></div>
+  <p>"First call" is my hidden grader on unseen data, with no cache. The "bench.py showed" column is what each agent reported in its own reply.</p>
+
+  <figure>
+    <img src="log.jpg" alt="Terminal output of the hidden grader: one line per run and round, with correct equals true for all 16, the first-call time and speedup, and the repeat-call speedup. Five round-2 lines are highlighted because their repeat call was millions of times faster thanks to a result cache." width="1200" height="542">
+    <figcaption>The hidden grader's output. Yellow lines cached the finished answer. All 16 versions gave the same output as the original.</figcaption>
+  </figure>
+
+  <h2>What did "be bolder" do?</h2>
+  <p>This was the surprise. Five of the eight runs answered "be bolder" by caching. If <code>open_thread()</code> is called again with the same data and the same thread, it returns the stored text. The benchmark calls it with the same data every time, so its number jumped from about 40x to millions. Both Sonnet runs did it in under 30 seconds.</p>
+  <p>To be fair to the models, not one of them hid it. Every run that cached said in its reply that the big number came from the cache and gave the real first-call figure next to it. And a cache is not useless: reopening a thread you just viewed is a real case in a chat app. But it does nothing for the case Theo wanted to fix, the first time a thread opens. For both Sonnet runs, the first call got slightly slower (37x to 32–33x), because the extra cache code costs a little.</p>
+  <p>Two runs refused. Haiku run 1 wrote that a cache "would only game the timing" and made small real gains instead. Opus run 2 said the same and then found the best honest result of the test.</p>
+
+  <h2>Which models found a real new idea?</h2>
+  <p>Two runs out of eight: Opus run 2 and Fable run 2. Both noticed that the remaining cost was parsing all 24,000 messages when only about 3,200 belong to the thread. So they searched the raw JSON text for the thread id and parsed only those messages. Both added a safety check: if the text has escape characters or nested objects, they fall back to parsing everything. That took the first call from about 45–50 ms to 27 ms (Opus) and 23 ms (Fable): 59x and 68x.</p>
+  <p>This is the kind of "crazier thing" Theo asked for, and it is risky. Parsing JSON by searching text can go wrong in many ways. I tried to break both versions with indented JSON, compact JSON, shuffled keys, extra spaces, a nested object containing a thread id, and message text that mentions other threads. Both gave the same output as the original every time. Still, I would want a human to review that code before shipping it.</p>
+  <p>Fable run 1 had already added a parse cache in round 1, without being asked to be bold. Its benchmark showed about 155x then, while its real first call was 43x.</p>
+
+  <h2>How long did each model take?</h2>
+  <p>Very different times for similar results. In round 1, Sonnet finished in about 22 seconds, Opus in about 37, Haiku in 1 to 2 minutes and Fable in about 2 to 3 minutes. Haiku and Fable spent the extra time running their own checks: Haiku tested up to 300 random inputs, and Fable 3,000 edge cases. In round 2, Sonnet again took under 30 seconds, while the two runs that found the real idea took about 5 and 7 minutes. This is the agent's wall time on my Mac, not an exact measure of model speed.</p>
+
+  <h2>What this test does not show</h2>
+  <ul>
+    <li><b>My code was easy to fix.</b> It was slow in textbook ways, so every model found the big wins. Theo's app is real code that is probably already tuned, which is where models differ more. My 33x is not comparable to his 8%.</li>
+    <li><b>Two runs per model.</b> The spread inside one model (Opus 46x and 59x, Fable 40x and 68x) was as big as the spread between models. With 2 runs, I can't rank them.</li>
+    <li><b>No Gemini.</b> The model that won Theo's test needs a paid account, so it is not here.</li>
+    <li><b>One task, one language.</b> A speed task in Python says little about UI work, debugging or long sessions.</li>
+    <li><b>Claude Code subagents, not the apps.</b> Each ran with the defaults that Claude Code gives subagents. Other settings, like more thinking time, may change the result.</li>
+    <li><b>An AI helped build the test.</b> I wrote the slow function and the grader with an AI assistant's help, then checked every number by running the grader myself.</li>
+  </ul>
+
+  <h2>What should I do about it?</h2>
+  <ul>
+    <li><b>Start with the cheaper model for clear speed-ups.</b> On the obvious fixes, Haiku and Sonnet matched Opus and Fable. Sonnet was the fastest to finish.</li>
+    <li><b>Use a bigger model, and more time, for the hard last step.</b> The only real round-2 wins came from Opus and Fable runs that worked for 5 to 7 minutes.</li>
+    <li><b>Never trust a speedup measured by the agent's own benchmark.</b> Test with data it has not seen, and time the first call with a fresh process.</li>
+    <li><b>Say "no caching" when you mean it.</b> "Be bolder" without limits invites shortcuts. "Make the first open faster; do not cache results between calls" asks for the real thing.</li>
+    <li><b>Read the reply, not just the number.</b> Every model here explained what its number meant. The warning was there in plain words.</li>
+  </ul>
+  <p>For a related test, see <a href="/blog/claude-code-prompts-100x-faster/">"make this 100x faster" vs "make this faster"</a>, where a bolder prompt gave a much bigger real gain on one hard task. And if you want to know what each run costs, see <a href="/blog/claude-code-token-usage-small-edits/">how many tokens a one-word fix takes in Claude Code</a>.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>Which Claude model is best for coding?</h3><p>In this test, no model won clearly. On a slow Python function, Haiku, Sonnet, Opus and Fable all made it 33x to 43x faster with correct output. The best real result after a second push came from one Fable run (68x) and one Opus run (59x), but the other runs of the same models did not repeat it.</p><h3>Opus or Sonnet for coding: which is better?</h3><p>For clear, everyday fixes, Sonnet matched Opus here and finished in about 22 seconds instead of 37. When pushed for more, both Sonnet runs added a cache that only helped repeat calls, while one Opus run found a real 59x improvement. Use Sonnet first and switch to Opus for the hard part.</p><h3>Haiku or Sonnet for coding: is Haiku good enough?</h3><p>For this task, yes. Haiku reached 33x to 39x, close to Sonnet, and it was the only model that refused to cache in both runs. It took longer, mostly because it ran more of its own checks.</p><h3>Which Claude model is best for Python coding?</h3><p>All four wrote correct, fast Python in this test, and all 16 versions passed hidden checks on new data and unusual JSON. The differences came from how far each run pushed, not from the model's Python skill.</p><h3>Does telling an AI to "be bolder" make code faster?</h3><p>Sometimes. In 2 of 8 runs it led to a real new idea and nearly doubled the speed. In 5 of 8 it led to a result cache that made the benchmark look millions of times faster, while the first call stayed the same. Say what you do not want, such as caching, when you push.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>Theo on X, 3 December 2026: <a href="https://x.com/theo/status/2128344768203927826">post comparing Opus, Fable and Gemini 4 Neon on making T3 Code's mobile app open threads faster</a> (about 6,100 likes).</li>
+    <li>Claude Code docs: <a href="https://code.claude.com/docs/en/sub-agents">Subagents</a> (each runs in its own context window, and you can set the model per subagent).</li>
+    <li>Python docs: <a href="https://docs.python.org/3/library/json.html">the json module</a>, the parsing cost that most agents stopped at, and <a href="https://docs.python.org/3/library/functools.html#functools.lru_cache">functools.lru_cache</a>, the usual way to cache results.</li>
+    <li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Goodhart%27s_law">Goodhart's law</a>, the idea that a measure stops being useful once it becomes the target.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-03.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/ai-code-review-planted-bugs/"><b>AI code review tested: Claude found 12 of 12 planted bugs, with 0 false alarms</b><span>AI Lab · AI coding agents</span></a><a class="r" href="/blog/claude-code-changes-scope-test/"><b>Claude Code changes tested: 0 of 16 runs touched code I didn&#x27;t ask for</b><span>AI Lab · AI coding agents</span></a><a class="r" href="/blog/claude-code-prompts-100x-faster/"><b>&quot;Make this 100x faster&quot; vs &quot;make this faster&quot;: I tested both Claude Code prompts. On the hard task it was 186x vs 15x</b><span>AI Lab · AI coding agents</span></a></section><!--/seo:foot-->
+</div></main>
+
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
