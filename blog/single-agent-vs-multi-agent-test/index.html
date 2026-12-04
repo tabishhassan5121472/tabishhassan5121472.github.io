@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single agent vs multi agent: same score, 3.2x tokens</title>
+<meta name="description" content="I gave 3 coding tasks to one Claude agent, one agent that tests itself, and a 3-agent chain. All 432 hidden checks passed. The chain cost 3.2x the tokens.">
+<link rel="canonical" href="https://tabishapps.com/blog/single-agent-vs-multi-agent-test/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="Single agent vs multi agent: a 3-agent chain scored the same 100% and used 3.2x the tokens">
+<meta property="og:description" content="A viral post says: start with 1 agent and 1 loop. I tested one call, one agent with a loop and a 3-agent chain on 3 coding tasks with hidden tests. Same score, 3.2x the tokens.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/single-agent-vs-multi-agent-test/">
+<meta property="og:image" content="https://tabishapps.com/blog/single-agent-vs-multi-agent-test/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/single-agent-vs-multi-agent-test/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/single-agent-vs-multi-agent-test/#article", "headline": "Single agent vs multi agent: a 3-agent chain scored the same 100% and used 3.2x the tokens", "description": "I gave 3 coding tasks to one Claude agent, one agent that tests itself, and a 3-agent chain. All 432 hidden checks passed. The chain cost 3.2x the tokens.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/single-agent-vs-multi-agent-test/", "inLanguage": "en", "articleSection": "AI coding agents", "image": "https://tabishapps.com/blog/single-agent-vs-multi-agent-test/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Single agent vs multi agent: a 3-agent chain scored the same 100% and used 3.2x ", "item": "https://tabishapps.com/blog/single-agent-vs-multi-agent-test/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Single agent vs multi agent: which is better?", "acceptedAnswer": {"@type": "Answer", "text": "In this test they were equal on quality. One agent and a chain of three agents both passed all 144 hidden checks per setup. The chain used 3.2 times the tokens and about 4 times the time. On easy, well-defined tasks, one agent is the better value."}}, {"@type": "Question", "name": "When should you use multiple agents?", "acceptedAnswer": {"@type": "Answer", "text": "Use them when one agent fails a check you can measure, for example when the job does not fit in one context window, or when a separate reviewer catches bugs the writer keeps making. Anthropic's own guide on agents advises the same: start simple and add complexity only when it helps."}}, {"@type": "Question", "name": "What are AI agent patterns?", "acceptedAnswer": {"@type": "Answer", "text": "They are common ways to arrange one or more AI calls: a single call, a loop where the agent tests and fixes its own work, a chain where one agent's output feeds the next, and others that run agents in parallel. I tested the first three on small coding tasks."}}, {"@type": "Question", "name": "Does a self-testing loop cost much more than a single call?", "acceptedAnswer": {"@type": "Answer", "text": "Not here. One agent that wrote and ran its own tests used about 61,000 tokens against 58,000 for a single call, which is 4.5% more."}}, {"@type": "Question", "name": "How many tokens does one Claude Code agent use?", "acceptedAnswer": {"@type": "Answer", "text": "About 58,000 tokens for a task as small as a 40-line function, as reported by Claude Code for a fresh subagent. Most of that looks like fixed start-up context, which is why each extra agent in a chain adds a similar amount."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>AI coding agents</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>AI Lab</span><span>4 December 2026</span><span>8 min read</span></div>
+  <h1>Single agent vs multi agent: a 3-agent chain scored the same 100% and used 3.2x the tokens</h1>
+  <ul class="summary">
+    <li><b>The test:</b> 3 small coding tasks with hidden checks, solved by Claude Haiku agents in three setups: one call, one agent that can run its own tests (a loop), and a chain of three agents (plan, write, review). Two runs each, 18 runs in all.</li>
+    <li><b>The result:</b> all 18 runs passed all 432 hidden checks. One call used about 58,000 tokens, the loop 61,000 (1.04x) and the chain 185,000 (3.2x). The chain also took about 4 times as long.</li>
+    <li><b>The advice:</b> start with one agent, and add structure only when it fails a test you can measure. My tasks were easy, so this does not prove that chains never help.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: same 100 percent score, the 3-agent chain used 3.2 times the tokens. Bars of tokens per task: one call 58 thousand, one agent with a loop 61 thousand, three-agent chain 185 thousand. A dark box says 432 of 432 hidden tests passed in every setup." width="1200" height="675">
+    <figcaption>Tokens per task, average of 6 runs per setup. All three setups passed every hidden check.</figcaption>
+  </figure>
+
+  <p class="lede">A post on X by Hanako, about 2,500 likes on 3 December, says Anthropic published an 8-page blueprint for building agents. It lists 8 patterns, and the post sums up the advice as "start with 1 agent and 1 loop", and add structure only when a single call measurably fails. I did not read the blueprint itself, so I can't say what it contains. But the advice is easy to test: does adding agents to a chain actually fix anything?</p>
+
+  <p>Many people now build "multi-agent" systems by default. A planner, a writer, a reviewer. It looks careful. But every extra agent costs tokens and time. So I asked a plain question. On small coding tasks, what does the second and third agent buy you?</p>
+
+  <h2>Single agent vs multi agent: how did I compare them?</h2>
+  <p>I wrote the tasks and the hidden checks first, and I ran all agents on my own Mac.</p>
+  <ul>
+    <li><b>The 3 tasks:</b> each is a short Python function with 6 to 8 written rules, the kind where one rule is easy to miss. <code>split_money</code> shares an amount of cents between people by weight (largest remainder method, ties to the earlier person, bad input raises errors). <code>parse_duration</code> turns "1h30m", "1:02:03" or "500ms" into seconds. <code>wrap_text</code> word-wraps text, splits long words and keeps paragraphs. The hidden checks number 22, 26 and 24.</li>
+    <li><b>Setup A, one call:</b> one fresh agent reads the task and writes the code in one go. It is told not to run anything.</li>
+    <li><b>Setup B, one agent with a loop:</b> one fresh agent may write its own tests, run them and fix the code.</li>
+    <li><b>Setup C, a chain of three:</b> a planner agent writes a checklist of rules and edge cases. A writer agent reads the task and the checklist and writes the code. A reviewer agent reads the task and the code, may run Python, and fixes anything it finds.</li>
+    <li><b>The agents:</b> all Claude Haiku, run as fresh Claude Code subagents with the model set on purpose. I picked the small model because it is the one most likely to miss a rule. Two runs per task and setup: 18 runs, 30 agents.</li>
+    <li><b>The scoring:</b> a grader the agents never saw. For each run it counts how many hidden checks pass. I also recorded the tokens and the time that Claude Code reported for each agent, and added up the three stages of the chain.</li>
+  </ul>
+
+  <h2>Did the multi agent chain give a better result?</h2>
+  <p>No. Every run, in every setup, passed every hidden check. That is 432 of 432. The single call was already right the first time, on all three tasks and both runs.</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Setup</th><th>Hidden checks passed</th><th>Tokens per task</th><th>Compared with one call</th><th>Agent time per task</th></tr></thead>
+    <tbody>
+      <tr><td>A: one call</td><td>144 of 144</td><td>58,435</td><td>1.00x</td><td>about 14 s</td></tr>
+      <tr><td>B: one agent with a loop</td><td>144 of 144</td><td>61,059</td><td>1.04x</td><td>about 20 s</td></tr>
+      <tr><td>C: chain of three agents</td><td>144 of 144</td><td>184,713</td><td>3.16x</td><td>about 61 s</td></tr>
+    </tbody>
+  </table></div>
+  <p>The time is the sum of the agents' own reported durations. It leaves out my own hand-off between the chain's stages.</p>
+
+  <figure>
+    <img src="log.jpg" alt="Terminal output of the hidden grader: 18 lines, one per run, showing the task, setup, checks passed (all full marks) and the tokens used. Chain runs show about 180 to 190 thousand tokens, single calls about 58 thousand." width="1200" height="542">
+    <figcaption>The grader's output for all 18 runs. Every line is a full score.</figcaption>
+  </figure>
+
+  <div class="table-scroll"><table>
+    <thead><tr><th>Task</th><th>One call</th><th>Loop</th><th>Chain</th></tr></thead>
+    <tbody>
+      <tr><td>split_money</td><td>57,727</td><td>59,882</td><td>183,521</td></tr>
+      <tr><td>parse_duration</td><td>59,273</td><td>63,859</td><td>189,019</td></tr>
+      <tr><td>wrap_text</td><td>58,305</td><td>59,437</td><td>181,601</td></tr>
+    </tbody>
+  </table></div>
+  <p>Tokens per task, average of 2 runs. The pattern is the same on all three.</p>
+
+  <h2>Why did the chain cost 3.2 times as much?</h2>
+  <p>Almost all of it looks like a fixed cost per agent. A one-shot agent that wrote about 40 lines of code still reported 57,000 to 60,000 tokens. The code itself is a tiny part of that. I did not measure the start-up cost on its own, but the numbers point one way: each new agent starts with a large block of context, and the chain started three agents. Three agents, three blocks. The chain's total of 181,000 to 189,000 is close to three times one agent's total.</p>
+  <p>The loop was cheap for the same reason. It is still one agent, so it paid the block once. It ran 4 to 8 tool calls, wrote its own tests and found nothing to fix, and it cost only 4.5% more than the single call.</p>
+  <p>This matters if you build multi-agent systems. The cost is not in the words the agents write to each other. It is in starting each agent. If your framework shares context between agents or caches it, your numbers may be lower. Mine are for fresh Claude Code subagents. For a closer look at where tokens go in one agent, see <a href="/blog/claude-code-token-usage-small-edits/">my token test of small edits</a>.</p>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>The tasks were easy for the model.</b> A model that gets every check right in one call leaves nothing for a second agent to fix. On a harder task, the chain or the loop might win. The post's advice says exactly that: add structure when a single call measurably fails. Mine did not.</li>
+    <li><b>I can't tell what the reviewer changed.</b> I only graded the final code, not the writer's code before review. So I don't know if any reviewer fixed a bug.</li>
+    <li><b>One small model.</b> Haiku only. A bigger model would likely do at least as well in one call.</li>
+    <li><b>Two runs per task and setup.</b> The result is 100% everywhere, so there is no spread to measure, but it is still a small sample.</li>
+    <li><b>Only 2 of the 8 patterns.</b> I tested a single call, a loop and a simple chain. I did not test patterns that run agents in parallel or let one agent hand out work to others.</li>
+    <li><b>I fixed my own grader once.</b> One check used decimal weights and failed all six single calls because of floating-point rounding. I changed it to whole numbers after seeing those first six results, then graded all 18 runs again with the same rules. A bug in my reference solution for blank input was also fixed before grading.</li>
+    <li><b>An AI helped build the test.</b> I wrote the tasks, the grader and the reference solutions with an AI assistant's help, and checked each number by running the grader myself.</li>
+  </ul>
+
+  <h2>When should you use more than one agent?</h2>
+  <ul>
+    <li><b>Start with one call.</b> If it passes your checks, stop. You are done, and it cost a third as much.</li>
+    <li><b>Add a loop second.</b> Let the same agent run tests. It cost 4.5% more here, and it is the cheapest safety net.</li>
+    <li><b>Add a second agent only for a failure you can name.</b> For example, the work does not fit in one context, or a fresh pair of eyes keeps catching a bug that the writer repeats. Write the failing check first, then see if the chain fixes it.</li>
+    <li><b>Count tokens per agent, not per run.</b> A chain of three is not "a bit more careful". On my numbers it is three times the bill.</li>
+    <li><b>Measure on your own tasks.</b> A hidden test set of 20 checks and two runs is enough to see if the extra agents buy anything.</li>
+  </ul>
+  <p>If you want to test a prompt change the same way, see <a href="/blog/which-claude-model-is-best-for-coding/">my four-model speed test</a> and <a href="/blog/ai-code-review-planted-bugs/">the code review test with planted bugs</a>.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>Single agent vs multi agent: which is better?</h3><p>In this test they were equal on quality. One agent and a chain of three agents both passed all 144 hidden checks per setup. The chain used 3.2 times the tokens and about 4 times the time. On easy, well-defined tasks, one agent is the better value.</p><h3>When should you use multiple agents?</h3><p>Use them when one agent fails a check you can measure, for example when the job does not fit in one context window, or when a separate reviewer catches bugs the writer keeps making. Anthropic's own guide on agents advises the same: start simple and add complexity only when it helps.</p><h3>What are AI agent patterns?</h3><p>They are common ways to arrange one or more AI calls: a single call, a loop where the agent tests and fixes its own work, a chain where one agent's output feeds the next, and others that run agents in parallel. I tested the first three on small coding tasks.</p><h3>Does a self-testing loop cost much more than a single call?</h3><p>Not here. One agent that wrote and ran its own tests used about 61,000 tokens against 58,000 for a single call, which is 4.5% more.</p><h3>How many tokens does one Claude Code agent use?</h3><p>About 58,000 tokens for a task as small as a 40-line function, as reported by Claude Code for a fresh subagent. Most of that looks like fixed start-up context, which is why each extra agent in a chain adds a similar amount.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>Hanako on X, 3 December 2026: <a href="https://x.com/hanakoxbt/status/2128264504743997575">post about an 8-page Anthropic blueprint for building agents</a> (about 2,500 likes).</li>
+    <li>Anthropic: <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a>, a public guide that recommends starting with the simplest solution.</li>
+    <li>Claude Code docs: <a href="https://code.claude.com/docs/en/sub-agents">Subagents</a> (each runs in its own context window, and you can set the model per subagent).</li>
+    <li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Largest_remainders_method">Largest remainder method</a>, the rule used in the split_money task.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-04.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/which-claude-model-is-best-for-coding/"><b>Which Claude model is best for coding? All 4 sped up my code 33–43x, then &quot;be bolder&quot; showed 9.7 million x</b><span>AI Lab · AI coding agents</span></a><a class="r" href="/blog/ai-code-review-planted-bugs/"><b>AI code review tested: Claude found 12 of 12 planted bugs, with 0 false alarms</b><span>AI Lab · AI coding agents</span></a><a class="r" href="/blog/claude-code-changes-scope-test/"><b>Claude Code changes tested: 0 of 16 runs touched code I didn&#x27;t ask for</b><span>AI Lab · AI coding agents</span></a></section><!--/seo:foot-->
+</div></main>
+
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
