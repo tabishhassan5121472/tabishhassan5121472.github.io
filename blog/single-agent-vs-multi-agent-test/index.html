@@ -104,7 +104,7 @@
     <li><b>I can't tell what the reviewer changed.</b> I only graded the final code, not the writer's code before review. So I don't know if any reviewer fixed a bug.</li>
     <li><b>One small model.</b> Haiku only. A bigger model would likely do at least as well in one call.</li>
     <li><b>Two runs per task and setup.</b> The result is 100% everywhere, so there is no spread to measure, but it is still a small sample.</li>
-    <li><b>Only 2 of the 8 patterns.</b> I tested a single call, a loop and a simple chain. I did not test patterns that run agents in parallel or let one agent hand out work to others.</li>
+    <li><b>Only the simplest patterns.</b> I tested a single call, a loop and a simple chain. I did not test patterns that run agents in parallel or let one agent hand out work to others.</li>
     <li><b>I fixed my own grader once.</b> One check used decimal weights and failed all six single calls because of floating-point rounding. I changed it to whole numbers after seeing those first six results, then graded all 18 runs again with the same rules. A bug in my reference solution for blank input was also fixed before grading.</li>
     <li><b>An AI helped build the test.</b> I wrote the tasks, the grader and the reference solutions with an AI assistant's help, and checked each number by running the grader myself.</li>
   </ul>
