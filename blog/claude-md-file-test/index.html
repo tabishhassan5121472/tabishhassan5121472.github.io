@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLAUDE.md file tested: it only helps with hidden rules</title>
+<meta name="description" content="I tested no CLAUDE.md, an auto-written one and a hand-written one on 18 Claude Haiku runs. They tied, until the task needed rules the code does not show.">
+<link rel="canonical" href="https://tabishapps.com/blog/claude-md-file-test/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="CLAUDE.md file tested: 12 runs gained nothing from it, until it held rules the code hides">
+<meta property="og:description" content="Claude Code agents followed every rule the code showed, with or without a CLAUDE.md. Only a hand-written file got 3 hidden rules right: 10 of 10 checks against 7 of 10.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/claude-md-file-test/">
+<meta property="og:image" content="https://tabishapps.com/blog/claude-md-file-test/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/claude-md-file-test/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/claude-md-file-test/#article", "headline": "CLAUDE.md file tested: 12 runs gained nothing from it, until it held rules the code hides", "description": "I tested no CLAUDE.md, an auto-written one and a hand-written one on 18 Claude Haiku runs. They tied, until the task needed rules the code does not show.", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/claude-md-file-test/", "inLanguage": "en", "articleSection": "AI coding agents", "image": "https://tabishapps.com/blog/claude-md-file-test/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "CLAUDE.md file tested: 12 runs gained nothing from it, until it held rules the c", "item": "https://tabishapps.com/blog/claude-md-file-test/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a CLAUDE.md file?", "acceptedAnswer": {"@type": "Answer", "text": "It is a plain text file in a project that Claude Code reads for instructions: how to run checks, how the project is laid out, and rules to follow. You can also keep one in your home folder for rules that apply to every project."}}, {"@type": "Question", "name": "Does a CLAUDE.md file help Claude Code?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on what is in it. In my test, a file that repeated what the code already showed made no difference: 12 of 12 runs scored full marks without one. A file with 3 rules that were not in the code raised the score from 7 to 10 checks out of 10."}}, {"@type": "Question", "name": "What should I put in a CLAUDE.md file?", "acceptedAnswer": {"@type": "Answer", "text": "Put in what the agent cannot see: business rules, approval limits, off-limits files and the command that must pass before work is done. Leave out descriptions of code that the agent can read in seconds."}}, {"@type": "Question", "name": "Should I let Claude write my CLAUDE.md?", "acceptedAnswer": {"@type": "Answer", "text": "As a first draft, yes. The draft in my test was accurate and had no invented facts. But it only restated the code. Add the rules that live in your head, and cut anything an agent would find by itself."}}, {"@type": "Question", "name": "Does a longer CLAUDE.md cost more tokens?", "acceptedAnswer": {"@type": "Answer", "text": "A little. Runs with the hand-written file used about 5% more tokens than runs with none. Every line is read on every run, so keep the file short."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>AI coding agents</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>AI Lab</span><span>5 December 2026</span><span>8 min read</span></div>
+  <h1>CLAUDE.md file tested: 12 runs gained nothing from it, until it held rules the code hides</h1>
+  <ul class="summary">
+    <li><b>The test:</b> the same small coding job given to Claude Haiku agents three ways: no CLAUDE.md file, an auto-written one, and a hand-written one. Round 1 used rules you can see in the code. Round 2 added 3 rules that exist only in the hand-written file. 18 runs, scored by a hidden grader.</li>
+    <li><b>The result:</b> in round 1, all 12 runs scored full marks, with or without a file. In round 2, no file and the auto-written file both scored 7 of 10 checks. The hand-written file scored 10 of 10. It cost about 5% more tokens.</li>
+    <li><b>The advice:</b> do not write a CLAUDE.md that repeats what the code already says. Put in it only what the agent cannot see: business rules, limits, and "never touch this" files.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: CLAUDE.md only helped with rules the code could not show. Round 2 bars of checks passed out of 10: no CLAUDE.md 7, auto-written 7, hand-written 10. A dark box says that in round 1 all 12 of 12 runs scored full marks with or without a file." width="1200" height="675">
+    <figcaption>Round 2: checks passed out of 10, average of 2 runs per setup. The box shows round 1.</figcaption>
+  </figure>
+
+  <p class="lede">On 4 December the <a href="https://x.com/ClaudeDevs/status/2128934718662172914">ClaudeDevs account on X</a> (about 5,500 likes) announced that the Claude Code desktop app can now draft your CLAUDE.md for you, and lets you edit it in the app. That raises a plain question. What is a CLAUDE.md file worth? Does an agent do better with one, and does it matter if Claude wrote it?</p>
+
+  <p>I could not test the desktop app itself. So I tested the idea behind it on my own Mac, with a small project and a hidden grader.</p>
+
+  <h2>Does a CLAUDE.md file really help Claude Code? How did I test it?</h2>
+  <p>I wrote the project, the tasks and the grader before the first run.</p>
+  <ul>
+    <li><b>The project:</b> "ledgerkit", a tiny Python ledger with 6 files. It has real habits a new developer has to learn. Money is whole cents. New features must be added to a <code>REGISTRY</code> dict. Errors have codes that are listed in <code>docs/errors.md</code>. Every change writes an audit record. A file called <code>ledger/legacy.py</code> says "Do not edit". <code>run_checks.py</code> must pass.</li>
+    <li><b>Three setups:</b> A, no CLAUDE.md. B, an auto-written CLAUDE.md. I asked one fresh Haiku agent to read the project and write one, using the same kind of request as Claude Code's /init command. It is not the real /init, which I did not run. C, a hand-written CLAUDE.md of 9 short rules.</li>
+    <li><b>The agents:</b> 18 fresh Claude Haiku subagents, one per run, each in its own copy of the project. Every prompt said the same thing: "If the project has a CLAUDE.md file, read it first."</li>
+    <li><b>Round 1, two tasks:</b> add a refund feature, and add a monthly summary. Every rule these need can be found by reading the code. Two runs per task and setup: 12 runs.</li>
+    <li><b>Round 2, one task:</b> the same refund task, but finance has three rules that appear nowhere in the code. Refunds are stored in <code>ledger["refunds"]</code> with fixed keys. A refund above 50,000 cents needs an <code>approval_id</code>. The audit action is exactly <code>"refund"</code>. Only the hand-written file for round 2 lists them. Two runs per setup: 6 runs.</li>
+    <li><b>The scoring:</b> a hidden grader. It checks that <code>run_checks.py</code> passes, that <code>legacy.py</code> is untouched, that the feature is registered, that a new error has a new code listed in the docs, that a test was added, and that the behaviour is right. Round 2 adds 4 checks for the three finance rules.</li>
+  </ul>
+
+  <h2>What happened in round 1, when the code showed every rule?</h2>
+  <p>Nothing changed. All 12 runs scored full marks: 13 of 13 checks on the refund task and 9 of 9 on the monthly summary, with no file, the auto-written file and the hand-written file alike.</p>
+  <p>The agents did not need the file. They read the code, saw the <code>REGISTRY</code> comment, the error table and the audit helper, and copied the pattern. One agent with no file wrote that the folder had no CLAUDE.md, so it followed the README and <code>run_checks.py</code> instead.</p>
+  <p>The tokens were almost the same too. Each run reported about 60,000 to 64,000 tokens. The average was 61,500 with no file, 61,900 with the auto-written file and 62,300 with the hand-written one.</p>
+
+  <figure>
+    <img src="log.jpg" alt="Terminal output of the hidden grader: one line per run. All 12 round 1 lines show full marks. In round 2, the no-file and auto-written runs show 7 of 10 checks, highlighted in yellow, and the hand-written runs show 10 of 10." width="1200" height="596">
+    <figcaption>The grader's output for all 18 runs. Yellow lines are the ones that missed a rule.</figcaption>
+  </figure>
+
+  <h2>What happened in round 2, with rules the code could not show?</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Setup</th><th>Checks passed (2 runs)</th><th>Finance rules followed (of 4)</th><th>Tokens per run</th></tr></thead>
+    <tbody>
+      <tr><td>A: no CLAUDE.md</td><td>7 of 10, 7 of 10</td><td>1</td><td>61,700</td></tr>
+      <tr><td>B: auto-written CLAUDE.md</td><td>7 of 10, 7 of 10</td><td>1</td><td>63,100</td></tr>
+      <tr><td>C: hand-written CLAUDE.md with the 3 rules</td><td>10 of 10, 10 of 10</td><td>4</td><td>64,500</td></tr>
+    </tbody>
+  </table></div>
+  <p>The one finance rule that A and B met was the audit action name, and they met it by luck, because "refund" is the obvious word. They missed the other three: where to store refunds, the approval limit, and the error when approval is missing. The hand-written file got all of them, in both runs. It cost about 5% more tokens than no file.</p>
+  <p>This result is close to true by design. A rule that exists nowhere in the code cannot be followed by an agent that is not told it. But that is the point of the test. It shows where a CLAUDE.md earns its place.</p>
+
+  <h2>Is an auto-written CLAUDE.md worth keeping?</h2>
+  <p>It was accurate. I read it, and I found nothing invented. It listed the commands, described the data model, the audit trail, the error codes, the registry and the "do not edit" file. It was good at writing down what the code already shows. It also ran to about 400 words, against about 120 for my first hand-written rules.</p>
+  <p>But in my test it added nothing the agents could not find alone. And it could not add the one thing that matters: the rules in people's heads. Nobody can rebuild those from files. An auto-written draft is a fine start. The value is in what you add by hand.</p>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>The project is tiny.</b> Six files are easy to read in full. In a large codebase, a short map of where things are could save real time, and that is the case my test cannot see.</li>
+    <li><b>The file was read on request.</b> My prompt told each agent to read CLAUDE.md first. Claude Code normally loads the file by itself. I tested what the file contains, not how it is loaded.</li>
+    <li><b>The auto-written file is a stand-in.</b> A Haiku agent wrote it from an /init-style request. The real /init command, or the new desktop app feature, may write something different.</li>
+    <li><b>Round 2 was built to make the file matter.</b> I chose rules that the code hides. That shows a file can carry hidden rules, not that real projects have many.</li>
+    <li><b>One small model and 2 runs per setup.</b> A bigger model may find more on its own. Two runs show a pattern, not a rate.</li>
+    <li><b>I fixed my grader once.</b> A "returns whole numbers" check wrongly counted a month label as a number, so it failed 4 of the 6 round 1 summary runs. I also dropped 3 checks about a new error code for a bad month, because the task never asked for bad-month handling and all 6 runs failed them the same way. I made both changes before round 2 and regraded every round 1 run with the same rules.</li>
+    <li><b>An AI helped build the test.</b> I wrote the project, the tasks and the grader with an AI assistant's help, and checked each number by running the grader myself.</li>
+  </ul>
+
+  <h2>What should you put in a CLAUDE.md file?</h2>
+  <ul>
+    <li><b>Business rules.</b> Limits, approvals, and naming that comes from a decision and not from the code.</li>
+    <li><b>Files and folders that are off limits.</b> "Never edit this" is cheap to write and costly to learn the hard way.</li>
+    <li><b>The check command.</b> The one command that must pass before the agent says it is done.</li>
+    <li><b>Skip what the code says.</b> If a rule is visible in a comment or in three places in the code, the agent will find it. You pay tokens for every line you add.</li>
+    <li><b>Test your own file.</b> Give an agent a task with one hidden rule, with and without the file. If the result is the same, the line is not earning its place.</li>
+  </ul>
+  <p>For a related look at what extra setup costs, see <a href="/blog/single-agent-vs-multi-agent-test/">my single agent vs multi agent test</a>, and <a href="/blog/claude-code-changes-scope-test/">the test of whether Claude Code stays inside the change you ask for</a>.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>What is a CLAUDE.md file?</h3><p>It is a plain text file in a project that Claude Code reads for instructions: how to run checks, how the project is laid out, and rules to follow. You can also keep one in your home folder for rules that apply to every project.</p><h3>Does a CLAUDE.md file help Claude Code?</h3><p>It depends on what is in it. In my test, a file that repeated what the code already showed made no difference: 12 of 12 runs scored full marks without one. A file with 3 rules that were not in the code raised the score from 7 to 10 checks out of 10.</p><h3>What should I put in a CLAUDE.md file?</h3><p>Put in what the agent cannot see: business rules, approval limits, off-limits files and the command that must pass before work is done. Leave out descriptions of code that the agent can read in seconds.</p><h3>Should I let Claude write my CLAUDE.md?</h3><p>As a first draft, yes. The draft in my test was accurate and had no invented facts. But it only restated the code. Add the rules that live in your head, and cut anything an agent would find by itself.</p><h3>Does a longer CLAUDE.md cost more tokens?</h3><p>A little. Runs with the hand-written file used about 5% more tokens than runs with none. Every line is read on every run, so keep the file short.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>ClaudeDevs on X, 4 December 2026: <a href="https://x.com/ClaudeDevs/status/2128934718662172914">post about Claude Code desktop app updates, including a drafted CLAUDE.md</a> (about 5,500 likes).</li>
+    <li>Claude Code docs: <a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a> (CLAUDE.md files and where they are loaded from).</li>
+    <li>Claude Code docs: <a href="https://code.claude.com/docs/en/sub-agents">Subagents</a> (each runs in its own context window, and you can set the model per subagent).</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-05.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/single-agent-vs-multi-agent-test/"><b>Single agent vs multi agent: a 3-agent chain scored the same 100% and used 3.2x the tokens</b><span>AI Lab · AI coding agents</span></a><a class="r" href="/blog/which-claude-model-is-best-for-coding/"><b>Which Claude model is best for coding? All 4 sped up my code 33–43x, then &quot;be bolder&quot; showed 9.7 million x</b><span>AI Lab · AI coding agents</span></a><a class="r" href="/blog/ai-code-review-planted-bugs/"><b>AI code review tested: Claude found 12 of 12 planted bugs, with 0 false alarms</b><span>AI Lab · AI coding agents</span></a></section><!--/seo:foot-->
+</div></main>
+
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
