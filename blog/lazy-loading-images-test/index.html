@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazy loading images tested: 44% less data, 78% with JS</title>
+<meta name="description" content="We loaded one 24-photo page 5 ways in Chrome. loading=lazy cut first-load data by 44%, a missing width and height cut it by 0%, a script by 78%.">
+<link rel="canonical" href="https://tabishapps.com/blog/lazy-loading-images-test/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="Lazy loading images tested: loading=lazy saved 44% of data, a script saved 78%">
+<meta property="og:description" content="24 photos, 5 ways to load them. loading="lazy" saved 44% of the data. With no width and height it saved nothing. A small script saved 78%.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/lazy-loading-images-test/">
+<meta property="og:image" content="https://tabishapps.com/blog/lazy-loading-images-test/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/lazy-loading-images-test/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/lazy-loading-images-test/#article", "headline": "Lazy loading images tested: loading=lazy saved 44% of data, a script saved 78%", "description": "We loaded one 24-photo page 5 ways in Chrome. loading=lazy cut first-load data by 44%, a missing width and height cut it by 0%, a script by 78%.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/lazy-loading-images-test/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/lazy-loading-images-test/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Lazy loading images tested: loading=lazy saved 44% of data, a script saved 78%", "item": "https://tabishapps.com/blog/lazy-loading-images-test/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is lazy loading images?", "acceptedAnswer": {"@type": "Answer", "text": "It means the browser delays downloading an image until it is close to the screen. In HTML you add loading=\"lazy\" to the img tag. Pages with many images load less data at the start."}}, {"@type": "Question", "name": "How do I test lazy loading images?", "acceptedAnswer": {"@type": "Answer", "text": "Open DevTools in Chrome, go to the Network tab, filter by Img and reload without scrolling. Count the requests and the kilobytes. Then scroll and watch more images arrive. Turn on throttling to see the effect on a slow connection."}}, {"@type": "Question", "name": "Should I lazy load all images?", "acceptedAnswer": {"@type": "Answer", "text": "No. Leave the image in the first screen alone and lazy load images far below it. Give every image a width and height, or lazy loading may stop working and the page will shift."}}, {"@type": "Question", "name": "How much data does lazy loading save?", "acceptedAnswer": {"@type": "Answer", "text": "In my test, loading=\"lazy\" cut the first load from 2,045 KB to 1,135 KB (44%), because Chrome still fetches images within about 1,250 px of the screen. A script with a 200 px margin cut it to 453 KB. The savings depend on how tall your rows are."}}, {"@type": "Question", "name": "Does lazy loading hurt SEO?", "acceptedAnswer": {"@type": "Answer", "text": "Not if it is done the way Google describes: images must load when they are visible in the viewport, without needing a click or scroll event. Native loading=\"lazy\" and IntersectionObserver are both on Google's list of supported methods."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Test</span><span>7 December 2026</span><span>7 min read</span></div>
+  <h1>Lazy loading images tested: loading=lazy saved 44% of data, a script saved 78%</h1>
+  <ul class="summary">
+    <li><b>The test:</b> one gallery page with 24 photos (2.0 MB), loaded 5 ways in Chrome: no lazy loading, <code>loading="lazy"</code> on everything, lazy for all but the hero image, lazy without image sizes, and a small script. 4 runs each, on a fast and a slow connection.</li>
+    <li><b>The result:</b> <code>loading="lazy"</code> cut the data fetched on first load by 44% (2,045 KB to 1,135 KB). Without <code>width</code> and <code>height</code> it saved nothing, because all 25 images loaded at once and the page shifted by 0.31. A script that loads images 200 px before they appear fetched only 453 KB (78% less), and the page painted its main image 2.3 times faster on slow 4G.</li>
+    <li><b>The advice:</b> always give images a width and height, use <code>loading="lazy"</code> for images far below the fold, and check how many images your own page really loads before you scroll.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: data fetched on first load for 5 ways of loading 24 photos. All eager 2,045 KB, loading lazy 1,135 KB, hero eager plus lazy 1,135 KB, lazy without width and height 2,045 KB, small script 453 KB. Largest Contentful Paint on slow 4G: 5.8, 5.4, 5.4, 5.8 and 2.6 seconds." width="1200" height="675">
+    <figcaption>Data fetched on first load, before any scrolling, plus Largest Contentful Paint on a slow 4G connection (median of 4 runs).</figcaption>
+  </figure>
+
+  <p class="lede">Every guide says to lazy load your images. Most also say never to lazy load the hero image. Few show what each choice does on the same page. I built one gallery page, loaded it five ways in Chrome and counted the bytes and the paint times.</p>
+
+  <p>The advice comes from <a href="https://web.dev/articles/browser-level-image-lazy-loading">web.dev's guide to browser-level lazy loading</a> and its note on <a href="https://web.dev/articles/lcp-lazy-loading">lazy loading the LCP image</a>. I wanted to see the size of each effect with my own numbers.</p>
+
+  <h2>Does lazy loading images really make a page load less data? How did I test it?</h2>
+  <p>I wrote the page, the five versions and the measuring script before the first run.</p>
+  <ul>
+    <li><b>The page:</b> a header, one hero image (1600 x 900, 231 KB) and a grid of 24 photos in 3 columns (800 x 600, about 77 KB each). Together they weigh 2.0 MB. I made the photos by code (layered noise and grain) so that anyone can rebuild the test and the files look like real JPEG photos in size. They are not real photos.</li>
+    <li><b>Five versions, same content:</b> (A) no lazy loading at all. (B) <code>loading="lazy"</code> on every image, hero included. (C) hero loads normally with <code>fetchpriority="high"</code>, the other 24 are lazy. (D) like C, but with no <code>width</code> and <code>height</code> on the images. (E) a small script with an <code>IntersectionObserver</code> that sets each image's <code>src</code> when it gets within 200 px of the screen.</li>
+    <li><b>The browser:</b> Google Chrome, headless, driven through the DevTools protocol, with a 1280 x 720 window and the cache turned off. I used two network profiles: "fast 4G" (9 Mbps, 170 ms delay) and "slow 4G" (1.6 Mbps, 150 ms delay).</li>
+    <li><b>What I measured:</b> the image requests and bytes before any scrolling, Largest Contentful Paint (LCP), Cumulative Layout Shift (CLS), and then the total after scrolling to the bottom.</li>
+    <li><b>Runs:</b> 4 per version and profile, 40 loads in all. I report the median.</li>
+  </ul>
+
+  <h2>How much data does loading="lazy" save?</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Version</th><th>Images loaded at start</th><th>Data at start</th><th>LCP, slow 4G</th><th>LCP, fast 4G</th><th>Layout shift (CLS)</th></tr></thead>
+    <tbody>
+      <tr><td>A: no lazy loading</td><td>25 of 25</td><td>2,045 KB</td><td>5.8 s</td><td>0.90 s</td><td>0</td></tr>
+      <tr><td>B: lazy on every image</td><td>13 of 25</td><td>1,135 KB</td><td>5.4 s</td><td>0.91 s</td><td>0</td></tr>
+      <tr><td>C: hero eager, rest lazy</td><td>13 of 25</td><td>1,135 KB</td><td>5.4 s</td><td>0.91 s</td><td>0</td></tr>
+      <tr><td>D: lazy, no width/height</td><td>25 of 25</td><td>2,045 KB</td><td>5.8 s</td><td>0.92 s</td><td>0.31</td></tr>
+      <tr><td>E: small script</td><td>4 of 25</td><td>453 KB</td><td>2.6 s</td><td>0.78 s</td><td>0</td></tr>
+    </tbody>
+  </table></div>
+  <p>Native lazy loading helped, but less than most people expect. Chrome still fetched 13 of the 25 images before I scrolled at all: the hero and 12 photos that were below the screen. That is 44% less data than version A, not 90%.</p>
+  <p>The reason is in Chrome's design. Browser-level lazy loading does not wait until an image is on the screen. It starts the download once the image is within a set distance of the viewport. <a href="https://web.dev/articles/browser-level-image-lazy-loading">web.dev lists those distances</a> as 1,250 px on fast connections and 2,500 px on slow ones. My rows are about 300 px tall, so four rows fell inside that margin. In my test, both network profiles loaded the same 12 photos, so the emulated slow network did not widen the margin.</p>
+
+  <figure>
+    <img src="log.jpg" alt="Terminal output of the results script: median LCP, images loaded and kilobytes at start and after scrolling for the five versions on fast and slow connections." width="1200" height="464">
+    <figcaption>The script's output for all 40 loads. Every version ends at 2,045 KB once the reader scrolls to the bottom.</figcaption>
+  </figure>
+
+  <h2>What happens to lazy loading when images have no width and height?</h2>
+  <p>It stops working. Version D loaded all 25 images at once, 2,045 KB, exactly like version A. Without sizes, each unloaded image takes up no space, so the browser thinks the whole gallery fits inside the first screen and starts every download. This is a known edge case that <a href="https://web.dev/articles/browser-level-image-lazy-loading">web.dev warns about</a>. Here it cost the whole saving.</p>
+  <p>It also broke the layout. As the images arrived, the page jumped: a Cumulative Layout Shift of 0.31, in every run. Google rates CLS above 0.25 as poor (<a href="https://web.dev/articles/cls">web.dev on CLS</a>). The fix is one line per image: add <code>width</code> and <code>height</code>.</p>
+
+  <h2>Does lazy loading the hero image hurt LCP?</h2>
+  <p>Not in this test, and that surprised me. Version B (lazy on the hero too) and version C (hero normal, with <code>fetchpriority="high"</code>) painted the main image at the same time: 5.4 s on slow 4G and 0.91 s on fast 4G. The <code>fetchpriority</code> hint changed nothing here either.</p>
+  <p>I do not read this as "it is fine". The hero image in my page sits in the HTML with known sizes and is in the first screen, so Chrome finds it and loads it right away. The documented problem appears when the browser finds the image late, for example when it is added by a script or hidden until a layout step. Official guidance is still to leave the first-screen image alone. My test only says that on a simple page, the penalty was too small to measure.</p>
+
+  <h2>Is a script better than loading="lazy"?</h2>
+  <p>On this page, yes, by a lot. The script version loaded 4 images (the hero and 3 photos) and 453 KB. On slow 4G its LCP was 2.6 s, against 5.4 s for native lazy loading and 5.8 s with no lazy loading. That is 2.3 times faster than version A.</p>
+  <p>The reason is shared bandwidth. In versions B and C the hero had to share a slow connection with 12 photos that the user could not see yet. It finished last, at the end of the queue. In version E almost nothing competed with it.</p>
+  <p>This is not a free win. A script needs JavaScript to run, the images are invisible to anything that does not run it, and the margin of 200 px is my choice, not a rule. Google says lazy loading must work without user actions such as scrolling and should load content when it is visible in the viewport (<a href="https://developers.google.com/search/docs/crawling-indexing/javascript/lazy-loading">Google Search Central</a>). An <code>IntersectionObserver</code> is on its list of safe methods. The point of the test is not "use a script", it is "check how many images your page loads before the first scroll".</p>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>One browser.</b> This is Chrome only. Firefox and Safari use different distances.</li>
+    <li><b>Emulated networks.</b> DevTools throttling is repeatable, which is why the runs agree so closely, but it is not a real phone on a real network.</li>
+    <li><b>One desktop window.</b> I did not test a phone screen, where the grid has one column and fewer images fit.</li>
+    <li><b>Made-up photos.</b> The images are generated, not real photos, so file sizes may differ from your site. The ratios between versions are the useful part.</li>
+    <li><b>A simple page.</b> No ads, fonts, scripts or CSS images competing for the same bandwidth, so the LCP effects could look different on a heavy page.</li>
+    <li><b>An AI helped build the test.</b> I wrote the plan and the measurements with an AI assistant's help, and ran every load myself.</li>
+  </ul>
+
+  <h2>What should you do with this?</h2>
+  <ul>
+    <li><b>Add width and height to every image.</b> It prevents the layout shift and keeps lazy loading working.</li>
+    <li><b>Use <code>loading="lazy"</code> for images far below the fold,</b> and keep the first-screen image on the normal path.</li>
+    <li><b>Count the images your page loads before the first scroll.</b> Open DevTools, filter the Network tab by Img and reload. If you see far more than the first screen needs, your margin is too wide for your layout.</li>
+    <li><b>For very long pages, test a script.</b> A small <code>IntersectionObserver</code> can cut more data, but weigh it against the cost of needing JavaScript.</li>
+  </ul>
+  <p>If you are weighing page speed against other costs of a website, see <a href="/blog/small-business-website-cost/">how much a small business website costs</a>.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>What is lazy loading images?</h3><p>It means the browser delays downloading an image until it is close to the screen. In HTML you add <code>loading="lazy"</code> to the <code>img</code> tag. Pages with many images load less data at the start.</p><h3>How do I test lazy loading images?</h3><p>Open DevTools in Chrome, go to the Network tab, filter by Img and reload without scrolling. Count the requests and the kilobytes. Then scroll and watch more images arrive. Turn on throttling to see the effect on a slow connection.</p><h3>Should I lazy load all images?</h3><p>No. Leave the image in the first screen alone and lazy load images far below it. Give every image a width and height, or lazy loading may stop working and the page will shift.</p><h3>How much data does lazy loading save?</h3><p>In my test, <code>loading="lazy"</code> cut the first load from 2,045 KB to 1,135 KB (44%), because Chrome still fetches images within about 1,250 px of the screen. A script with a 200 px margin cut it to 453 KB. The savings depend on how tall your rows are.</p><h3>Does lazy loading hurt SEO?</h3><p>Not if it is done the way Google describes: images must load when they are visible in the viewport, without needing a click or scroll event. Native <code>loading="lazy"</code> and <code>IntersectionObserver</code> are both on Google's list of supported methods.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>web.dev: <a href="https://web.dev/articles/browser-level-image-lazy-loading">Browser-level image lazy loading for the web</a> (distance thresholds, width and height).</li>
+    <li>web.dev: <a href="https://web.dev/articles/lcp-lazy-loading">Don't lazy-load your LCP image</a>.</li>
+    <li>web.dev: <a href="https://web.dev/articles/cls">Cumulative Layout Shift</a> (the 0.1 and 0.25 limits).</li>
+    <li>Google Search Central: <a href="https://developers.google.com/search/docs/crawling-indexing/javascript/lazy-loading">Fix lazy-loaded content</a>.</li>
+    <li>MDN: <a href="https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver">IntersectionObserver</a>.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-07.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/claude-code-swift-test/"><b>Claude Code Swift test: 18 of 18 programs correct in Swift, TypeScript and Python</b><span>AI Lab · AI coding agents</span></a><a class="r" href="/blog/claude-md-file-test/"><b>CLAUDE.md file tested: 12 runs gained nothing from it, until it held rules the code hides</b><span>AI Lab · AI coding agents</span></a><a class="r" href="/blog/single-agent-vs-multi-agent-test/"><b>Single agent vs multi agent: a 3-agent chain scored the same 100% and used 3.2x the tokens</b><span>AI Lab · AI coding agents</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
