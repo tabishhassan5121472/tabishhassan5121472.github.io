@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brotli vs gzip tested: 16% smaller, 53x slower</title>
+<meta name="description" content="We compressed 268 real web files with gzip, Brotli and zstd at 12 levels. Brotli 11 was 16% smaller than gzip but 53x slower. Brotli 5: 7% smaller, faster.">
+<link rel="canonical" href="https://tabishapps.com/blog/brotli-vs-gzip-test/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="Brotli vs gzip tested: 16% smaller files, but level 11 took 53x longer">
+<meta property="og:description" content="24 photos, 5 ways to load them. loading="lazy" saved 44% of the data. With no width and height it saved nothing. A small script saved 78%.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/brotli-vs-gzip-test/">
+<meta property="og:image" content="https://tabishapps.com/blog/brotli-vs-gzip-test/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/brotli-vs-gzip-test/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/brotli-vs-gzip-test/#article", "headline": "Brotli vs gzip tested: 16% smaller files, but level 11 took 53x longer", "description": "We compressed 268 real web files with gzip, Brotli and zstd at 12 levels. Brotli 11 was 16% smaller than gzip but 53x slower. Brotli 5: 7% smaller, faster.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/brotli-vs-gzip-test/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/brotli-vs-gzip-test/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Brotli vs gzip tested: 16% smaller files, but level 11 took 53x longer", "item": "https://tabishapps.com/blog/brotli-vs-gzip-test/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Brotli better than gzip?", "acceptedAnswer": {"@type": "Answer", "text": "For web text files, yes. In my test of 268 files, Brotli at level 5 was 7% smaller than gzip level 6, and at level 11 it was 16% smaller. The better result at level 11 comes with a much slower compression."}}, {"@type": "Question", "name": "Is Brotli faster than gzip?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the level. Brotli 4 and 5 compressed the set 2.7 and 1.6 times faster than gzip 6. Brotli 11 was 53 times slower. Decompression was about the same speed for both."}}, {"@type": "Question", "name": "What Brotli compression level should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Use level 11 for static files compressed once at build time. Use level 4 or 5 for responses compressed on every request. Levels between 6 and 10 cost more time for small extra savings."}}, {"@type": "Question", "name": "Brotli vs gzip vs zstd: which one wins?", "acceptedAnswer": {"@type": "Answer", "text": "Brotli 11 gave the smallest files (24.0% of the original). zstd gave the fastest compression and decompression, with slightly bigger files at low levels. gzip is the slowest to improve: level 9 saved only 0.3% over level 6."}}, {"@type": "Question", "name": "Does Brotli work in all browsers?", "acceptedAnswer": {"@type": "Answer", "text": "Every current major browser supports Brotli over HTTPS, and a server sends it only when the browser lists br in its Accept-Encoding header. Keep a gzip fallback for older clients."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Test</span><span>8 December 2026</span><span>7 min read</span></div>
+  <h1>Brotli vs gzip tested: 16% smaller files, but level 11 took 53x longer</h1>
+  <ul class="summary">
+    <li><b>The test:</b> 268 real web files (16 MB of JavaScript, CSS, HTML and JSON from our own built sites), compressed with gzip, Brotli and zstd at 12 settings. For each setting I measured the size and the time to compress and to decompress.</li>
+    <li><b>The result:</b> Brotli at its top level (11) made the files 16% smaller than gzip's default level 6, but took 53 times longer to compress (27 s against 0.5 s). Brotli at level 5 was 7% smaller and faster than gzip. gzip level 9 gained only 0.3%.</li>
+    <li><b>The advice:</b> use Brotli 11 only for files you compress once at build time. For files compressed on every request, use Brotli 4 or 5.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: size and compress time of 16 MB of web files at 8 settings. gzip 6 is 4.40 MB. Brotli 11 is 3.68 MB, 16% smaller, but takes 53 times longer to compress. Brotli 5 is 4.09 MB, 7% smaller, in 0.6 times the time. zstd 3 is 3% bigger but 0.1 times the time." width="1200" height="675">
+    <figcaption>Compressed size of the same 16 MB of web files, and time to compress it compared with gzip level 6 (best of 3 runs).</figcaption>
+  </figure>
+
+  <p class="lede">Everyone agrees that Brotli beats gzip for web files. The advice you read less often is by how much, and what it costs your server. I took 268 real files, compressed them at every level that matters, and wrote down the size and the time.</p>
+
+  <p>Other guides, such as <a href="https://paulcalvano.com/2024-03-19-choosing-between-gzip-brotli-and-zstandard-compression">Paul Calvano's comparison of gzip, Brotli and zstd</a> and the <a href="https://blog.cloudflare.com/results-experimenting-brotli/">Cloudflare experiment with Brotli</a>, give the same direction. I wanted a number for each level, on the files a normal site serves, with the time next to the size.</p>
+
+  <h2>Brotli vs gzip: is Brotli really better, and how did I test it?</h2>
+  <p>I wrote the plan and the script before the first run.</p>
+  <ul>
+    <li><b>The files.</b> All unique files of 1 KB or more in our own site folder, found by content hash so a copy never counts twice: 88 JavaScript files (10.8 MB, minified Next.js chunks), 28 CSS files (1.7 MB), 146 HTML pages (3.2 MB) and 6 JSON files (0.3 MB). That is 268 files and 16.1 MB.</li>
+    <li><b>The codecs.</b> Node 26's built-in <code>zlib</code>: gzip at levels 1, 6 and 9; Brotli at 1, 4, 5, 9 and 11; zstd at 1, 3, 9 and 19.</li>
+    <li><b>The measure.</b> Total compressed bytes for each file type, the time to compress the whole set one file at a time, and the time to decompress it. Each timing is the best of 3 runs on one core of an Apple M3 Pro.</li>
+    <li><b>The check.</b> Every compressed file was decompressed and compared byte for byte with the original. A mismatch would have stopped the script.</li>
+    <li><b>The baseline.</b> gzip level 6, the default in most servers. "Smaller" always means smaller than that.</li>
+  </ul>
+
+  <h2>How much smaller is Brotli than gzip?</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Setting</th><th>Total size</th><th>% of original</th><th>vs gzip 6</th><th>Compress time</th><th>Decompress time</th></tr></thead>
+    <tbody>
+      <tr><td>gzip 1</td><td>5,231,542</td><td>32.6%</td><td>13% bigger</td><td>184 ms</td><td>46 ms</td></tr>
+      <tr><td>gzip 6</td><td>4,616,904</td><td>28.7%</td><td>baseline</td><td>512 ms</td><td>44 ms</td></tr>
+      <tr><td>gzip 9</td><td>4,605,152</td><td>28.7%</td><td>0.3% smaller</td><td>490 ms</td><td>47 ms</td></tr>
+      <tr><td>Brotli 1</td><td>5,181,772</td><td>32.3%</td><td>12% bigger</td><td>87 ms</td><td>70 ms</td></tr>
+      <tr><td>Brotli 4</td><td>4,577,761</td><td>28.5%</td><td>0.8% smaller</td><td>188 ms</td><td>39 ms</td></tr>
+      <tr><td>Brotli 5</td><td>4,291,971</td><td>26.7%</td><td>7.0% smaller</td><td>324 ms</td><td>43 ms</td></tr>
+      <tr><td>Brotli 9</td><td>4,210,889</td><td>26.2%</td><td>8.8% smaller</td><td>564 ms</td><td>55 ms</td></tr>
+      <tr><td>Brotli 11</td><td>3,857,853</td><td>24.0%</td><td>16.4% smaller</td><td>27,021 ms</td><td>52 ms</td></tr>
+      <tr><td>zstd 1</td><td>5,034,235</td><td>31.3%</td><td>9% bigger</td><td>40 ms</td><td>18 ms</td></tr>
+      <tr><td>zstd 3</td><td>4,756,996</td><td>29.6%</td><td>3% bigger</td><td>58 ms</td><td>17 ms</td></tr>
+      <tr><td>zstd 9</td><td>4,352,105</td><td>27.1%</td><td>5.7% smaller</td><td>277 ms</td><td>16 ms</td></tr>
+      <tr><td>zstd 19</td><td>4,194,173</td><td>26.1%</td><td>9.2% smaller</td><td>4,447 ms</td><td>21 ms</td></tr>
+    </tbody>
+  </table></div>
+  <p>Yes, Brotli is smaller, and the size depends on the level. At level 4 it is almost the same as gzip 6. At level 5 it is 7% smaller. At level 11 it is 16% smaller. The saving is not the same for every file type:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>File type</th><th>gzip 6</th><th>Brotli 5</th><th>Brotli 11</th><th>Brotli 11 vs gzip 6</th></tr></thead>
+    <tbody>
+      <tr><td>JavaScript (10.8 MB)</td><td>3,277,948</td><td>3,054,349</td><td>2,767,371</td><td>15.6% smaller</td></tr>
+      <tr><td>CSS (1.7 MB)</td><td>346,224</td><td>333,154</td><td>296,390</td><td>14.4% smaller</td></tr>
+      <tr><td>HTML (3.2 MB)</td><td>903,848</td><td>820,026</td><td>721,152</td><td>20.2% smaller</td></tr>
+      <tr><td>JSON (0.3 MB)</td><td>88,884</td><td>84,442</td><td>72,940</td><td>17.9% smaller</td></tr>
+    </tbody>
+  </table></div>
+  <p>HTML gained the most. Brotli ships with a built-in dictionary of common web words and tags, defined in <a href="https://datatracker.ietf.org/doc/html/rfc7932">RFC 7932</a>, and HTML repeats those words a lot. Minified JavaScript has fewer of them.</p>
+
+  <figure>
+    <img src="log.jpg" alt="Terminal output of the test script: total bytes, percent of original, compress time and decompress time for gzip, Brotli and zstd at 12 settings." width="1200" height="474">
+    <figcaption>The script's totals for all 268 files.</figcaption>
+  </figure>
+
+  <h2>How much slower is Brotli level 11?</h2>
+  <p>Much slower. Compressing the 16 MB took 27 seconds at Brotli 11, against 0.5 seconds for gzip 6. That is 53 times longer, or about 1.7 seconds per megabyte. The biggest JavaScript set alone took 21 seconds. Level 9 is the cliff edge: it needs 564 ms for the same set, and level 11 is 48 times that.</p>
+  <p>For a file you build once and serve a million times, 1.7 seconds per MB is nothing. For an HTML page generated on every request, it is a problem. A 100 KB page would spend about 170 ms in the compressor at level 11 (scaled from my totals), against about 2 ms at level 5.</p>
+  <p>Decompression was not the issue. All the settings took 40 to 70 ms for the whole 16 MB, so the visitor's browser will not notice which one you chose.</p>
+
+  <h2>Is Brotli 5 the best level for dynamic pages?</h2>
+  <p>For this data, it is the best of the cheap ones. Brotli 5 was 7% smaller than gzip 6 and compressed 1.6 times faster. Brotli 4 was almost the same size as gzip 6 (0.8% smaller) and 2.7 times faster. Brotli 9 gained only 1.8 points over level 5, at 1.7 times the time. If your server compresses on the fly, 4 or 5 is the sensible range; the extra levels cost much more than they save.</p>
+  <p>Brotli level 1 is the one to avoid. It was faster than everything else, but 12% bigger than gzip 6, and the slowest to decompress here.</p>
+
+  <h2>Is gzip level 9 worth it?</h2>
+  <p>No. gzip 9 was 0.3% smaller than gzip 6 in total and not faster or slower in any way you would notice (490 ms against 512 ms, which is noise). If you stay with gzip, level 6 is the right default. If you want a smaller file, change the algorithm, not the level.</p>
+
+  <h2>What about zstd?</h2>
+  <p>zstd is the fast one. At level 3 it compressed the whole set in 58 ms, nine times faster than gzip 6, and decompressed it 2.6 times faster (17 ms against 44 ms). The price is size: 3% bigger than gzip 6. At level 9 it was 5.7% smaller than gzip in about half the time, so zstd 9 is a fair rival to Brotli 5 (7% smaller, 324 ms). At level 19 it reached 9.2% smaller but needed 4.4 seconds, and Brotli 11 still beat it by 8% in size.</p>
+  <p>Whether you can use zstd depends on the client. Browsers only get what they ask for in the <code>Accept-Encoding</code> header, so check <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Encoding">MDN's list of content encodings</a> and your visitors' browsers before you switch. Brotli is already supported by every modern browser over HTTPS.</p>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>One set of files.</b> 67% of the bytes are minified JavaScript from one build tool (Next.js). Your files will give other percentages, though the order of the settings should stay the same.</li>
+    <li><b>One implementation.</b> I used the Brotli and zstd versions inside Node 26. nginx, Apache, Cloudflare and other servers use their own builds and may differ in speed.</li>
+    <li><b>One machine and one core.</b> An Apple M3 Pro. Absolute times will change; the ratios are the useful part.</li>
+    <li><b>No network.</b> I measured bytes, not page load times. The real gain depends on the connection, and on whether your files are already cached.</li>
+    <li><b>Text files only.</b> Images and fonts such as WOFF2 are already compressed and gain almost nothing from any of these codecs.</li>
+    <li><b>No shared dictionaries.</b> Custom dictionaries can make all three smaller and are a different topic.</li>
+    <li><b>An AI helped build the test.</b> I wrote the plan and the script with an AI assistant's help, and ran it myself.</li>
+  </ul>
+
+  <h2>What should you do with this?</h2>
+  <ul>
+    <li><b>Compress static files once, at build time, with Brotli 11.</b> You pay 1.7 seconds per MB one time, and every visitor gets files 14 to 20% smaller than gzip.</li>
+    <li><b>For pages built on every request, use Brotli 4 or 5.</b> You get a small size win at lower CPU cost than gzip 6.</li>
+    <li><b>Keep gzip as a fallback at level 6.</b> Do not use level 9.</li>
+    <li><b>Do not compress images or fonts again.</b> Smaller images come from the format and the loading strategy, as in <a href="/blog/lazy-loading-images-test/">our lazy loading test</a>.</li>
+    <li><b>Test your own files.</b> The script is about 40 lines. Run it on your build folder before you change a server setting.</li>
+  </ul>
+  <p>If you are weighing page speed against other costs of a website, see <a href="/blog/small-business-website-cost/">how much a small business website costs</a>.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>Is Brotli better than gzip?</h3><p>For web text files, yes. In my test of 268 files, Brotli at level 5 was 7% smaller than gzip level 6, and at level 11 it was 16% smaller. The better result at level 11 comes with a much slower compression.</p><h3>Is Brotli faster than gzip?</h3><p>It depends on the level. Brotli 4 and 5 compressed the set 2.7 and 1.6 times faster than gzip 6. Brotli 11 was 53 times slower. Decompression was about the same speed for both.</p><h3>What Brotli compression level should I use?</h3><p>Use level 11 for static files compressed once at build time. Use level 4 or 5 for responses compressed on every request. Levels between 6 and 10 cost more time for small extra savings.</p><h3>Brotli vs gzip vs zstd: which one wins?</h3><p>Brotli 11 gave the smallest files (24.0% of the original). zstd gave the fastest compression and decompression, with slightly bigger files at low levels. gzip is the slowest to improve: level 9 saved only 0.3% over level 6.</p><h3>Does Brotli work in all browsers?</h3><p>Every current major browser supports Brotli over HTTPS, and a server sends it only when the browser lists <code>br</code> in its Accept-Encoding header. Keep a gzip fallback for older clients.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>IETF: <a href="https://datatracker.ietf.org/doc/html/rfc7932">RFC 7932, Brotli Compressed Data Format</a> (the built-in dictionary).</li>
+    <li>MDN: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Encoding">Content-Encoding</a> (gzip, br, zstd).</li>
+    <li>Node.js docs: <a href="https://nodejs.org/api/zlib.html">zlib</a> (gzip, Brotli and zstd functions and options).</li>
+    <li>Paul Calvano: <a href="https://paulcalvano.com/2024-03-19-choosing-between-gzip-brotli-and-zstandard-compression">Choosing between gzip, Brotli and zStandard compression</a>.</li>
+    <li>Cloudflare: <a href="https://blog.cloudflare.com/results-experimenting-brotli/">Results of experimenting with Brotli for dynamic web content</a>.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-08.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/lazy-loading-images-test/"><b>Lazy loading images tested: loading=lazy saved 44% of data, a script saved 78%</b><span>Test · Web performance</span></a><a class="r" href="/blog/claude-code-swift-test/"><b>Claude Code Swift test: 18 of 18 programs correct in Swift, TypeScript and Python</b><span>AI Lab · AI coding agents</span></a><a class="r" href="/blog/claude-md-file-test/"><b>CLAUDE.md file tested: 12 runs gained nothing from it, until it held rules the code hides</b><span>AI Lab · AI coding agents</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
