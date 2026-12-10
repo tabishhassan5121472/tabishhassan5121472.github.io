@@ -127,7 +127,7 @@ body[data-state=ios] .pager, body[data-state=web] .pager, body[data-state=system
 
 /* library sections (the stage dims here) */
 .library { position: relative; }
-.library::before { content: ""; position: absolute; inset: -20vh 0 0; background: linear-gradient(180deg, transparent, rgba(9,5,26,.55) 20vh); z-index: -1; pointer-events: none; }
+.library::before { content: ""; position: absolute; inset: -20vh 0 -30vh; background: linear-gradient(180deg, transparent, rgba(9,5,26,.55) 20vh, rgba(9,5,26,.55) calc(100% - 50vh), transparent); z-index: -1; pointer-events: none; }
 .block { padding: 14vh 0 4vh; }
 .sys-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
 .sys { border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }

@@ -242,7 +242,7 @@ const STATES = {
   four:    {pose: 'four',  x: 0.55, y: -0.6,  s: 1.0, ry: -0.15, rz: 0, rx: 0, tiles: 'away', focus: null, theme: ['#3a63ff', '#6ad1ff']},
   ways:    {pose: 'open',  x: 0.0,  y: -0.9,  s: 0.9, ry: 0.0,  rz: 0, rx: -0.9, tiles: 'palm', focus: null, theme: ['#7b5cff', '#ffd27a']},
   rest:    {pose: 'open',  x: 0.0,  y: -2.6,  s: 0.9, ry: 0.0,  rz: 0, rx: -0.6, tiles: 'away', focus: null, theme: ['#2b1d63', '#4a3aa8'], dim: true},
-  contact: {pose: 'point', x: 0.45, y: -0.55, s: 0.95, ry: -0.3, rz: 0.15, rx: 0, tiles: 'stars', focus: null, theme: ['#22c6c0', '#7b5cff']},
+  contact: {pose: 'point', x: 0.5,  y: -0.55, s: 0.95, ry: -0.3, rz: 0.15, rx: 0, tiles: 'stars', focus: null, theme: ['#22c6c0', '#7b5cff']},
 };
 const cur = {x: 0, y: -0.55, s: 1, rx: 0, ry: -0.25, rz: 0.05, beam: 1, dim: 0};
 const want = {...cur};
@@ -280,11 +280,11 @@ export function setState(name) {
 let tileMode = 'cloud';
 function layoutTiles(mode) {
   tileMode = mode;
-  if (mode === 'cloud') cloud(new THREE.Vector3(0, 0.55, -0.1), mobile ? 0.45 : 0.55);
+  if (mode === 'cloud') cloud(new THREE.Vector3(mobile ? 0 : 0.18, 0.55, -0.1), mobile ? 0.45 : 0.55);
   if (mode === 'scatter') cloud(new THREE.Vector3(-0.2, 0.2, -0.8), 1.5);
   if (mode === 'palm') tiles.forEach((t, i) => { const a = (i / tiles.length) * Math.PI * 2; t.userData.home.set(Math.cos(a) * 0.55, 0.35 + Math.sin(a * 2) * 0.08 + (i % 3) * 0.12, Math.sin(a) * 0.4); t.userData.homeRot.set(0.3, a, 0); });
   if (mode === 'away') tiles.forEach((t, i) => { const a = (i / tiles.length) * Math.PI * 2; t.userData.home.set(Math.cos(a) * 2.6, Math.sin(a) * 1.6 + 0.4, -1.5); t.userData.homeRot.set(0, 0, a); });
-  if (mode === 'stars') tiles.forEach((t, i) => { t.userData.home.set((mobile ? -0.8 : 0.35) + ((i * 47) % 13) / 13 * (mobile ? 1.6 : 1.5), 0.15 + ((i * 29) % 11) / 11 * 0.75, -0.9 - ((i * 13) % 5) * 0.15); t.userData.homeRot.set(0, 0, 0); });
+  if (mode === 'stars') { const n = tiles.length, half = Math.ceil(n / 2); tiles.forEach((t, i) => { const ring = i % 2, k2 = Math.floor(i / 2) / Math.max(1, half - 1), a = Math.PI * (mobile ? 0.1 + 0.8 * k2 : 0.02 + 0.6 * k2), r = 0.62 + ring * 0.36; t.userData.home.set(Math.cos(a) * r * 1.35, 0.05 + Math.sin(a) * r, -0.3 - ring * 0.2); t.userData.homeRot.set(0, 0, 0); }); }
 }
 setState('hero');
 
@@ -306,8 +306,14 @@ function tick(dt) {
   const k = reduce ? 1 : 1 - Math.exp(-dt * 3.2);
   for (const key of ['x', 'y', 's', 'rx', 'ry', 'rz', 'dim']) cur[key] += (want[key] - cur[key]) * k;
   col1.lerp(wcol1, k); col2.lerp(wcol2, k);
-  const aspect = camera.aspect, spanX = mobile ? 0 : Math.min(1.2, aspect * 0.75);
-  hand.position.set(cur.x * spanX, cur.y + (mobile ? -0.35 : 0) + (reduce ? 0 : Math.sin(t * 0.8) * 0.025), 0);
+  // size and place the 3D against the content column, not the window: on a tall or zoomed-out window
+  // the hand keeps its size next to the text instead of filling the screen
+  const vw = innerWidth, vh = innerHeight, Hw = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+  const f = Math.min(1, 900 / vh), wrapW = Math.min(1240, vw - 48);
+  const xPx = mobile ? 0 : cur.x * wrapW * 0.5 * 1.05;
+  world.scale.setScalar(f); world.position.set(xPx / vh * Hw, (1 - f) * -0.15, 0);
+  tipGlow.scale.setScalar(0.2 * f);
+  hand.position.set(0, cur.y + (mobile ? -0.35 : 0) + (reduce ? 0 : Math.sin(t * 0.8) * 0.025), 0);
   hand.scale.setScalar(cur.s * (mobile ? 0.85 : 1));
   hand.rotation.set(cur.rx + pointer.y * 0.08, cur.ry + pointer.x * 0.18, cur.rz);
   updateRig(dt);
@@ -315,7 +321,8 @@ function tick(dt) {
   if (tipBone) tipBone.getWorldPosition(tipPos); else tipPos.set(0, 0.6, 0);
   tipGlow.position.copy(tipPos); tipGlow.material.opacity = (state === 'work' || state === 'ways' || cur.dim > 0.5) ? 0.25 : 0.95;
   tipLight.position.copy(tipPos).add(new THREE.Vector3(0, 0.05, 0.25)); tipLight.color.copy(col2);
-  beamRoot.position.set(tipPos.x, tipPos.y, -1.4);
+  const tipL = world.worldToLocal(tipPos.clone());
+  beamRoot.position.set(tipL.x, tipL.y, -1.4);
   beamMat.uniforms.uTime.value = t; beamMat.uniforms.uColor.value.copy(col1); beamMat.uniforms.uColor2.value.copy(col2); beamMat.uniforms.uAlpha.value = 1 - cur.dim * 0.7;
   if (!reduce) updateBeams(t); else if (t < 0.1) updateBeams(0);
   rim.color.copy(col1);
@@ -324,9 +331,10 @@ function tick(dt) {
     const u = tile.userData; const isFocus = focusKey && serviceTiles[focusKey] === tile;
     u.active += ((isFocus ? 1 : 0) - u.active) * k;
     const bob = reduce ? 0 : Math.sin(t * 0.9 + u.phase) * 0.04;
-    let tx = u.home.x + tipPos.x * (tileMode === 'cloud' ? 1 : 0), ty = u.home.y + bob + (tileMode === 'cloud' ? tipPos.y - 0.55 : 0), tz = u.home.z;
+    const follow = tileMode === 'cloud' || tileMode === 'stars';
+    let tx = u.home.x + (follow ? tipL.x : 0), ty = u.home.y + bob + (tileMode === 'cloud' ? tipL.y - 0.55 : tileMode === 'stars' ? tipL.y : 0), tz = u.home.z;
     if (tileMode === 'palm') { tx = hand.position.x + u.home.x; ty = hand.position.y + 0.9 + u.home.y + bob; }
-    if (isFocus) { tx = tipPos.x + 0.02; ty = tipPos.y + 0.17; tz = tipPos.z + 0.05; }
+    if (isFocus) { tx = tipL.x + 0.02; ty = tipL.y + 0.17; tz = tipL.z + 0.05; }
     tile.position.x += (tx - tile.position.x) * k; tile.position.y += (ty - tile.position.y) * k; tile.position.z += (tz - tile.position.z) * k;
     const sc = 1 + u.active * 0.9; tile.scale.setScalar(tile.scale.x + (sc - tile.scale.x) * k);
     tile.rotation.x += ((isFocus ? 0 : u.homeRot.x + Math.sin(t * 0.5 + u.phase) * 0.15) - tile.rotation.x) * k;
@@ -337,7 +345,7 @@ function tick(dt) {
   // card
   const wantCard = state === 'work' ? 1 : 0; cardScale += (wantCard - cardScale) * k;
   card.scale.setScalar(Math.max(0.001, cardScale));
-  card.position.set(tipPos.x - 0.05, tipPos.y + 0.12, tipPos.z + 0.25); card.rotation.set(0, -0.25 + Math.sin(t * 0.6) * 0.05, 0.06);
+  card.position.set(tipL.x - 0.05, tipL.y + 0.12, tipL.z + 0.25); card.rotation.set(0, -0.25 + Math.sin(t * 0.6) * 0.05, 0.06);
   canvas.style.opacity = String(1 - cur.dim * 0.65);
   const sp = tipPos.clone().project(camera);
   bgMat.uniforms.uFocus.value.lerp(new THREE.Vector2(sp.x * 0.5 + 0.5, sp.y * 0.5 + 0.5), k);

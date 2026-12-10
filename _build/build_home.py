@@ -21,7 +21,7 @@ MAIL = "mailto:tabishhassan01998@gmail.com?subject=Project%20enquiry"
 STORE = "sass-products-hub/"
 N_TPL = len(WORK["templates"]) + 1  # plus Aurelo
 TPL_FROM = min(float(t["price"]) for t in WORK["templates"])
-V = "3"  # bump to refresh cached css/js
+V = "4"  # bump to refresh cached css/js
 
 SYS_ORDER = ["GymWren", "ClinArbor", "Passwell", "Binwright", "Keyfold", "SlateOne", "StaffCairn", "PipeCore", "Sumwright",
              "LessonMoor", "Lettrove", "ChairTime", "RouteBase", "DispatchDesk", "GatherOps", "ShelfMark", "BillPath"]
