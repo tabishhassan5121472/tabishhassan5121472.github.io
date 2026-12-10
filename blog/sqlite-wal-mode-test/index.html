@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQLite WAL mode tested: 34x faster, 0 failed reads</title>
+<meta name="description" content="We tested SQLite WAL mode against the default journal on one Mac: 34x more commits per second, and 0 failed reads against 14% in the default mode.">
+<link rel="canonical" href="https://tabishapps.com/blog/sqlite-wal-mode-test/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="SQLite WAL mode tested: 34x faster commits, 0 failed reads">
+<meta property="og:description" content="24 photos, 5 ways to load them. loading="lazy" saved 44% of the data. With no width and height it saved nothing. A small script saved 78%.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/sqlite-wal-mode-test/">
+<meta property="og:image" content="https://tabishapps.com/blog/sqlite-wal-mode-test/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/sqlite-wal-mode-test/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/sqlite-wal-mode-test/#article", "headline": "SQLite WAL mode tested: 34x faster commits, 0 failed reads", "description": "We tested SQLite WAL mode against the default journal on one Mac: 34x more commits per second, and 0 failed reads against 14% in the default mode.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/sqlite-wal-mode-test/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/sqlite-wal-mode-test/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "SQLite WAL mode tested: 34x faster commits, 0 failed reads", "item": "https://tabishapps.com/blog/sqlite-wal-mode-test/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is SQLite WAL mode?", "acceptedAnswer": {"@type": "Answer", "text": "WAL (write-ahead logging) is a journal mode where changes are appended to a separate log file instead of copying old pages to a rollback journal. Readers can keep reading while a writer appends. Turn it on with PRAGMA journal_mode=WAL; ."}}, {"@type": "Question", "name": "Is SQLite WAL mode faster?", "acceptedAnswer": {"@type": "Answer", "text": "For many small commits, yes. In my test of 5,000 single-row commits, WAL with synchronous=NORMAL was 34 times faster than the default and WAL with FULL was 8 times faster. For one large transaction it made no difference."}}, {"@type": "Question", "name": "Does WAL mode stop \"database is locked\" errors?", "acceptedAnswer": {"@type": "Answer", "text": "It stops readers from being blocked by a writer: in my test none of 7,419 reads failed, against 14% in the default mode. Writers still take turns, so two writing processes can still get \"database is locked\" and need a busy timeout."}}, {"@type": "Question", "name": "Is WAL mode safe?", "acceptedAnswer": {"@type": "Answer", "text": "The database file stays consistent. With synchronous=NORMAL the last committed transactions can be lost after a power failure. Use FULL if you cannot accept that."}}, {"@type": "Question", "name": "Is WAL the default in SQLite?", "acceptedAnswer": {"@type": "Answer", "text": "No. The default is the rollback journal ( DELETE ). WAL must be enabled per database, and the setting is stored in the file."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Test</span><span>10 December 2026</span><span>7 min read</span></div>
+  <h1>SQLite WAL mode tested: 34x faster commits, 0 failed reads</h1>
+  <ul class="summary">
+    <li><b>The test:</b> one Python script, one SQLite file on disk, one Mac. I inserted rows with the default settings and with WAL mode, with different transaction sizes, with and without indexes, and with three readers running while a writer committed.</li>
+    <li><b>The result:</b> with one commit per row, WAL mode with <code>synchronous=NORMAL</code> wrote 33,163 rows a second against 985 for the default, which is 34 times faster. With readers running at the same time, 14% of reads failed in the default mode and none failed in WAL mode. Putting all rows in one transaction beat both: 466,912 rows a second.</li>
+    <li><b>The advice:</b> batch your writes first, then switch on WAL mode for a database that is read and written at the same time. Know that <code>NORMAL</code> trades a little durability for the speed.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: SQLite inserts per second with one commit per row. Default settings 985 rows per second, WAL mode with sync FULL 8,147 (8x), WAL mode with sync NORMAL 33,163 (34x), all rows in one transaction 466,912 (474x). With readers running, 446 of 3,131 reads failed in default mode and 0 of 7,419 in WAL mode." width="1200" height="675">
+    <figcaption>Rows inserted per second for the same 5,000 rows (bar length is log scale), and failed reads while a writer was running. Median of 3 runs.</figcaption>
+  </figure>
+
+  <p class="lede">Every SQLite guide says "turn on WAL mode". Few say what it changes in numbers, or when it does nothing. I ran the same script in every mode and wrote down what happened.</p>
+
+  <p>SQLite's own page on <a href="https://www.sqlite.org/wal.html">write-ahead logging</a> explains how it works and says it is faster in most cases. A <a href="https://sqlite.org/forum/forumpost/c294a22f06">forum thread on WAL speed</a> argues that it is about concurrency more than speed. I wanted both answers from one test on a normal laptop.</p>
+
+  <h2>What is SQLite WAL mode, and how did I test it?</h2>
+  <p>By default SQLite uses a <b>rollback journal</b>. Before it changes the database file, it copies the old pages to a journal file, and it forces data to disk several times at every commit. In <b>WAL mode</b> it appends new pages to a separate log file and forces data to disk less often. Readers keep reading the old data while a writer appends. I wrote the plan and the script first.</p>
+  <ul>
+    <li><b>The data.</b> A table with an integer key, an email, a score and a name. Rows were generated with a fixed seed so every run used the same rows.</li>
+    <li><b>The machine.</b> An Apple M3 Pro, Python 3.9.6 with SQLite 3.54.0, a fresh database file on the internal SSD for every run. Each number is the median of 3 runs.</li>
+    <li><b>The write tests.</b> 5,000 rows with one commit per row (SQLite's "autocommit"), in four settings. Then 100,000 rows with 10, 100, 1,000, 10,000 and 100,000 rows per transaction.</li>
+    <li><b>The read test.</b> One writer process and three reader processes ran for 8 seconds against one file. The writer inserted one row per commit. Each reader ran a small query in a loop. I set a 50 ms busy timeout, so a blocked call gave up fast and was counted as a failure. Three runs per mode.</li>
+    <li><b>The index tests.</b> 100,000 rows in one transaction with 0, 1, 2 and 3 secondary indexes, and 200 lookups in a table of 1 million rows, with and without an index.</li>
+  </ul>
+
+  <h2>How much faster is WAL mode for writes?</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Setting (5,000 rows, one commit per row)</th><th>Time</th><th>Rows per second</th><th>vs default</th></tr></thead>
+    <tbody>
+      <tr><td>Default (rollback journal, <code>synchronous=FULL</code>)</td><td>5.08 s</td><td>985</td><td>baseline</td></tr>
+      <tr><td>Default journal, <code>synchronous=OFF</code> (unsafe)</td><td>3.38 s</td><td>1,480</td><td>1.5x</td></tr>
+      <tr><td>WAL, <code>synchronous=FULL</code></td><td>0.61 s</td><td>8,147</td><td>8x</td></tr>
+      <tr><td>WAL, <code>synchronous=NORMAL</code></td><td>0.15 s</td><td>33,163</td><td>34x</td></tr>
+      <tr><td>All 5,000 rows in one transaction (default settings)</td><td>0.011 s</td><td>466,912</td><td>474x</td></tr>
+    </tbody>
+  </table></div>
+  <p>WAL mode alone gave 8 times more commits per second. Adding <code>synchronous=NORMAL</code>, which the <a href="https://www.sqlite.org/pragma.html#pragma_synchronous">SQLite docs</a> describe as safe against corruption in WAL mode, made it 34 times faster. Turning the safety off in the default mode gained little (1.5x). The cost of the default mode is not only the syncing: every commit also creates and deletes a journal file.</p>
+
+  <figure>
+    <img src="log.jpg" alt="Terminal output of the benchmark: seconds and rows per second for 16 settings." width="1200" height="470">
+    <figcaption>The script's output for all write tests.</figcaption>
+  </figure>
+
+  <h2>Is one transaction faster than WAL mode?</h2>
+  <p>Yes, by a lot. The slow part of SQLite inserts is the commit, not the insert. Wrapping 5,000 inserts in one transaction took 11 milliseconds, 474 times faster than the default. Batch size shows the curve (100,000 rows, default settings):</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Rows per transaction</th><th>Rows per second</th></tr></thead>
+    <tbody>
+      <tr><td>1 (2,000 rows only, to save time)</td><td>676</td></tr>
+      <tr><td>10</td><td>6,912</td></tr>
+      <tr><td>100</td><td>49,395</td></tr>
+      <tr><td>1,000</td><td>333,449</td></tr>
+      <tr><td>10,000</td><td>501,486</td></tr>
+      <tr><td>100,000</td><td>953,886</td></tr>
+    </tbody>
+  </table></div>
+  <p>Most of the gain comes by 1,000 rows per transaction. WAL mode did not help bulk loads: 100,000 rows in one transaction with WAL and <code>NORMAL</code> ran at 858,506 rows a second, a little under the default (953,886). Once you have few commits, the journal type hardly matters.</p>
+
+  <h2>Does WAL mode fix "database is locked"?</h2>
+  <p>For readers, yes. For writers, no. In the default mode a writer blocks readers while it commits, and readers block the writer. In my test, 3 readers and 1 writer shared one file for 8 seconds:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Mode</th><th>Reads that worked</th><th>Reads that failed</th><th>Writes that worked</th></tr></thead>
+    <tbody>
+      <tr><td>Default (3 runs total)</td><td>2,685</td><td>446 (14%)</td><td>19,730</td></tr>
+      <tr><td>WAL, <code>NORMAL</code> (3 runs total)</td><td>7,419</td><td>0</td><td>512,633</td></tr>
+    </tbody>
+  </table></div>
+  <p>In WAL mode the readers ran 2.8 times more queries and none of them hit a lock. The writer, which also benefited from the faster commits, completed 26 times more inserts. (That compares the default with WAL as most people set it up, so it mixes two effects: WAL and <code>NORMAL</code>.)</p>
+  <p>My 50 ms timeout makes failures visible. Python's default is 5 seconds, so with the default settings the readers would mostly wait instead of fail. <a href="https://levelup.gitconnected.com/sqlite-in-default-mode-starved-my-readers-and-wal-mode-had-its-own-trap-2f02d8b3dc82">One write-up on this problem</a> measured readers starved to a few queries a second in default mode. WAL has its own limit too: there is still one writer at a time, so two processes that write will still wait for each other.</p>
+
+  <h2>Do indexes slow down inserts?</h2>
+  <p>Yes, and they speed up lookups far more. In the same 100,000-row bulk insert, each index cost a large share of the speed:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Secondary indexes</th><th>Rows per second</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>841,320</td></tr>
+      <tr><td>1</td><td>170,358</td></tr>
+      <tr><td>2</td><td>79,861</td></tr>
+      <tr><td>3</td><td>64,342</td></tr>
+    </tbody>
+  </table></div>
+  <p>The first index cost 80% of the insert speed. But on a table of 1 million rows, 200 lookups by email took 34.0 seconds without an index (170 ms each) and 8 milliseconds with one (0.04 ms each). Building that index took 5.3 seconds. For a table you read often, the index is worth it. For a table you only append to, add as few as you can.</p>
+
+  <h2>What did surprise me?</h2>
+  <ul>
+    <li><b>"Journal off" did nothing here.</b> I tried <code>journal_mode=OFF</code> and the setting was ignored in this Python build, so I relabelled that row to what really ran (default journal, <code>synchronous=OFF</code>).</li>
+    <li><b>Batches of 10 rows are still slow.</b> 6,912 rows a second is 140 times slower than one transaction. Small batches look like a fix but are not.</li>
+    <li><b>WAL did not help bulk loads at all.</b> It is a fix for many small commits and for readers, not for one big insert.</li>
+  </ul>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>One Mac.</b> On macOS, SQLite does not use the strongest disk flush unless you set <code>PRAGMA fullfsync=ON</code>, so the default mode looks faster here than it may on a Linux server with real syncing. Test on the machine you will deploy to.</li>
+    <li><b>A busy machine.</b> A video render was running in the background, with a load average above 20. A spot check of one setting took about three times longer during it. Use the ratios, not the absolute numbers.</li>
+    <li><b>Python's sqlite3 only.</b> Other drivers set their own defaults. Python 3.9 was the interpreter that ships with the Mac's developer tools.</li>
+    <li><b>Small rows, no network.</b> Rows were about 60 bytes. Large rows, or a database on a network drive, behave differently. WAL mode does not work on network file systems at all.</li>
+    <li><b>Durability not tested.</b> I did not pull the power. SQLite documents that with <code>NORMAL</code> in WAL mode a committed transaction can be lost after a crash, though the file stays consistent.</li>
+    <li><b>An AI helped build the test.</b> I wrote the plan and the script with an AI assistant's help, and ran it myself.</li>
+  </ul>
+
+  <h2>What should you do with this?</h2>
+  <ul>
+    <li><b>Batch writes first.</b> Put hundreds or thousands of rows in one transaction. This is the biggest win and costs nothing.</li>
+    <li><b>Use WAL for databases that serve readers and a writer together.</b> One line: <code>PRAGMA journal_mode=WAL;</code>. It stays on in the file.</li>
+    <li><b>Choose <code>synchronous</code> on purpose.</b> <code>NORMAL</code> is common with WAL. Keep <code>FULL</code> if losing the last commit after a crash is not acceptable.</li>
+    <li><b>Set a busy timeout.</b> Even in WAL mode, two writers wait for each other.</li>
+    <li><b>Add indexes for the queries you really run, no more.</b> Each one slows every insert.</li>
+  </ul>
+  <p>The same habit of measuring before changing a setting is behind our <a href="/blog/brotli-vs-gzip-test/">Brotli vs gzip test</a> and our <a href="/blog/lazy-loading-images-test/">lazy loading test</a>. For the money side of running a site, see <a href="/blog/small-business-website-cost/">how much a small business website costs</a>.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>What is SQLite WAL mode?</h3><p>WAL (write-ahead logging) is a journal mode where changes are appended to a separate log file instead of copying old pages to a rollback journal. Readers can keep reading while a writer appends. Turn it on with <code>PRAGMA journal_mode=WAL;</code>.</p><h3>Is SQLite WAL mode faster?</h3><p>For many small commits, yes. In my test of 5,000 single-row commits, WAL with <code>synchronous=NORMAL</code> was 34 times faster than the default and WAL with <code>FULL</code> was 8 times faster. For one large transaction it made no difference.</p><h3>Does WAL mode stop "database is locked" errors?</h3><p>It stops readers from being blocked by a writer: in my test none of 7,419 reads failed, against 14% in the default mode. Writers still take turns, so two writing processes can still get "database is locked" and need a busy timeout.</p><h3>Is WAL mode safe?</h3><p>The database file stays consistent. With <code>synchronous=NORMAL</code> the last committed transactions can be lost after a power failure. Use <code>FULL</code> if you cannot accept that.</p><h3>Is WAL the default in SQLite?</h3><p>No. The default is the rollback journal (<code>DELETE</code>). WAL must be enabled per database, and the setting is stored in the file.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>SQLite: <a href="https://www.sqlite.org/wal.html">Write-Ahead Logging</a> (how it works, limits, checkpoints).</li>
+    <li>SQLite: <a href="https://www.sqlite.org/pragma.html#pragma_synchronous">PRAGMA synchronous</a> and <a href="https://www.sqlite.org/pragma.html#pragma_fullfsync">PRAGMA fullfsync</a>.</li>
+    <li>SQLite forum: <a href="https://sqlite.org/forum/forumpost/c294a22f06">WAL mode speed vs normal comparison</a>.</li>
+    <li>Level Up Coding: <a href="https://levelup.gitconnected.com/sqlite-in-default-mode-starved-my-readers-and-wal-mode-had-its-own-trap-2f02d8b3dc82">SQLite in default mode starved my readers, and WAL mode had its own trap</a>.</li>
+    <li>Python docs: <a href="https://docs.python.org/3/library/sqlite3.html">sqlite3</a> (timeout and transaction handling).</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-10.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/brotli-vs-gzip-test/"><b>Brotli vs gzip tested: 16% smaller files, but level 11 took 53x longer</b><span>Test · Web performance</span></a><a class="r" href="/blog/lazy-loading-images-test/"><b>Lazy loading images tested: loading=lazy saved 44% of data, a script saved 78%</b><span>Test · Web performance</span></a><a class="r" href="/blog/how-much-does-a-mobile-app-cost/"><b>How much does a mobile app cost? Published prices run from $10,000 to $300,000+</b><span>Guide · Guides for businesses</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
