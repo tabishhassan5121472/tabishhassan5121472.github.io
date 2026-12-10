@@ -2,7 +2,6 @@
 (function () {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  document.getElementById('year').textContent = new Date().getFullYear();
 
   // mobile menu
   const btn = $('.menu-btn'), menu = $('.mobile-menu');

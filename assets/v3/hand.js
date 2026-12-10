@@ -258,10 +258,10 @@ const STATES = {
   ai:      {pose: 'point', x: 0.55, y: -0.35,  s: 0.95, ry: -0.25, rz: 0.08, rx: 0, tiles: 'cloud', focus: 'ai', theme: ['#c45cff', '#5ee0ff']},
   agency:  {pose: 'point', x: 0.55, y: -0.35,  s: 0.95, ry: -0.35, rz: 0.08, rx: 0, tiles: 'cloud', focus: 'agency', theme: ['#5c7bff', '#a77bff']},
   work:    {pose: 'hold',  x: 0.5,  y: -0.75, s: 1.0, ry: -0.1,  rz: -0.25, rx: -0.5, tiles: 'scatter', focus: 'card', theme: ['#6a4dff', '#ff5ec4']},
-  one:     {pose: 'one',   x: 0.55, y: -0.6,  s: 1.0, ry: -0.15, rz: 0, rx: 0, tiles: 'away', focus: null, theme: ['#3a63ff', '#6ad1ff']},
-  two:     {pose: 'two',   x: 0.55, y: -0.6,  s: 1.0, ry: -0.15, rz: 0, rx: 0, tiles: 'away', focus: null, theme: ['#3a63ff', '#6ad1ff']},
-  three:   {pose: 'three', x: 0.55, y: -0.6,  s: 1.0, ry: -0.15, rz: 0, rx: 0, tiles: 'away', focus: null, theme: ['#3a63ff', '#6ad1ff']},
-  four:    {pose: 'four',  x: 0.55, y: -0.6,  s: 1.0, ry: -0.15, rz: 0, rx: 0, tiles: 'away', focus: null, theme: ['#3a63ff', '#6ad1ff']},
+  one:     {pose: 'one',   x: 0.55, y: -0.6,  s: 1.0, ry: -0.15, rz: 0, rx: 0, tiles: 'side', focus: null, theme: ['#3a63ff', '#6ad1ff']},
+  two:     {pose: 'two',   x: 0.55, y: -0.6,  s: 1.0, ry: -0.15, rz: 0, rx: 0, tiles: 'side', focus: null, theme: ['#3a63ff', '#6ad1ff']},
+  three:   {pose: 'three', x: 0.55, y: -0.6,  s: 1.0, ry: -0.15, rz: 0, rx: 0, tiles: 'side', focus: null, theme: ['#3a63ff', '#6ad1ff']},
+  four:    {pose: 'four',  x: 0.55, y: -0.6,  s: 1.0, ry: -0.15, rz: 0, rx: 0, tiles: 'side', focus: null, theme: ['#3a63ff', '#6ad1ff']},
   ways:    {pose: 'open',  x: 0.0,  y: -0.9,  s: 0.9, ry: 0.0,  rz: 0, rx: -0.9, tiles: 'away', focus: null, theme: ['#7b5cff', '#ffd27a']},
   rest:    {pose: 'open',  x: 0.0,  y: -2.6,  s: 0.9, ry: 0.0,  rz: 0, rx: -0.6, tiles: 'away', focus: null, theme: ['#2b1d63', '#4a3aa8'], dim: true},
   contact: {pose: 'point', x: 0.5,  y: -0.55, s: 0.95, ry: -0.3, rz: 0.15, rx: 0, tiles: 'stars', focus: null, theme: ['#22c6c0', '#7b5cff']},
@@ -303,9 +303,11 @@ let tileMode = 'cloud';
 function layoutTiles(mode) {
   tileMode = mode;
   if (mode === 'cloud') cloud(new THREE.Vector3(mobile ? 0 : 0.18, 0.55, -0.1), mobile ? 0.45 : 0.55);
-  if (mode === 'scatter') cloud(new THREE.Vector3(-0.2, 0.2, -0.8), 1.5);
+  if (mode === 'scatter') { if (mobile) mode = 'away'; else cloud(new THREE.Vector3(0.55, 0.2, -0.9), 0.75); } // phones: text is full width, so tiles go to the edges
   if (mode === 'palm') tiles.forEach((t, i) => { const a = (i / tiles.length) * Math.PI * 2; t.userData.home.set(Math.cos(a) * 0.55, 0.35 + Math.sin(a * 2) * 0.08 + (i % 3) * 0.12, Math.sin(a) * 0.4); t.userData.homeRot.set(0.3, a, 0); });
-  if (mode === 'away') tiles.forEach((t, i) => { const a = (i / tiles.length) * Math.PI * 2; t.userData.home.set(Math.cos(a) * 2.6, Math.sin(a) * 1.6 + 0.4, -1.5); t.userData.homeRot.set(0, 0, a); });
+  // 'side': an arc on the right of the hand, so the tiles never cross the text column on the left
+  if (mode === 'side' && !mobile) { tiles.forEach((t, i) => { const a = -Math.PI * 0.5 + Math.PI * (i / (tiles.length - 1)), r = 1.05 + (i % 2) * 0.25; t.userData.home.set(0.2 + Math.cos(a) * r, 0.25 + Math.sin(a) * r * 0.9, -1.2 - (i % 3) * 0.15); t.userData.homeRot.set(0, 0, a * 0.5); }); return; }
+  if (mode === 'away' || mode === 'side') tiles.forEach((t, i) => { const a = (i / tiles.length) * Math.PI * 2; t.userData.home.set(Math.cos(a) * 2.6, Math.sin(a) * 1.6 + 0.4, -1.5); t.userData.homeRot.set(0, 0, a); });
   if (mode === 'stars') { const n = tiles.length, half = Math.ceil(n / 2); tiles.forEach((t, i) => { const ring = i % 2, k2 = Math.floor(i / 2) / Math.max(1, half - 1), a = Math.PI * (mobile ? 0.1 + 0.8 * k2 : 0.02 + 0.6 * k2), r = 0.62 + ring * 0.36; t.userData.home.set(Math.cos(a) * r * 1.35, 0.05 + Math.sin(a) * r, -0.3 - ring * 0.2); t.userData.homeRot.set(0, 0, 0); }); }
 }
 setState('hero');
