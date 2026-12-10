@@ -1,0 +1,65 @@
+{
+ "hero": {
+  "src": "assets/hand/hero.webp",
+  "w": 1.3538,
+  "h": 1.6923,
+  "tip": [
+   0.5938,
+   0.0888
+  ]
+ },
+ "work": {
+  "src": "assets/hand/work.webp",
+  "w": 1.2516,
+  "h": 1.5644,
+  "tip": [
+   0.5563,
+   0.0962
+  ]
+ },
+ "one": {
+  "src": "assets/hand/one.webp",
+  "w": 1.2405,
+  "h": 1.5507,
+  "tip": [
+   0.6094,
+   0.0838
+  ]
+ },
+ "two": {
+  "src": "assets/hand/two.webp",
+  "w": 1.28,
+  "h": 1.6,
+  "tip": [
+   0.4844,
+   0.0888
+  ]
+ },
+ "three": {
+  "src": "assets/hand/three.webp",
+  "w": 1.2858,
+  "h": 1.6073,
+  "tip": [
+   0.4813,
+   0.0888
+  ]
+ },
+ "four": {
+  "src": "assets/hand/four.webp",
+  "w": 1.28,
+  "h": 1.6,
+  "tip": [
+   0.5094,
+   0.0875
+  ]
+ },
+ "ways": {
+  "src": "assets/hand/ways.webp",
+  "w": 0.8139,
+  "h": 1.0173,
+  "tip": [
+   0.4047,
+   0.0975
+  ]
+ }
+}

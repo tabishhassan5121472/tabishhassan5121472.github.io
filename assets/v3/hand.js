@@ -180,6 +180,23 @@ const ready = new GLTFLoader().loadAsync('assets/3d/hand-right.glb').then(gltf =
   tipBone = bones['index-finger-tip'];
 });
 
+// ---------- realistic hand photos (made on the Mac GPU from the 3D poses, see ../hand-photos) ----------
+// When assets/hand/hand.json loads, the photos replace the 3D hand and cross-fade between poses; if not, the 3D hand stays.
+const photoGroup = new THREE.Group(); hand.add(photoGroup);
+const photos = {}; let photoMode = false, curPhoto = 'hero';
+const PHOTO_OF = {point: 'hero', hold: 'work', open: 'ways', one: 'one', two: 'two', three: 'three', four: 'four'};
+const photosReady = new URLSearchParams(location.search).has('shoot') || new URLSearchParams(location.search).has('3d') ? Promise.resolve() :
+  fetch('assets/hand/hand.json').then(r => r.ok ? r.json() : null).then(man => {
+    if (!man || !man.hero) return;
+    const tl = new THREE.TextureLoader();
+    return Promise.all(Object.entries(man).map(([k, m]) => tl.loadAsync(m.src).then(tex => {
+      tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(m.w, m.h), new THREE.MeshBasicMaterial({map: tex, transparent: true, depthWrite: false, toneMapped: false, opacity: 0, color: new THREE.Color(1.22, 1.16, 1.12)}));
+      mesh.userData = {m, op: 0}; photoGroup.add(mesh); photos[k] = mesh;
+    }))).then(() => { photoMode = true; });
+  }).catch(() => {});
+const _tipL = new THREE.Vector3();
+
 // poses: curl per finger, radians for proximal / intermediate / distal (thumb: metacarpal / proximal / distal)
 const C = (p, i, d) => [p, i, d];
 const FIST = C(1.45, 1.7, 0.9), STRAIGHT = C(0.02, 0.05, 0.03), SOFT = C(0.25, 0.3, 0.15);
@@ -240,7 +257,7 @@ const STATES = {
   two:     {pose: 'two',   x: 0.55, y: -0.6,  s: 1.0, ry: -0.15, rz: 0, rx: 0, tiles: 'away', focus: null, theme: ['#3a63ff', '#6ad1ff']},
   three:   {pose: 'three', x: 0.55, y: -0.6,  s: 1.0, ry: -0.15, rz: 0, rx: 0, tiles: 'away', focus: null, theme: ['#3a63ff', '#6ad1ff']},
   four:    {pose: 'four',  x: 0.55, y: -0.6,  s: 1.0, ry: -0.15, rz: 0, rx: 0, tiles: 'away', focus: null, theme: ['#3a63ff', '#6ad1ff']},
-  ways:    {pose: 'open',  x: 0.0,  y: -0.9,  s: 0.9, ry: 0.0,  rz: 0, rx: -0.9, tiles: 'palm', focus: null, theme: ['#7b5cff', '#ffd27a']},
+  ways:    {pose: 'open',  x: 0.0,  y: -0.9,  s: 0.9, ry: 0.0,  rz: 0, rx: -0.9, tiles: 'away', focus: null, theme: ['#7b5cff', '#ffd27a']},
   rest:    {pose: 'open',  x: 0.0,  y: -2.6,  s: 0.9, ry: 0.0,  rz: 0, rx: -0.6, tiles: 'away', focus: null, theme: ['#2b1d63', '#4a3aa8'], dim: true},
   contact: {pose: 'point', x: 0.5,  y: -0.55, s: 0.95, ry: -0.3, rz: 0.15, rx: 0, tiles: 'stars', focus: null, theme: ['#22c6c0', '#7b5cff']},
 };
@@ -272,7 +289,7 @@ drawCard(String(window.HOME_N_APPS || 75), 'iOS apps live\non the App Store');
 export function setState(name) {
   const s = STATES[name]; if (!s) return; state = name;
   Object.assign(want, {x: s.x, y: s.y, s: s.s, rx: s.rx, ry: s.ry, rz: s.rz, dim: s.dim ? 1 : 0});
-  setPose(s.pose); focusKey = s.focus; wcol1.set(s.theme[0]); wcol2.set(s.theme[1]);
+  setPose(s.pose); focusKey = s.focus; curPhoto = PHOTO_OF[s.pose] || 'hero'; wcol1.set(s.theme[0]); wcol2.set(s.theme[1]);
   layoutTiles(s.tiles);
   document.documentElement.style.setProperty('--t1', s.theme[0]);
   document.documentElement.style.setProperty('--t2', s.theme[1]);
@@ -313,12 +330,24 @@ function tick(dt) {
   const xPx = mobile ? 0 : cur.x * wrapW * 0.5 * 1.05;
   world.scale.setScalar(f); world.position.set(xPx / vh * Hw, (1 - f) * -0.15, 0);
   tipGlow.scale.setScalar(0.2 * f);
-  hand.position.set(0, cur.y + (mobile ? -0.35 : 0) + (reduce ? 0 : Math.sin(t * 0.8) * 0.025), 0);
+  hand.position.set(0, cur.y + (photoMode ? 0.16 : 0) + (mobile ? -0.35 : 0) + (reduce ? 0 : Math.sin(t * 0.8) * 0.025), 0);
   hand.scale.setScalar(cur.s * (mobile ? 0.85 : 1));
-  hand.rotation.set(cur.rx + pointer.y * 0.08, cur.ry + pointer.x * 0.18, cur.rz);
+  if (photoMode) hand.rotation.set(pointer.y * 0.05, pointer.x * 0.1, cur.rz * 0.5);
+  else hand.rotation.set(cur.rx + pointer.y * 0.08, cur.ry + pointer.x * 0.18, cur.rz);
+  handPivot.visible = !photoMode;
   updateRig(dt);
   hand.updateMatrixWorld(true);
-  if (tipBone) tipBone.getWorldPosition(tipPos); else tipPos.set(0, 0.6, 0);
+  if (photoMode) {
+    // cross-fade the pose photos; the fingertip is the opacity-weighted tip of the visible ones
+    const want0 = photos[curPhoto] ? curPhoto : 'hero'; let wsum = 0; _tipL.set(0, 0, 0);
+    for (const [kk, mesh] of Object.entries(photos)) {
+      const u = mesh.userData; u.op += ((kk === want0 ? 1 : 0) - u.op) * (reduce ? 1 : 1 - Math.exp(-dt * 6));
+      mesh.material.opacity = u.op; mesh.visible = u.op > 0.01; mesh.position.z = kk === want0 ? 0.001 : 0;
+      if (u.op > 0.001) { _tipL.x += (u.m.tip[0] - 0.5) * u.m.w * u.op; _tipL.y += (0.5 - u.m.tip[1]) * u.m.h * u.op; wsum += u.op; }
+    }
+    if (wsum > 0) _tipL.multiplyScalar(1 / wsum); else _tipL.set(0, 0.5, 0);
+    tipPos.copy(hand.localToWorld(_tipL.clone()));
+  } else if (tipBone) tipBone.getWorldPosition(tipPos); else tipPos.set(0, 0.6, 0);
   tipGlow.position.copy(tipPos); tipGlow.material.opacity = (state === 'work' || state === 'ways' || cur.dim > 0.5) ? 0.25 : 0.95;
   tipLight.position.copy(tipPos).add(new THREE.Vector3(0, 0.05, 0.25)); tipLight.color.copy(col2);
   const tipL = world.worldToLocal(tipPos.clone());
@@ -357,3 +386,34 @@ ready.then(() => { resize(); document.documentElement.classList.add('stage-ready
 window.__stage = {setState, drawCard, pause: v => { running = !v; }};
 if (location.search.includes('debug')) window.__dbg = {step: (n = 60) => { for (let i = 0; i < n; i++) tick(1 / 60); }, THREE, renderer, scene, camera, composer, hand, tiles, cur, want, rig, bones, target};
 window.dispatchEvent(new Event('stage-ready'));
+
+// ---------- pose photo shoot (dev only): ?shoot=<state> renders the hand alone for the realistic-hand pipeline ----------
+const SHOOT = new URLSearchParams(location.search).get('shoot');
+if (SHOOT) ready.then(() => {
+  running = false;
+  const W = 1024, H = 1280;
+  renderer.setPixelRatio(1); renderer.setSize(W, H, false); canvas.style.width = W / 2 + 'px'; canvas.style.height = H / 2 + 'px';
+  camera.aspect = W / H; camera.fov = 30; camera.updateProjectionMatrix(); composer.setSize(W, H);
+  tileRoot.visible = false; beamRoot.visible = false; card.visible = false; tipGlow.visible = false; bg.visible = false; bloom.enabled = false;
+  rim.color.set(0xffd9c7); tipLight.intensity = 0;
+  renderer.setClearColor(0x2b2b30, 1);
+  setState(SHOOT);
+  for (let i = 0; i < 400; i++) { updateRig(1 / 60); for (const key of ['rx', 'ry', 'rz']) cur[key] += (want[key] - cur[key]) * 0.1; }
+  hand.scale.setScalar(1); hand.rotation.set(cur.rx, cur.ry, cur.rz); world.scale.setScalar(1); world.position.set(0, 0, 0);
+  hand.position.set(0, 0, 0); hand.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(hand, true); const c = box.getCenter(new THREE.Vector3());
+  hand.position.sub(c); hand.updateMatrixWorld(true);
+  const size = box.getSize(new THREE.Vector3()); const fit = Math.max(size.y, size.x * H / W) * 1.18;
+  camera.position.set(0, 0, fit / (2 * Math.tan(THREE.MathUtils.degToRad(15)))); camera.lookAt(0, 0, 0);
+  composer.render();
+  const shot = canvas.toDataURL('image/png');
+  const tip = new THREE.Vector3(); tipBone.getWorldPosition(tip); const p = tip.clone().project(camera);
+  const wrist = new THREE.Vector3(); bones.wrist.getWorldPosition(wrist); const pw = wrist.clone().project(camera);
+  // silhouette mask
+  const old = skin; const white = new THREE.MeshBasicMaterial({color: 0xffffff});
+  hand.traverse(o => { if (o.isMesh) o.material = white; }); renderer.setClearColor(0x000000, 1);
+  scene.environment = null; renderer.toneMapping = THREE.NoToneMapping; renderer.render(scene, camera);
+  const mask = canvas.toDataURL('image/png');
+  hand.traverse(o => { if (o.isMesh) o.material = old; });
+  window.__shot = {shot, mask, tip: [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H], wrist: [(pw.x + 1) / 2 * W, (1 - pw.y) / 2 * H], camZ: camera.position.z, fit, W, H};
+});
