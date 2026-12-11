@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argon2 vs bcrypt tested: 17x gap, 72-byte limit</title>
+<meta name="description" content="We timed Argon2id, bcrypt, scrypt and PBKDF2 at OWASP minimums on one Mac: 18 to 296 ms per hash, and bcrypt ignores everything after 72 bytes.">
+<link rel="canonical" href="https://tabishapps.com/blog/argon2-vs-bcrypt-test/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="Argon2 vs bcrypt tested: OWASP's minimums differ 17x, and bcrypt ignores byte 73">
+<meta property="og:description" content="24 photos, 5 ways to load them. loading="lazy" saved 44% of the data. With no width and height it saved nothing. A small script saved 78%.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/argon2-vs-bcrypt-test/">
+<meta property="og:image" content="https://tabishapps.com/blog/argon2-vs-bcrypt-test/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/argon2-vs-bcrypt-test/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/argon2-vs-bcrypt-test/#article", "headline": "Argon2 vs bcrypt tested: OWASP's minimums differ 17x, and bcrypt ignores byte 73", "description": "We timed Argon2id, bcrypt, scrypt and PBKDF2 at OWASP minimums on one Mac: 18 to 296 ms per hash, and bcrypt ignores everything after 72 bytes.", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/argon2-vs-bcrypt-test/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/argon2-vs-bcrypt-test/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Argon2 vs bcrypt tested: OWASP's minimums differ 17x, and bcrypt ignores byte 73", "item": "https://tabishapps.com/blog/argon2-vs-bcrypt-test/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Argon2 better than bcrypt?", "acceptedAnswer": {"@type": "Answer", "text": "For new systems, most guidance including OWASP's says use Argon2id, mainly because it needs memory that makes mass guessing costlier. bcrypt with cost 10 or more is still acceptable. In my test Argon2id at OWASP's setting took 23 ms against 75 ms for bcrypt cost 10."}}, {"@type": "Question", "name": "Is bcrypt still safe to use in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the cost is at least 10 and passwords are capped at 72 bytes. The cap is the part people miss: bcrypt ignores every byte after the 72nd."}}, {"@type": "Question", "name": "Argon2 vs bcrypt vs scrypt vs PBKDF2: which is fastest?", "acceptedAnswer": {"@type": "Answer", "text": "At OWASP minimums on one Mac core: Argon2id 18 to 32 ms, bcrypt cost 10 75 ms, PBKDF2-SHA256 85 ms, scrypt 296 ms. Slower is not safer by itself, because the algorithms spend their cost on different resources."}}, {"@type": "Question", "name": "What is bcrypt's 72-byte limit?", "acceptedAnswer": {"@type": "Answer", "text": "bcrypt only uses the first 72 bytes of a password. In my test two 81-character passwords with the same first 72 bytes both matched one hash. Emoji and many non-Latin letters take 2 to 4 bytes each."}}, {"@type": "Question", "name": "Which Argon2 settings should I use?", "acceptedAnswer": {"@type": "Answer", "text": "OWASP lists several equal options. The usual start is 19 MiB, 2 passes, 1 lane. Benchmark on your server and raise the cost until a login takes the time you can afford."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Test</span><span>11 December 2026</span><span>7 min read</span></div>
+  <h1>Argon2 vs bcrypt tested: OWASP's minimums differ 17x, and bcrypt ignores byte 73</h1>
+  <ul class="summary">
+    <li><b>The test:</b> I hashed one password with Argon2id, scrypt, PBKDF2 and bcrypt, each at the minimum setting OWASP lists today. I timed every hash on one Mac core, measured its memory, and checked what bcrypt does with a password longer than 72 bytes.</li>
+    <li><b>The result:</b> the minimum settings took 18 ms (Argon2id, 7 MiB) up to 296 ms (scrypt) per hash, a 17x spread. Argon2id at 19 MiB took 23 ms and used 20 MB of extra memory; bcrypt at cost 10 took 75 ms and almost no memory. Two different 81-character passwords that share their first 72 bytes both logged in against the same bcrypt hash.</li>
+    <li><b>The advice:</b> use Argon2id for new code, and tune it on your own server. Keep bcrypt if you already have it, but cap passwords at 72 bytes, or you will accept wrong passwords without knowing.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: time for one password hash at OWASP minimum settings. Argon2id 7 MiB 18 ms, Argon2id 19 MiB 23 ms, Argon2id 46 MiB 32 ms, bcrypt cost 10 75 ms, PBKDF2-SHA256 600,000 rounds 85 ms, scrypt 128 MiB 296 ms. Two 81-character passwords that differ after byte 72 both log in with bcrypt, but give different Argon2id hashes." width="1200" height="675">
+    <figcaption>Median time of 9 single hashes on one core of an Apple M3 Pro. bcrypt time has the 5 ms process start removed.</figcaption>
+  </figure>
+
+  <p class="lede">"Argon2 or bcrypt?" is one of the most searched questions in password storage, and most answers are opinions. I wanted numbers from one machine, using the settings that the OWASP cheat sheet actually names.</p>
+
+  <p>The <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP Password Storage Cheat Sheet</a> says to use Argon2id with at least 19 MiB of memory, 2 passes and 1 lane. If that is not available it lists scrypt, then bcrypt for legacy systems, then PBKDF2 where FIPS compliance is required. It also says its Argon2id options give an equal level of defence. I checked what each of them costs the server that has to run it.</p>
+
+  <h2>How did I compare argon2 vs bcrypt?</h2>
+  <ul>
+    <li><b>The settings.</b> Argon2id: 7 MiB with 5 passes, 19 MiB with 2, 46 MiB with 1. scrypt: N=2^17, r=8, p=1 (128 MiB). PBKDF2-HMAC-SHA256: 600,000 rounds. bcrypt: cost 10 (OWASP's floor) and cost 12. All of these come from the cheat sheet, except bcrypt cost 12, which I added.</li>
+    <li><b>The software.</b> Node 26's built-in <code>crypto</code> module for Argon2id, scrypt and PBKDF2. For bcrypt I used the <code>htpasswd</code> tool that ships with macOS, which writes standard <code>$2y$</code> hashes. I installed nothing.</li>
+    <li><b>The timing.</b> 9 runs per setting, median reported. Each bcrypt run includes about 5 ms to start the tool, which I measured with the cheapest cost and subtracted.</li>
+    <li><b>The memory.</b> Peak resident memory of a fresh Node process for each algorithm, minus an empty Node process (52.7 MB).</li>
+    <li><b>The length check.</b> Hash one password, then verify other passwords against that hash.</li>
+  </ul>
+
+  <h2>How long does each password hash take?</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Setting (OWASP minimum unless noted)</th><th>Median time</th><th>Extra memory</th></tr></thead>
+    <tbody>
+      <tr><td>Argon2id, 7 MiB, 5 passes</td><td>18 ms</td><td>not measured</td></tr>
+      <tr><td>Argon2id, 19 MiB, 2 passes</td><td>23 ms</td><td>20 MB</td></tr>
+      <tr><td>Argon2id, 46 MiB, 1 pass</td><td>32 ms</td><td>47 MB</td></tr>
+      <tr><td>bcrypt, cost 10</td><td>75 ms</td><td>under 1 MB</td></tr>
+      <tr><td>PBKDF2-SHA256, 600,000 rounds</td><td>85 ms</td><td>under 1 MB</td></tr>
+      <tr><td>bcrypt, cost 12 (not a minimum)</td><td>300 ms</td><td>under 1 MB</td></tr>
+      <tr><td>scrypt, N=2^17, r=8, p=1</td><td>296 ms</td><td>129 MB</td></tr>
+    </tbody>
+  </table></div>
+  <p>Argon2id at OWASP's headline setting was 3.3 times faster than bcrypt at cost 10 and 13 times faster than scrypt. The reason is design: Argon2id and scrypt spend their cost on memory, bcrypt and PBKDF2 spend it on time. A password-cracking rig has to buy that memory for every guess it runs at once. A fast hash on your server is therefore not a weaker hash, if the memory is real. I did not test graphics cards, so I cannot show that part. A <a href="https://dev.to/treszyk/architecture-vs-brute-force-what-i-learned-benchmarking-kdfs-for-my-thesis-18bo">thesis write-up on dev.to</a> did, and found bcrypt gave an attacker several times more guesses per second than Argon2id on one recent card.</p>
+
+  <figure>
+    <img src="log.jpg" alt="Terminal output of the 72-byte check: bcrypt verifies a different password that shares the first 72 bytes, and Argon2id gives different hashes." width="1200" height="215">
+    <figcaption>The 72-byte check from the script.</figcaption>
+  </figure>
+
+  <h2>Does bcrypt really stop reading after 72 bytes?</h2>
+  <p>Yes. I hashed a password made of 72 letters "A" plus "-tail-one", 81 characters in all. Then I checked these against that hash:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Password checked against the bcrypt hash</th><th>Logs in?</th></tr></thead>
+    <tbody>
+      <tr><td>The same 81 characters</td><td>yes</td></tr>
+      <tr><td>72 "A" plus "-tail-two" (a different ending)</td><td>yes</td></tr>
+      <tr><td>72 "A" only</td><td>yes</td></tr>
+      <tr><td>71 "A"</td><td>no</td></tr>
+      <tr><td>18 emoji plus "y", against a hash of 18 emoji plus "x"</td><td>yes</td></tr>
+    </tbody>
+  </table></div>
+  <p>Every character after byte 72 is ignored. The emoji row shows the trap for non-English users: an emoji takes 4 bytes, so 18 of them already fill the limit, and so do about 24 characters of many non-Latin scripts at 3 bytes each. The same two long passwords gave two different Argon2id hashes. OWASP says to enforce the 72-byte cap yourself with bcrypt. Some libraries do, some silently cut, and some older ones stop at 55 bytes.</p>
+
+  <h2>How much memory does a login need?</h2>
+  <p>This is where Argon2id and scrypt cost you. One hash at the 19 MiB setting held about 20 MB while it ran. If 100 people sign in at the same moment, that is 2 GB for Argon2id, 12.9 GB for scrypt at 128 MiB, and almost nothing for bcrypt. That is a simple multiplication from my measurement, not a load test. A login page under attack is the case to plan for: rate limit it, or a burst of requests can use all your memory.</p>
+
+  <h2>What happens when you raise the cost?</h2>
+  <p>I measured bcrypt costs 10 to 14, and Argon2id with more passes or more memory. The machine was busy (see limits), so treat these as rough:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Setting</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td>bcrypt cost 10 / 11 / 12</td><td>91 / 162 / 267 ms</td></tr>
+      <tr><td>bcrypt cost 13 / 14</td><td>621 ms / 1.18 s</td></tr>
+      <tr><td>Argon2id 19 MiB, 2 / 6 / 8 passes</td><td>24 / 66 / 98 ms</td></tr>
+      <tr><td>Argon2id 64 MiB, 3 passes</td><td>129 ms</td></tr>
+      <tr><td>Argon2id 256 MiB, 1 pass</td><td>193 ms</td></tr>
+    </tbody>
+  </table></div>
+  <p>Each bcrypt step should double the time, so cost 14 is 16 times cost 10. That makes bcrypt easy to tune but coarse. Argon2id lets you change memory and passes separately, which gives finer control. (The cost-10 time here, 91 ms, is higher than the 75 ms in the main table, and cost 12 was 267 ms here against 300 ms there. That is noise from the busy machine, which is why the first table uses 9 runs.)</p>
+
+  <h2>What surprised me?</h2>
+  <ul>
+    <li><b>The "equal" settings are not equal for you.</b> They have the same defence against a graphics-card attack on paper, but cost your server 18 to 296 ms.</li>
+    <li><b>bcrypt cost 10 was not slow.</b> At 75 ms it is only a little cheaper than PBKDF2 and far below a typical 250 ms login target. OWASP's number is a floor.</li>
+    <li><b>The 72-byte limit is silent.</b> Nothing fails. The hash just ignores part of the password.</li>
+  </ul>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>No graphics cards.</b> Resistance to cracking was not tested, only server-side cost. Memory hardness is the reason to prefer Argon2id, and I took it from the sources, not from my own run.</li>
+    <li><b>A busy machine.</b> A video render was running in the background with a load average near 10. Use the ratios, not the exact milliseconds, and measure again on your own server.</li>
+    <li><b>Two different code paths.</b> bcrypt ran as a separate program, Argon2id inside Node. I subtracted the start-up time, but the comparison is not perfect.</li>
+    <li><b>One core, one password.</b> Real servers run many at once and may have slower or faster CPUs. Node's Argon2 is a recent addition, so check your own library's version.</li>
+    <li><b>An AI helped build the test.</b> I wrote the plan and the scripts with an AI assistant's help and ran them myself.</li>
+  </ul>
+
+  <h2>What should you do with this?</h2>
+  <ul>
+    <li><b>New projects: Argon2id.</b> Start at 19 MiB and 2 passes, then raise the passes until one hash takes about as long as you can accept at login, often 100 to 250 ms.</li>
+    <li><b>Already on bcrypt? Cost 10 or more is acceptable.</b> Move to cost 12 if logins stay fast enough, and rehash users the next time they sign in.</li>
+    <li><b>Cap passwords at 72 bytes with bcrypt</b>, and reject longer ones instead of cutting them. Count bytes, not characters.</li>
+    <li><b>Plan memory.</b> Rate limit logins and set a limit on parallel hashing.</li>
+    <li><b>Use PBKDF2 only if compliance requires it.</b> It needs 600,000 rounds and uses no memory.</li>
+  </ul>
+  <p>The same habit of measuring a default before trusting it is behind our <a href="/blog/sqlite-wal-mode-test/">SQLite WAL mode test</a> and our <a href="/blog/brotli-vs-gzip-test/">Brotli vs gzip test</a>.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>Is Argon2 better than bcrypt?</h3><p>For new systems, most guidance including OWASP's says use Argon2id, mainly because it needs memory that makes mass guessing costlier. bcrypt with cost 10 or more is still acceptable. In my test Argon2id at OWASP's setting took 23 ms against 75 ms for bcrypt cost 10.</p><h3>Is bcrypt still safe to use in 2026?</h3><p>Yes, if the cost is at least 10 and passwords are capped at 72 bytes. The cap is the part people miss: bcrypt ignores every byte after the 72nd.</p><h3>Argon2 vs bcrypt vs scrypt vs PBKDF2: which is fastest?</h3><p>At OWASP minimums on one Mac core: Argon2id 18 to 32 ms, bcrypt cost 10 75 ms, PBKDF2-SHA256 85 ms, scrypt 296 ms. Slower is not safer by itself, because the algorithms spend their cost on different resources.</p><h3>What is bcrypt's 72-byte limit?</h3><p>bcrypt only uses the first 72 bytes of a password. In my test two 81-character passwords with the same first 72 bytes both matched one hash. Emoji and many non-Latin letters take 2 to 4 bytes each.</p><h3>Which Argon2 settings should I use?</h3><p>OWASP lists several equal options. The usual start is 19 MiB, 2 passes, 1 lane. Benchmark on your server and raise the cost until a login takes the time you can afford.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>OWASP: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">Password Storage Cheat Sheet</a> (the minimum settings used here).</li>
+    <li>IETF: <a href="https://www.rfc-editor.org/rfc/rfc9106.html">RFC 9106, Argon2</a> (parameters and tuning advice).</li>
+    <li>Node.js docs: <a href="https://nodejs.org/api/crypto.html">crypto module</a> (argon2, scrypt, pbkdf2).</li>
+    <li>DEV Community: <a href="https://dev.to/treszyk/architecture-vs-brute-force-what-i-learned-benchmarking-kdfs-for-my-thesis-18bo">Architecture vs brute force: benchmarking KDFs</a> (graphics card numbers).</li>
+    <li>libsodium discussion: <a href="https://www.github.com/jedisct1/libsodium/discussions/1329">Is Argon2 actually the best algorithm for password hashing?</a></li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-11.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/sqlite-wal-mode-test/"><b>SQLite WAL mode tested: 34x faster commits, 0 failed reads</b><span>Test · Web performance</span></a><a class="r" href="/blog/brotli-vs-gzip-test/"><b>Brotli vs gzip tested: 16% smaller files, but level 11 took 53x longer</b><span>Test · Web performance</span></a><a class="r" href="/blog/lazy-loading-images-test/"><b>Lazy loading images tested: loading=lazy saved 44% of data, a script saved 78%</b><span>Test · Web performance</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
