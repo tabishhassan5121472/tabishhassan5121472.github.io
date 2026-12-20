@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Clipping Tool: gameplay to Shorts, TikToks and Reels in your browser</title>
+<meta name="description" content="Free clipping tool. Drop in a gameplay video, pick a moment, add a hook, and download vertical clips for YouTube Shorts, TikTok and Instagram Reels. Nothing is uploaded.">
+<link rel="canonical" href="https://tabishapps.com/tools/clipping-tool/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="Free Clipping Tool: gameplay to vertical clips, in your browser">
+<meta property="og:description" content="Pick a moment, add a hook, download Shorts, TikTok and Reels versions. No upload, no sign-up, no watermark.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tabishapps.com/tools/clipping-tool/">
+<meta property="og:image" content="https://tabishapps.com/tools/clipping-tool/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/tools/clipping-tool/card.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/th.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<style>
+.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}
+main.article .wrap{max-width:1180px}
+.ct [hidden]{display:none!important}
+.ct{margin:28px 0 10px;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.ct legend,.ct .lbl{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px;display:block}
+.ct fieldset{border:0;margin:0 0 18px;padding:0}
+.drop{display:grid;place-items:center;text-align:center;min-height:260px;border:2px dashed var(--line);border-radius:16px;background:var(--bone);padding:30px;cursor:pointer}
+.drop.over{border-color:var(--cobalt);background:var(--cobalt-soft)}
+.drop b{display:block;font:700 26px/1.15 var(--display);margin-bottom:8px}
+.drop p{margin:0;color:var(--muted);font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bone);font:600 15px var(--body);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.big{width:100%;justify-content:center;padding:15px;font-size:17px;background:var(--cobalt);border-color:var(--cobalt)}
+.info{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;margin-bottom:12px}
+.stripwrap{position:relative;border-radius:12px;overflow:hidden;background:#1a1a1d;touch-action:none}
+#strip{display:block;width:100%;height:72px;cursor:ew-resize}
+#graph{display:block;width:100%;height:38px;background:#121214;pointer-events:none}
+.find{position:relative;height:4px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}
+.find::after{content:"";position:absolute;inset:0;width:var(--p,0%);background:var(--cobalt)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.row select,.ct input[type=text],.ct textarea{padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bone);font:15px var(--body);color:var(--ink)}
+.ct input[type=text]{width:100%}
+.sugs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px;font-size:14px;color:var(--muted)}
+.sug{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bone);font:14px var(--mono);cursor:pointer;color:var(--ink)}
+.sug b{color:var(--cobalt)}
+.sug[aria-pressed=true]{background:var(--ink);color:var(--bone)}.sug[aria-pressed=true] b{color:var(--lime)}
+.grid2{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:26px;margin-top:16px;align-items:start}
+.phone{position:sticky;top:14px}
+#prev{display:block;width:100%;aspect-ratio:9/16;border-radius:22px;background:#000;box-shadow:0 0 0 7px #111,0 18px 40px rgba(0,0,0,.18);cursor:grab}
+.pctl{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.tpls{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tpl{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bone);font-size:13px;cursor:pointer;color:var(--ink)}
+.tabs{display:flex;gap:6px;margin-bottom:8px}.tabs button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bone);font-size:13px;cursor:pointer;color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bone)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.check{display:flex;gap:8px;align-items:center;font-size:15px;margin:6px 0}
+.check input{accent-color:var(--cobalt)}
+#lint{list-style:none;padding:0;margin:8px 0 0;font-size:14px}
+#lint li{margin:4px 0;padding-left:20px;position:relative}
+#lint .bad::before{content:"✕";position:absolute;left:0;color:#d02a2a;font-weight:700}
+#lint .soft::before{content:"•";position:absolute;left:4px;color:var(--muted)}
+.warn{color:#d02a2a;font-weight:600}.soft{color:var(--muted)}
+.notice{padding:12px 14px;border-radius:12px;background:#fff4d6;border:1px solid #f0d58a;font-size:15px;margin:0 0 14px}
+.out{margin-top:24px;display:grid;gap:14px}
+.res{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bone)}
+.res h3{margin:0 0 10px!important;font-size:19px!important}
+.res .body{display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:start}
+.res .body:not(:has(video,img)){display:block;color:var(--muted);font-size:15px}
+.res video,.res img{width:180px;aspect-ratio:9/16;border-radius:12px;background:#000;grid-row:span 3;object-fit:cover}
+.pbar{height:5px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:12px}.pbar i{display:block;height:100%;width:0;background:var(--cobalt);transition:width .2s}
+.dl{display:inline-block;padding:9px 14px;border-radius:999px;background:var(--ink);color:var(--bone)!important;text-decoration:none!important;font-weight:600;font-size:14px;justify-self:start}
+.qa{list-style:none;padding:0;margin:0;font-size:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 14px}
+.qa li{padding-left:22px;position:relative}.qa li::before{position:absolute;left:0;font-weight:700}
+.qa .ok::before{content:"✓";color:#1f9d55}.qa .bad::before{content:"✕";color:#d02a2a}
+.pt{display:block;margin-top:6px}.pt span{display:flex;justify-content:space-between;align-items:center;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+.pt button{padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12px;cursor:pointer}
+.pt textarea{width:100%;resize:vertical}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.phone{position:static;max-width:320px;margin:0 auto}.res .body{grid-template-columns:1fr}.res video,.res img{width:160px;grid-row:auto}.two{grid-template-columns:1fr}.ct{padding:14px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://tabishapps.com/tools/clipping-tool/#app","name":"Free Clipping Tool","url":"https://tabishapps.com/tools/clipping-tool/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser; best in Chrome or Edge on a computer)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Turn a gameplay video into vertical clips for YouTube Shorts, TikTok and Instagram Reels in the browser, with a hook, a call to action and loudness checks. Nothing is uploaded.","author":{"@id":"https://tabishapps.com/#me"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tabishapps.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://tabishapps.com/tools/"},{"@type":"ListItem","position":3,"name":"Free Clipping Tool","item":"https://tabishapps.com/tools/clipping-tool/"}]},
+{"@type":"Person","@id":"https://tabishapps.com/#me","name":"Tabish Hassan","url":"https://tabishapps.com/about/","jobTitle":"Software developer"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is my video uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The tool reads the file in your browser and makes the clips on your own computer. Nothing is sent to a server, so it also works with very large files."}},
+{"@type":"Question","name":"Which browsers work?","acceptedAnswer":{"@type":"Answer","text":"Chrome and Edge on a computer work best and save MP4 files. Safari also works. Firefox saves WebM, which TikTok and YouTube accept but Instagram may not. Phones can be slow."}},
+{"@type":"Question","name":"Why does making a clip take as long as the clip?","acceptedAnswer":{"@type":"Answer","text":"The browser records the clip as it plays, in real time. A 15 second clip takes about 15 seconds per platform, plus a few seconds of checks."}},
+{"@type":"Question","name":"Why three slightly different files?","acceptedAnswer":{"@type":"Answer","text":"Each version starts a fraction of a second apart, so each platform gets its own file instead of the same upload three times."}},
+{"@type":"Question","name":"Does it add a watermark?","acceptedAnswer":{"@type":"Answer","text":"No. You can add your own @handle as a small watermark if you want one."}}
+]}]}
+</script>
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="/" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="/tools/">Tools</a></li><li><a href="/blog/">Blog</a></li><li><a href="/">Home</a></li></ul>
+</div></header>
+
+<main class="article"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/tools/">Tools</a><span>›</span><span>Free Clipping Tool</span></nav>
+  <div class="meta mono"><span>Free tool</span><span>No upload</span><span>No sign-up</span><span>No watermark</span></div>
+  <h1>Free Clipping Tool</h1>
+  <p class="lede">Drop in a gameplay video, pick the moment, add a hook, and download vertical clips for YouTube Shorts, TikTok and Instagram Reels. The video never leaves your computer.</p>
+
+  <section class="ct" id="ct" aria-label="Clipping tool">
+    <p class="notice" id="unsupported" hidden>This browser can't make clips here. Use Chrome or Edge on a computer.</p>
+    <p class="notice" id="mobile" hidden>This works on phones, but slowly. A laptop or desktop with Chrome is much faster.</p>
+
+    <label class="drop" id="drop" for="file">
+      <div>
+        <b>Drop your gameplay video here</b>
+        <p>or click to choose a file · MP4, MOV or WebM · any size</p>
+        <p style="margin-top:10px">It stays on your computer. Nothing is uploaded.</p>
+      </div>
+      <input type="file" id="file" accept="video/*,.mkv" hidden>
+    </label>
+
+    <div id="work" hidden>
+      <div class="info"><span id="info"></span><button type="button" class="btn ghost" id="another" style="padding:6px 14px;font-size:14px">Use another video</button></div>
+      <span class="lbl">1. Pick the moment: drag the yellow box, or let the tool find moments</span>
+      <div class="stripwrap"><canvas id="strip"></canvas><canvas id="graph"></canvas></div>
+      <div class="find" id="findbar" hidden></div>
+      <div class="row">
+        <button type="button" class="btn" id="find" disabled>Find the best moments</button>
+        <label>Clip length <select id="len"><option value="12">12 s</option><option value="15" selected>15 s</option><option value="20">20 s</option><option value="25">25 s</option><option value="30">30 s</option></select></label>
+        <span id="selinfo" style="font:14px var(--mono)"></span>
+      </div>
+      <div class="sugs" id="sugs"></div>
+      <p class="hint">Finding moments plays the video at 8× speed in the background and looks for big motion and loud hits. Dark stretches are skipped.</p>
+
+      <div class="grid2">
+        <div class="phone">
+          <canvas id="prev" width="540" height="960" aria-label="Preview of the vertical clip"></canvas>
+          <div class="pctl"><button type="button" class="btn" id="play">Play</button><button type="button" class="btn ghost" id="snd">Sound off</button></div>
+          <p class="hint" style="text-align:center">Drag the preview left or right to move the crop.</p>
+        </div>
+        <div>
+          <fieldset>
+            <legend>2. Crop</legend>
+            <input type="range" id="crop" min="0" max="1" step="0.01" value="0.5" style="width:100%;accent-color:var(--cobalt)" aria-label="Crop position">
+            <label class="check"><input type="checkbox" id="auto"> Follow the action automatically</label>
+            <p class="hint" id="autonote" hidden>Run “Find the best moments” first: the tool learns where the action is from that pass.</p>
+          </fieldset>
+          <fieldset>
+            <legend>3. Hook (the first thing viewers read)</legend>
+            <label class="check"><input type="checkbox" id="same" checked> Same hook on all three platforms</label>
+            <div class="tabs" hidden><button type="button" data-p="yt">YouTube</button><button type="button" data-p="tt">TikTok</button><button type="button" data-p="ig">Instagram</button></div>
+            <div class="two"><input type="text" id="h1" placeholder="Line 1, e.g. 1 car vs a wall of XP cards" maxlength="60"><input type="text" id="h2" placeholder="Line 2 (yellow), e.g. in Easy 1v1 FFA" maxlength="60"></div>
+            <div class="tpls">
+              <button type="button" class="tpl" data-t="1 [thing] vs [thing]|who wins?">1 X vs Y</button>
+              <button type="button" class="tpl" data-t="This [item] = [number] XP|in 10 seconds">Item = number</button>
+              <button type="button" class="tpl" data-t="[N] HP left|and he still pushed">N HP left</button>
+              <button type="button" class="tpl" data-t="This jump|should not work">Should not work</button>
+              <button type="button" class="tpl" data-t="How to [get / farm] [thing]|in [game]">How to</button>
+              <button type="button" class="tpl" data-t="The [place] nobody|shows you in [game]">Nobody shows you</button>
+            </div>
+            <ul id="lint" aria-live="polite"></ul>
+          </fieldset>
+          <fieldset>
+            <legend>Payoff text (needed if the hook asks a question)</legend>
+            <input type="text" id="ans" placeholder="e.g. NO WAY. or The car wins" maxlength="40">
+            <p class="hint">Slams in at the peak of the moment.</p>
+          </fieldset>
+          <fieldset>
+            <legend>4. Call to action over the last seconds (optional)</legend>
+            <div class="two"><input type="text" id="cta1" placeholder="e.g. Search DCAVA in Fortnite" maxlength="50"><input type="text" id="cta2" placeholder="e.g. 7167-4410-3795" maxlength="50"></div>
+            <input type="text" id="wm" placeholder="Watermark, e.g. @yourhandle (optional)" maxlength="30" style="margin-top:8px">
+          </fieldset>
+          <fieldset>
+            <legend>5. Post text</legend>
+            <input type="text" id="title" placeholder="YouTube title, e.g. Can One Car Smash Every XP Wall?" maxlength="90">
+            <div class="two" style="margin-top:8px"><input type="text" id="desc" placeholder="Caption, e.g. One run smashes every XP card" maxlength="150"><input type="text" id="tags" placeholder="#fortnite #gaming" maxlength="100"></div>
+          </fieldset>
+          <fieldset>
+            <legend>6. Make the clips</legend>
+            <div class="row" style="margin-top:0">
+              <label class="check"><input type="checkbox" id="pl_yt" checked> YouTube Shorts</label>
+              <label class="check"><input type="checkbox" id="pl_tt" checked> TikTok</label>
+              <label class="check"><input type="checkbox" id="pl_ig" checked> Instagram Reels</label>
+            </div>
+            <button type="button" class="btn big" id="make">Make clips</button>
+            <p class="hint">Clips are recorded in real time: a 15 second clip takes about 15 seconds per platform. Keep this tab in front.</p>
+          </fieldset>
+        </div>
+      </div>
+      <div class="out" id="out" hidden></div>
+    </div>
+  </section>
+
+  <h2>How it works</h2>
+  <ol>
+    <li><b>Drop a video.</b> Your own recording or footage a campaign gave you. The browser reads it from your disk, so a 5 GB file is fine.</li>
+    <li><b>Pick the moment.</b> Drag the yellow box on the strip, or press <i>Find the best moments</i>. The tool plays the video at 8× speed, measures motion, brightness and loudness, and suggests up to five windows. It never suggests a window that opens on a dark frame.</li>
+    <li><b>Make it vertical.</b> The 16:9 frame is cropped to 9:16 and fills the whole screen, with no blurred bars. Drag the preview to choose what stays in frame, or let it follow the action.</li>
+    <li><b>Add the words.</b> A two-line hook pops in on the first frame. An optional payoff slams in at the peak, and an optional call to action fades in over the last seconds.</li>
+    <li><b>Download.</b> One file per platform, a cover image, and the post text to paste.</li>
+  </ol>
+
+  <h2>What it checks before you download</h2>
+  <ul>
+    <li><b>Size and format:</b> 1080×1920, MP4 with H.264 video and AAC audio (WebM in Firefox).</li>
+    <li><b>Length:</b> 12 to 35 seconds. Shorter clips are usually watched to the end more often.</li>
+    <li><b>Loudness:</b> about −14 LUFS with peaks below −1 dB, the level the big platforms play at. The tool measures each file and remakes it once if it's off.</li>
+    <li><b>First frame:</b> bright enough to read (the start moves forward past black frames).</li>
+    <li><b>Hook:</b> no vague openers like “watch what happens” or “insane”, 10 words at most, and a question must be answered on screen.</li>
+  </ul>
+
+  <h2>FAQ</h2>
+  <section class="faq">
+    <h3>Is my video uploaded anywhere?</h3><p>No. The tool reads the file in your browser and makes the clips on your own computer. Nothing is sent to a server, so it also works with very large files.</p>
+    <h3>Which browsers work?</h3><p>Chrome and Edge on a computer work best and save MP4 files. Safari also works. Firefox saves WebM, which TikTok and YouTube accept but Instagram may not. Phones can be slow.</p>
+    <h3>Why does making a clip take as long as the clip?</h3><p>The browser records the clip as it plays, in real time. A 15 second clip takes about 15 seconds per platform, plus a few seconds of checks.</p>
+    <h3>Why three slightly different files?</h3><p>Each version starts a fraction of a second apart, so each platform gets its own file instead of the same upload three times.</p>
+    <h3>Does it add a watermark?</h3><p>No. You can add your own @handle as a small watermark if you want one.</p>
+    <h3>Can I paste a YouTube or Twitch link?</h3><p>No. Downloading from those sites breaks their terms. Use your own recording or the footage a campaign gives you.</p>
+  </section>
+
+  <section class="related"><h2 style="font-size:24px;margin:34px 0 12px">More free tools</h2>
+    <a class="r" href="/mlx-caption/" style="display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit"><b style="display:block;font-size:17px">MLX Caption</b><span style="font-size:14px;color:var(--muted)">Timed subtitles in 100 languages, made on your Mac</span></a>
+    <a class="r" href="/tools/" style="display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit"><b style="display:block;font-size:17px">All tools</b><span style="font-size:14px;color:var(--muted)">Calculators and tools that run in your browser</span></a>
+  </section>
+</div></main>
+
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="/tools/">Tools</a> · <a href="/blog/">Blog</a> · <a href="/">Main site</a></span>
+</div></footer>
+
+<script type="module" src="clip.js?v=1"></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
