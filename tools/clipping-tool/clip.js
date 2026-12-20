@@ -60,7 +60,7 @@ const tv = newVideo(); // thumbnails
 const av = newVideo(); // analysis (fast pass)
 const ev = newVideo(); // export
 pv.muted = true; tv.muted = true;
-let AC = null, evGain = null, evDest = null, avAnalyser = null;
+let AC = null, evGain = null, evDest = null, evCeil = null, avAnalyser = null;
 
 async function loadSource(src, name) {
   S.name = (name || "clip").replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-").slice(0, 40) || "clip";
@@ -168,8 +168,9 @@ function stripPointer(e) {
 for (const ev2 of ["pointerdown", "pointermove", "pointerup"]) strip.addEventListener(ev2, stripPointer);
 
 function setRange(start, end) {
-  S.start = start;
-  S.end = end == null ? Math.min(S.dur, start + S.len) : end;
+  const tail = Math.max(0, S.dur - 0.3); // the very last frames of many files decode as black
+  S.start = Math.min(start, Math.max(0, tail - 3));
+  S.end = Math.min(tail, end == null ? S.start + S.len : end);
   S.len = S.end - S.start;
   const L = S.len;
   $("#selinfo").innerHTML = `${fmt(S.start)} → ${fmt(S.end)} · <b>${L.toFixed(1)} s</b>` +
@@ -268,6 +269,7 @@ function suggest() {
   const L = Math.min(n, Math.max(1, Math.round(S.len / BIN))), cands = [];
   for (let s = 0; s + L <= n; s += 2) {
     if (luma[s] < 20 || luma[s + 1] < 20) continue; // never open on a dark frame
+    if (luma[s + L - 1] < 20 || luma[Math.max(s, s + L - 2)] < 20) continue; // or end on one (fade-outs, black tails)
     let sum = 0, best = -9, bi = s;
     for (let i = s; i < s + L; i++) { sum += score[i]; if (score[i] > best) { best = score[i]; bi = i; } }
     cands.push({ s, score: sum / L + 0.5 * best, peak: bi });
@@ -280,9 +282,10 @@ function suggest() {
   }
   // start ~1.5 s before the peak when the window allows it, so the hit lands early
   S.sugs = picked.map((c) => {
-    let start = Math.max(c.s, c.peak - 6) * BIN;
-    start = clamp(start, 0, S.dur - S.len);
-    while (S.bins.luma[Math.floor(start / BIN)] < 20 && start < S.dur - S.len) start += BIN;
+    const lum = (t) => S.bins.luma[clamp(Math.floor(t / BIN), 0, S.bins.luma.length - 1)];
+    const okAt = (st) => lum(st) >= 20 && lum(st + S.len - 0.3) >= 20 && st + S.len <= S.dur - 0.3;
+    let start = clamp(Math.max(c.s, c.peak - 6) * BIN, 0, Math.max(0, S.dur - S.len));
+    if (!okAt(start)) start = c.s * BIN; // the shift toward the peak ran into a dark start or end: keep the checked window
     return { start, end: start + S.len, peak: c.peak * BIN, score: c.score };
   });
   const box = $("#sugs"); box.innerHTML = "";
@@ -360,7 +363,8 @@ function drawFrame(c, v, srcT, rel, len, o) {
   }
   // payoff / answer: slams in at the peak (upper third, never over the centre of the action)
   if (o.answer && rel < ctaAt) {
-    const at = S.peak != null ? clamp(S.peak - S.start, 0.5, ctaAt - 0.5) : len * 0.6;
+    // no earlier than 45% in, so a question hook gets a moment to land before its answer
+    const at = clamp(S.peak != null ? S.peak - S.start : len * 0.6, len * 0.45, Math.max(len * 0.45, ctaAt - 0.8));
     if (rel >= at) {
       const d = rel - at, k = d < 0.15 ? 1.6 - (d / 0.15) * 0.6 : 1;
       const sh = d < 0.15 ? (Math.random() - 0.5) * 8 : 0;
@@ -516,8 +520,18 @@ function setupExportAudio() {
   const lim = AC.createDynamicsCompressor(); // brick-wall-ish limiter so the gain never clips
   lim.threshold.value = -4; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.08;
   const trim = AC.createGain(); trim.gain.value = 0.89; // ~-1 dB headroom after the limiter
+  // safety ceiling: the compressor lets fast hits through after a big boost (peaks reached -0.5 dB in testing),
+  // so a soft clipper rounds off anything above ~0.66 and never goes past 0.76 (-2.4 dBFS; AAC adds up to ~1 dB). Linear below.
+  const ceil = AC.createWaveShaper();
+  const N = 4097, curve = new Float32Array(N), K = 0.66, C = 0.76;
+  for (let i = 0; i < N; i++) {
+    const x = (i / (N - 1)) * 2 - 1, a = Math.abs(x);
+    const y = a <= K ? a : K + (C - K) * Math.tanh((a - K) / (C - K));
+    curve[i] = Math.sign(x) * y;
+  }
+  ceil.curve = curve; ceil.oversample = "4x"; evCeil = ceil;
   evDest = AC.createMediaStreamDestination();
-  src.connect(evGain); evGain.connect(lim); lim.connect(trim); trim.connect(evDest);
+  src.connect(evGain); evGain.connect(lim); lim.connect(trim); trim.connect(ceil); ceil.connect(evDest);
 }
 
 // a fresh canvas track for every recording (reusing one across recordings made the video stop early in testing)
@@ -586,7 +600,7 @@ function pop() { // short "pop" when the hook appears
   const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
   o.type = "sine"; o.frequency.setValueAtTime(900, t); o.frequency.exponentialRampToValueAtTime(220, t + 0.09);
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
-  o.connect(g); g.connect(evDest); o.start(t); o.stop(t + 0.14);
+  o.connect(g); g.connect(evCeil); o.start(t); o.stop(t + 0.14); // through the ceiling, so pop + loud audio can't clip
 }
 
 function frameLuma(v) {
@@ -643,7 +657,7 @@ async function render(p, status, onWait) {
       const now = ev.currentTime, rel = now - s;
       if (!ev.paused || rel >= len) maxGap = Math.max(maxGap, Math.min(now, s + len) - lastMedia);
       lastMedia = now;
-      if (rel >= len || ev.ended) { ev.pause(); resolve(); return; }
+      if (rel >= len || ev.ended || now >= ev.duration - 0.06) { ev.pause(); resolve(); return; } // past the last frame the browser shows black
       drawFrame(ectx, ev, now, rel, len, o);
       status((rel / len) * 100);
       setTimeout(tick, 1000 / 60); // a timer, not requestAnimationFrame: rAF drops to 1/s in covered windows
@@ -713,13 +727,14 @@ async function makeAll() {
     card.innerHTML = `<h3>${PLATS[p]}</h3><div class="pbar"><i></i></div><div class="body"></div>`;
     out.append(card);
     const bar = card.querySelector(".pbar i"), body = card.querySelector(".body");
-    let r, m, firstLuma, attempt = 0;
+    let r, m, firstLuma, lastLuma = 255, attempt = 0;
     while (true) {
       body.textContent = attempt ? (r && r.maxGap > 0.25 ? "Frames were missed (was the tab in the background?). Making it again: keep this tab in front…" : "Fixing the loudness and making it again…") : "Recording…";
       r = await render(p, (pc) => (bar.style.width = pc.toFixed(1) + "%"),
         () => (body.textContent = "Paused: this tab is in the background. Bring it to the front to continue."));
       if (r.failed) { body.textContent = r.failed; note.textContent = ""; btn.disabled = false; return; }
       if (r.maxGap > 0.25 && attempt < 3) { attempt++; continue; }
+      await seek(ev, Math.max(r.start, r.start + S.len - 0.2)); lastLuma = frameLuma(ev);
       await seek(ev, r.start); firstLuma = frameLuma(ev);
       body.textContent = "Checking…";
       m = await measure(r.blob);
@@ -740,6 +755,7 @@ async function makeAll() {
     const url = URL.createObjectURL(r.blob);
     if (TEST_SAVE) fetch("/_save/" + file, { method: "PUT", body: r.blob }).catch(() => {});
     const rows = qa(m, firstLuma);
+    rows.push(["Last frame", lastLuma >= 20 ? true : "warn", lastLuma >= 20 ? `brightness ${lastLuma.toFixed(0)}` : "the clip ends on a dark frame: move the yellow box a little earlier"]);
     const full = m.vend >= m.dur - 0.6;
     rows.splice(3, 0, ["Video to the end", full && r.maxGap <= 0.25, !full ? `video stops at ${m.vend.toFixed(1)} s: keep the tab in front and make it again` : r.maxGap <= 0.25 ? "no missed frames" : `a ${r.maxGap.toFixed(2)} s gap: keep the tab in front and make it again`]);
     body.innerHTML = `<video src="${url}" controls playsinline></video>
