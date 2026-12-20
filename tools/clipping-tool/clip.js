@@ -8,6 +8,7 @@ const PLATS = { yt: "YouTube Shorts", tt: "TikTok", ig: "Instagram Reels" };
 const OFFSET = { yt: 0, tt: 0.2, ig: -0.2 }; // each upload a slightly different file (as make3 does)
 const ACCENT = "#ffe14d";
 const BIN = 0.25; // analysis bin, seconds
+const MAXGAIN = 45; // dB: very quiet game recordings (-55 LUFS) still reach -14
 const VAGUE = [/\bwatch what\b/, /\bwait for\b/, /\bwhat happens\b/, /\bwhat happened\b/, /\bwatch this\b/,
   /\bwon'?t believe\b/, /\bcheck (this|it) out\b/, /\bgameplay\b/, /\bwait till\b/, /\bwait until\b/,
   /\btop \d+\b/, /\bcompilation\b/, /\binsane\b/, /\bbest moments\b/];
@@ -69,7 +70,9 @@ async function loadSource(src, name) {
     pv.onerror = () => rej(new Error("This browser can't open that file. Try an MP4 (H.264) file."));
   });
   S.dur = pv.duration; S.vw = pv.videoWidth; S.vh = pv.videoHeight;
-  S.bins = null; S.sugs = []; S.gainDb = 0;
+  S.bins = null; S.sugs = []; S.gainDb = 0; S.peak = null;
+  $("#find").textContent = "Find the best moments";
+  $("#out").hidden = true; $("#out").innerHTML = "";
   S.len = Math.min(+$("#len").value, Math.max(5, Math.floor(S.dur)));
   setRange(Math.min(2, Math.max(0, S.dur - S.len)), null);
   $("#drop").hidden = true; $("#work").hidden = false;
@@ -196,9 +199,14 @@ async function analyse() {
   av.muted = false; av.volume = 1; av.playbackRate = RATE;
   const bar = $("#findbar"); bar.hidden = false;
   await new Promise((resolve) => {
-    let stuck = 0, last = -1;
-    const onFrame = (_, meta) => {
-      const t = meta.mediaTime, i = Math.min(n - 1, Math.floor(t / BIN));
+    let stuck = 0, last = -1, prevT = -1;
+    // sampled on a timer, not requestVideoFrameCallback: frame callbacks stop in covered windows
+    const onFrame = () => {
+      if (av.ended) return;
+      const t = av.currentTime;
+      if (t === prevT) { setTimeout(onFrame, 15); return; }
+      prevT = t;
+      const i = Math.min(n - 1, Math.floor(t / BIN));
       sc.drawImage(av, 0, 0, cw, ch);
       const d = sc.getImageData(0, 0, cw, ch).data;
       const lum = new Float32Array(cw * ch);
@@ -215,9 +223,9 @@ async function analyse() {
       let r = 0; for (const s of buf) r += s * s;
       acc.rms[i] = Math.max(acc.rms[i], Math.sqrt(r / buf.length));
       bar.style.setProperty("--p", (t / S.dur * 100).toFixed(1) + "%");
-      if (!av.ended) av.requestVideoFrameCallback(onFrame);
+      if (!av.ended) setTimeout(onFrame, 15);
     };
-    av.requestVideoFrameCallback(onFrame);
+    setTimeout(onFrame, 50);
     av.onended = resolve;
     const watchdog = setInterval(() => { // stalled or tab hidden too long: finish with what we have
       if (av.currentTime === last) { if (++stuck > 20) { clearInterval(watchdog); av.pause(); resolve(); } } else stuck = 0;
@@ -227,12 +235,14 @@ async function analyse() {
     av.play().catch(() => { av.muted = true; av.play().catch(resolve); });
   });
   av.pause(); av.playbackRate = 1; bar.hidden = true;
-  // fill empty bins with the previous value
+  // fill empty bins with the previous value (leading empty bins take the first measured value, not 0 = "dark")
   const mot = new Float32Array(n), luma = new Float32Array(n), cx = new Float32Array(n), rms = acc.rms;
+  const first = (cnt, sum, def) => { for (let i = 0; i < n; i++) if (cnt[i]) return sum[i] / cnt[i]; return def; };
+  const l0 = first(acc.cnt, acc.luma, 0), m0 = first(acc.mcnt, acc.mot, 0), c0 = first(acc.mcnt, acc.cx, 0.5);
   for (let i = 0; i < n; i++) {
-    luma[i] = acc.cnt[i] ? acc.luma[i] / acc.cnt[i] : (i ? luma[i - 1] : 0);
-    mot[i] = acc.mcnt[i] ? acc.mot[i] / acc.mcnt[i] : (i ? mot[i - 1] : 0);
-    cx[i] = acc.mcnt[i] ? acc.cx[i] / acc.mcnt[i] : (i ? cx[i - 1] : 0.5);
+    luma[i] = acc.cnt[i] ? acc.luma[i] / acc.cnt[i] : (i ? luma[i - 1] : l0);
+    mot[i] = acc.mcnt[i] ? acc.mot[i] / acc.mcnt[i] : (i ? mot[i - 1] : m0);
+    cx[i] = acc.mcnt[i] ? acc.cx[i] / acc.mcnt[i] : (i ? cx[i - 1] : c0);
   }
   S.audioOK = pct(rms, 0.9) > 1e-4;
   // loudness 0..1 on a dB scale, and its jump over the previous 2 s (hits, shots, crashes)
@@ -255,7 +265,7 @@ async function analyse() {
 function suggest() {
   const { mot, luma, jump } = S.bins, n = mot.length, mx = pct(mot, 0.95) || 1;
   const score = Array.from(mot, (m, i) => luma[i] < 20 ? -1 : 0.6 * clamp(m / mx, 0, 1.3) + (S.audioOK ? 0.4 * jump[i] : 0));
-  const L = Math.round(S.len / BIN), cands = [];
+  const L = Math.min(n, Math.max(1, Math.round(S.len / BIN))), cands = [];
   for (let s = 0; s + L <= n; s += 2) {
     if (luma[s] < 20 || luma[s + 1] < 20) continue; // never open on a dark frame
     let sum = 0, best = -9, bi = s;
@@ -276,7 +286,11 @@ function suggest() {
     return { start, end: start + S.len, peak: c.peak * BIN, score: c.score };
   });
   const box = $("#sugs"); box.innerHTML = "";
-  if (!S.sugs.length) { box.textContent = "No clear moments found. Drag the yellow box on the strip to pick one yourself."; return; }
+  if (!S.sugs.length) {
+    box.textContent = S.dur <= S.len + 0.5 ? "The whole video fits in one clip, so there is nothing to choose: it uses all of it."
+      : "No clear moments found. Drag the yellow box on the strip to pick one yourself.";
+    drawStrip(); return;
+  }
   S.sugs.forEach((s, i) => {
     const b = mk("button", { type: "button", className: "sug" });
     b.innerHTML = `<b>${i + 1}</b> ${fmt(s.start)}`;
@@ -412,6 +426,7 @@ function lint(hook, answer) {
   const txt = hook.join(" ").toLowerCase(), probs = [], warns = [];
   const bad = VAGUE.filter((r) => r.test(txt)).map((r) => r.source.replace(/\\b/g, ""));
   if (bad.length) probs.push(`Too vague (“${bad.join("”, “")}”). Name the concrete moment instead, e.g. “1 car vs a wall of XP cards”.`);
+  if (/\[[^\]]*\]/.test(hook.join(" "))) probs.push("Replace the [brackets] from the template with your own words.");
   if (hook.join(" ").includes("?") && !answer) probs.push("A question hook needs its answer on screen: fill in the payoff text.");
   const words = txt.split(/\s+/).filter(Boolean).length;
   if (words > 10) probs.push(`${words} words: keep the hook to 10 words or fewer.`);
@@ -468,7 +483,8 @@ function loudness(ab) {
   }
   const L = (e) => -0.691 + 10 * Math.log10(e + 1e-12);
   let g = z.filter((e) => L(e) > -70);
-  if (!g.length) return { lufs: -70, peak: -90, silence: 99 };
+  const active = z.length ? g.length / z.length : 0; // share of 400 ms blocks with any sound at all
+  if (!g.length) return { lufs: -70, peak: -90, silence: 99, active: 0 };
   const rel = L(g.reduce((a, b) => a + b, 0) / g.length) - 10;
   g = g.filter((e) => L(e) > rel);
   const lufs = L(g.reduce((a, b) => a + b, 0) / g.length);
@@ -485,7 +501,7 @@ function loudness(ab) {
     let a = 0; for (let i = s; i < s + w; i++) a += d0[i] * d0[i];
     if (10 * Math.log10(a / w + 1e-12) < -50) { run += 0.05; longest = Math.max(longest, run); } else run = 0;
   }
-  return { lufs, peak: 20 * Math.log10(pk + 1e-9), silence: longest };
+  return { lufs, peak: 20 * Math.log10(pk + 1e-9), silence: longest, active };
 }
 
 // ---------- export ----------
@@ -581,7 +597,15 @@ function frameLuma(v) {
   return s / (d.length / 4);
 }
 
-async function render(p, status) {
+async function waitVisible(onWait) {
+  while (document.hidden) {
+    onWait?.();
+    await new Promise((r) => document.addEventListener("visibilitychange", r, { once: true }));
+  }
+}
+
+async function render(p, status, onWait) {
+  await waitVisible(onWait); // a background tab records at about 1 frame a second, so never start one there
   const o = opts(); o.hook = S.sameHook ? S.hooks.yt : S.hooks[p];
   let s = clamp(S.start + OFFSET[p], 0, Math.max(0, S.dur - S.len));
   const len = S.len;
@@ -603,7 +627,10 @@ async function render(p, status) {
   rec.start(1000);
   pop();
   ev.muted = false; ev.volume = 1;
-  await ev.play();
+  try { await ev.play(); } catch (e) { // e.g. the browser's autoplay rule: needs a click on the page
+    rec.stop(); await stopped;
+    return { failed: "The browser didn't let the video play. Click “Make clips” again.", maxGap: 0 };
+  }
   // a hidden tab stops drawing while the video keeps playing: pause both and carry on when it is visible again
   const onVis = () => {
     if (document.hidden) { ev.pause(); if (rec.state === "recording") rec.pause(); }
@@ -636,7 +663,7 @@ function guessGain() {
   for (let i = a; i < b; i++) { e += S.bins.rms[i] ** 2; n++; }
   if (!n || !e) return 0;
   const est = 10 * Math.log10(e / n) - 3; // per-bin peaks overstate the level a little
-  return clamp(-14 - est, -30, 30);
+  return clamp(-14 - est, -30, MAXGAIN);
 }
 
 async function measure(blob) {
@@ -655,10 +682,15 @@ function qa(m, firstLuma) {
   const rows = [
     ["Size", m.w === W && m.h === H, `${m.w}×${m.h}`],
     ["Format", EXT === "mp4", EXT === "mp4" ? "MP4 (H.264 + AAC)" : "WebM: TikTok and YouTube take it, Instagram may not"],
-    ["Length", m.dur >= 12 && m.dur <= 35, `${m.dur.toFixed(1)} s${m.dur > 25 && m.dur <= 35 ? " (over 25 s)" : ""}`],
-    ["Loudness", Math.abs(m.lufs + 14) <= 1.5, isFinite(m.lufs) ? `${m.lufs.toFixed(1)} LUFS (target −14)` : "no audio found"],
-    ["Peak", m.peak <= -1.0, isFinite(m.peak) ? `${m.peak.toFixed(1)} dB (max −1)` : "–"],
-    ["No silence", !(m.silence > 0.4), isFinite(m.silence) ? `longest gap ${m.silence.toFixed(2)} s` : "–"],
+    m.dur < 12 && S.dur < 12.5 ? ["Length", "warn", `${m.dur.toFixed(1)} s: your whole video is shorter than 12 s, the usual minimum. Fine to post; longer moments usually do better.`]
+      : ["Length", m.dur >= 12 && m.dur <= 35, `${m.dur.toFixed(1)} s${m.dur > 25 && m.dur <= 35 ? " (over 25 s)" : ""}`],
+    m.noSound ? ["Loudness", "warn", "This video has no sound, so there is nothing to level. Add music or a voiceover in the app when you post."] :
+    ["Loudness", Math.abs(m.lufs + 14) <= 1.5 ? true : (m.lufs < -15.5 && S.gainDb >= MAXGAIN - 0.5 ? "warn" : false),
+      !isFinite(m.lufs) ? "no audio found" : Math.abs(m.lufs + 14) <= 1.5 ? `${m.lufs.toFixed(1)} LUFS (target −14)`
+        : m.lufs < -15.5 && S.gainDb >= MAXGAIN - 0.5 ? `${m.lufs.toFixed(1)} LUFS: the video's own sound is very quiet, so it was boosted as far as is safe (+${MAXGAIN} dB). Fine to post; raise the game volume when you record next time.`
+        : `${m.lufs.toFixed(1)} LUFS (target −14)`],
+    ["Peak", m.noSound ? true : m.peak <= -1.0, isFinite(m.peak) ? `${m.peak.toFixed(1)} dB (max −1)` : "–"],
+    ["No silence", m.noSound ? "warn" : !(m.silence > 0.4), m.noSound ? "the video has no sound" : isFinite(m.silence) ? `longest gap ${m.silence.toFixed(2)} s` : "–"],
     ["First frame", firstLuma >= 20, `brightness ${firstLuma.toFixed(0)} (min 20)`],
   ];
   return rows;
@@ -684,7 +716,9 @@ async function makeAll() {
     let r, m, firstLuma, attempt = 0;
     while (true) {
       body.textContent = attempt ? (r && r.maxGap > 0.25 ? "Frames were missed (was the tab in the background?). Making it again: keep this tab in front…" : "Fixing the loudness and making it again…") : "Recording…";
-      r = await render(p, (pc) => (bar.style.width = pc.toFixed(1) + "%"));
+      r = await render(p, (pc) => (bar.style.width = pc.toFixed(1) + "%"),
+        () => (body.textContent = "Paused: this tab is in the background. Bring it to the front to continue."));
+      if (r.failed) { body.textContent = r.failed; note.textContent = ""; btn.disabled = false; return; }
       if (r.maxGap > 0.25 && attempt < 3) { attempt++; continue; }
       await seek(ev, r.start); firstLuma = frameLuma(ev);
       body.textContent = "Checking…";
@@ -692,11 +726,12 @@ async function makeAll() {
       const te = await trackEnds(r.blob).catch(() => null);
       m.vend = te ? te.video : m.dur; // WebM: no box check, rely on the drawing-gap check
       if (m.vend < m.dur - 0.6 && attempt < 3) { r.maxGap = 9; attempt++; continue; } // video track ended early: remake
-      if (isFinite(m.lufs) && m.lufs > -69 && Math.abs(m.lufs + 14) > 1.0 && attempt < 3) {
+      m.noSound = !isFinite(m.lufs) || m.lufs <= -69 || m.active < 0.2; // the source has no sound (only our hook pop): nothing to level
+      if (!m.noSound && Math.abs(m.lufs + 14) > 1.0 && attempt < 3) {
         // the limiter eats part of a big boost, so overshoot a little when raising
         const step = -14 - m.lufs;
-        S.gainDb = clamp(S.gainDb + step * (step > 0 && attempt ? 1.25 : 1), -30, 30);
-        attempt++; continue;
+        const next = clamp(S.gainDb + step * (step > 0 && attempt ? 1.25 : 1), -30, MAXGAIN);
+        if (Math.abs(next - S.gainDb) >= 0.5) { S.gainDb = next; attempt++; continue; } // no point remaking at the same gain
       }
       break;
     }
@@ -709,7 +744,7 @@ async function makeAll() {
     rows.splice(3, 0, ["Video to the end", full && r.maxGap <= 0.25, !full ? `video stops at ${m.vend.toFixed(1)} s: keep the tab in front and make it again` : r.maxGap <= 0.25 ? "no missed frames" : `a ${r.maxGap.toFixed(2)} s gap: keep the tab in front and make it again`]);
     body.innerHTML = `<video src="${url}" controls playsinline></video>
       <a class="dl" href="${url}" download="${file}">Download ${file} (${(r.blob.size / 1048576).toFixed(1)} MB)</a>
-      <ul class="qa">${rows.map(([k, ok, v]) => `<li class="${ok ? "ok" : "bad"}"><b>${k}</b> ${esc(v)}</li>`).join("")}</ul>`;
+      <ul class="qa">${rows.map(([k, ok, v]) => `<li class="${ok === "warn" ? "warn" : ok ? "ok" : "bad"}"><b>${k}</b> ${esc(v)}</li>`).join("")}</ul>`;
   }
   // cover image from the peak frame, and the post text
   const peak = S.peak != null && S.peak > S.start && S.peak < S.end ? S.peak : S.start + S.len * 0.5;
@@ -723,7 +758,15 @@ async function makeAll() {
   extra.innerHTML = `<h3>Cover and post text</h3><div class="body"><img src="${curl}" alt="Cover image">
     <a class="dl" href="${curl}" download="${S.name}_cover.jpg">Download cover (JPG)</a>${postText()}</div>`;
   out.append(extra);
-  extra.querySelectorAll("button[data-copy]").forEach((b) => (b.onclick = () => { navigator.clipboard.writeText($("#" + b.dataset.copy).value); b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy"), 1500); }));
+  extra.querySelectorAll("button[data-copy]").forEach((b) => (b.onclick = async () => {
+    const ta = $("#" + b.dataset.copy);
+    let ok = false;
+    try { await navigator.clipboard.writeText(ta.value); ok = true; } catch (e) {
+      ta.focus(); ta.select(); try { ok = document.execCommand("copy"); } catch (e2) {}
+    }
+    b.textContent = ok ? "Copied" : "Selected: press Ctrl/Cmd+C";
+    setTimeout(() => (b.textContent = "Copy"), 2500);
+  }));
   note.textContent = "Done. Upload each file to its own platform (a slightly different file per platform).";
   btn.disabled = false;
 }
@@ -758,12 +801,16 @@ function init() {
   if (!ok) $("#unsupported").hidden = false;
   if (/Android|iPhone|iPad/i.test(navigator.userAgent)) $("#mobile").hidden = false;
   const drop = $("#drop"), file = $("#file");
-  const take = (f) => { if (f && f.type.startsWith("video/") || /\.(mp4|mov|m4v|webm|mkv)$/i.test(f?.name || "")) loadSource(URL.createObjectURL(f), f.name).catch((e) => alert(e.message)); };
+  const take = (f) => {
+    if (!f) return;
+    if (!(f.type.startsWith("video/") || /\.(mp4|mov|m4v|webm|mkv)$/i.test(f.name))) { alert("That doesn't look like a video file. Use an MP4, MOV or WebM."); return; }
+    loadSource(URL.createObjectURL(f), f.name).catch((e) => { alert(e.message); $("#work").hidden = true; $("#drop").hidden = false; });
+  };
   file.onchange = () => take(file.files[0]);
   drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
   drop.addEventListener("dragleave", () => drop.classList.remove("over"));
   drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); take(e.dataTransfer.files[0]); });
-  $("#another").onclick = () => { $("#work").hidden = true; $("#drop").hidden = false; $("#out").hidden = true; file.value = ""; };
+  $("#another").onclick = () => { if (S.playing) togglePlay(); $("#work").hidden = true; $("#drop").hidden = false; $("#out").hidden = true; file.value = ""; };
   $("#find").onclick = analyse;
   $("#len").onchange = () => { S.len = Math.min(+$("#len").value, S.dur); setRange(clamp(S.start, 0, Math.max(0, S.dur - S.len)), null); if (S.bins) suggest(); previewFrame(); };
   $("#play").onclick = togglePlay;
