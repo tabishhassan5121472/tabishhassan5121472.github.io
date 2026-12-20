@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON vs YAML speed: YAML took 20x to 350x longer</title>
+<meta name="description" content="I parsed the same 200 KB file as JSON and YAML in Python and Ruby. YAML took 20 to 352 times longer, and 12:30 became two different numbers.">
+<link rel="canonical" href="https://tabishapps.com/blog/json-vs-yaml-test/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="JSON vs YAML speed tested: YAML took 20x to 350x longer to parse">
+<meta property="og:description" content="JSON vs YAML tested on an Apple M3 Pro: YAML parsed 20x slower in Ruby, 44x in Python with the C parser and 352x with the default safe_load. Gzipped sizes were equal.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/json-vs-yaml-test/">
+<meta property="og:image" content="https://tabishapps.com/blog/json-vs-yaml-test/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/json-vs-yaml-test/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/json-vs-yaml-test/#article", "headline": "JSON vs YAML speed tested: YAML took 20x to 350x longer to parse", "description": "I parsed the same 200 KB file as JSON and YAML in Python and Ruby. YAML took 20 to 352 times longer, and 12:30 became two different numbers.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/json-vs-yaml-test/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/json-vs-yaml-test/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "JSON vs YAML speed tested: YAML took 20x to 350x longer to parse", "item": "https://tabishapps.com/blog/json-vs-yaml-test/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is JSON faster than YAML?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Parsing a 200 KB file took 2.0 ms as JSON in Python and 86.6 ms as YAML with the C parser (44 times slower), or 692 ms with the default parser (352 times slower). In Ruby, YAML was 20 times slower."}}, {"@type": "Question", "name": "Is YAML better than JSON for config files?", "acceptedAnswer": {"@type": "Answer", "text": "Often yes for small files edited by hand, because YAML allows comments and has less punctuation. The cost is more surprises with types, such as NO becoming false, so quote your strings."}}, {"@type": "Question", "name": "Is YAML a superset of JSON?", "acceptedAnswer": {"@type": "Answer", "text": "The YAML 1.2 specification was written so that JSON is valid YAML, so most JSON files parse as YAML. Parsers that follow YAML 1.1 can differ on edge cases, and the reverse is never true."}}, {"@type": "Question", "name": "Which is smaller, JSON or YAML?", "acceptedAnswer": {"@type": "Answer", "text": "Compared with pretty-printed JSON, YAML was 42% smaller. Compared with minified JSON it was 6% bigger. After gzip, all three files were within 3% of each other."}}, {"@type": "Question", "name": "Why is YAML so slow to parse?", "acceptedAnswer": {"@type": "Answer", "text": "YAML is a much bigger language than JSON: indentation rules, anchors, tags, many number and date forms, and multi-line strings. The parser has to work out the type of every plain value, which JSON never needs to do."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Test</span><span>20 December 2026</span><span>7 min read</span></div>
+  <h1>JSON vs YAML speed tested: YAML took 20x to 350x longer to parse</h1>
+  <ul class="summary">
+    <li><b>The test:</b> I made the same data as JSON and as YAML at three sizes (1 KB, 200 KB and 12 MB). I timed reading and writing it in Python and Ruby, compared file sizes with and without gzip, and fed tricky values to two YAML parsers. Apple M3 Pro.</li>
+    <li><b>The result:</b> for a 200 KB file, YAML took 20 times longer to parse than JSON in Ruby, 44 times longer in Python with the fast C parser, and 352 times longer with Python's default <code>safe_load</code>. After gzip the files were the same size. The same YAML text also gave two different numbers in two parsers.</li>
+    <li><b>The advice:</b> use JSON between programs and for anything big. Use YAML for small files people edit by hand, and quote every value that is not plainly a number or a word.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: time to parse the same 200 KB file in milliseconds. Python JSON 2.0, Ruby JSON 3.1, Ruby YAML 61.2, Python YAML with the C parser 86.6, Python YAML default safe_load 692. YAML took 20 to 350 times longer. Gzipped sizes 21.2 KB for JSON and 21.5 KB for YAML." width="1200" height="675">
+    <figcaption>Parsing the same 200 KB file: time in milliseconds (median, lower is better).</figcaption>
+  </figure>
+
+  <p class="lede">"JSON vs YAML" guides usually say YAML is easier to read and JSON is easier for machines. I wanted to put numbers on "easier for machines", and to see what YAML's friendliness costs.</p>
+
+  <p>JSON is defined in <a href="https://www.rfc-editor.org/rfc/rfc8259">RFC 8259</a> on a few pages. YAML has its own <a href="https://yaml.org/spec/1.2.2/">1.2.2 specification</a>, which is much longer. That difference shows up in every result below.</p>
+
+  <h2>How did I compare JSON vs YAML?</h2>
+  <ul>
+    <li><b>Same data, three sizes.</b> A script builds 5, 1,000 and 60,000 user records (id, name, email, a true/false flag, a score, tags, a nested address and nested settings) with a fixed random seed. It writes each set as minified JSON, pretty JSON (2-space indent) and YAML.</li>
+    <li><b>Three tools for speed.</b> Python 3.9 with the standard <code>json</code> module and PyYAML 6.0.3, Ruby 2.6 (the version macOS ships) with its built-in JSON and YAML, and Node 26 for JSON only, because Node has no built-in YAML.</li>
+    <li><b>Both PyYAML parsers.</b> <code>yaml.safe_load</code> is the call most tutorials show, and it runs in pure Python. PyYAML can also use a C library (<code>CSafeLoader</code>), which is much faster but needs a flag.</li>
+    <li><b>Rules set before running:</b> the median of several runs (2,000 for the small file, 15 for the 200 KB file, 5 for the 12 MB file; the slowest YAML parsers used 2 to 3 runs because they took many seconds), data already in memory, so disk speed is not part of it.</li>
+    <li><b>Machine:</b> Apple M3 Pro, macOS 27, a browser open in the background.</li>
+  </ul>
+
+  <h2>Is JSON faster to parse than YAML?</h2>
+  <p>Yes, by a wide margin, in every tool. Time to read one file, in milliseconds:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Parser</th><th>1 KB</th><th>200 KB</th><th>12 MB</th></tr></thead>
+    <tbody>
+      <tr><td>Python <code>json</code></td><td>0.007</td><td>1.96</td><td>397</td></tr>
+      <tr><td>Python YAML, C parser</td><td>0.31</td><td>86.6</td><td>9,727</td></tr>
+      <tr><td>Python YAML, default <code>safe_load</code></td><td>3.80</td><td>692</td><td>52,929</td></tr>
+      <tr><td>Ruby JSON</td><td>0.014</td><td>3.07</td><td>247</td></tr>
+      <tr><td>Ruby YAML</td><td>0.29</td><td>61.2</td><td>4,011</td></tr>
+      <tr><td>Node <code>JSON.parse</code></td><td>0.004</td><td>0.82</td><td>45</td></tr>
+    </tbody>
+  </table></div>
+  <p>As ratios against JSON on the same tool:</p>
+  <ul>
+    <li><b>Ruby:</b> YAML was 20 times slower at 1 KB, 20 times at 200 KB and 16 times at 12 MB.</li>
+    <li><b>Python, C parser:</b> 42 times, 44 times and 25 times slower.</li>
+    <li><b>Python, default <code>safe_load</code>:</b> 516 times, 352 times and 133 times slower. The 12 MB file took 53 seconds, against 0.4 seconds for JSON.</li>
+  </ul>
+  <p>Writing is slow too. Dumping the 12 MB data took 0.11 s as JSON in Python and 6.6 s as YAML with the C dumper (58 times slower). Ruby wrote YAML 25 times slower than JSON.</p>
+  <p>One surprise: <b>the "easy" call is the slowest one.</b> A reader who copies <code>yaml.safe_load(text)</code> from a tutorial gets the pure Python parser. Switching to <code>yaml.load(text, Loader=yaml.CSafeLoader)</code> made my 200 KB file 8 times faster, and it still lost to JSON.</p>
+
+  <h2>Is a YAML file smaller than a JSON file?</h2>
+  <p>Hardly, once you compare fairly. File size in bytes for the 200 KB data set:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Format</th><th>Raw</th><th>Gzip</th></tr></thead>
+    <tbody>
+      <tr><td>JSON, minified</td><td>202,525</td><td>21,172</td></tr>
+      <tr><td>JSON, pretty (2 spaces)</td><td>374,537</td><td>21,728</td></tr>
+      <tr><td>YAML</td><td>215,520</td><td>21,515</td></tr>
+    </tbody>
+  </table></div>
+  <p>Raw YAML was 42% smaller than pretty JSON, but 6% bigger than minified JSON. After gzip, the three files were within 3% of each other. At 12 MB the gzipped sizes were 1.27 MB (minified JSON) and 1.28 MB (YAML). Over the network, with compression on, the format makes almost no difference. If you have not turned compression on yet, our <a href="/blog/brotli-vs-gzip-test/">Brotli vs gzip test</a> shows what you gain.</p>
+
+  <h2>What goes wrong when you parse YAML?</h2>
+  <p>This part is not about speed. I wrote one YAML line, <code>v: &lt;value&gt;</code>, for each tricky value and looked at what PyYAML returned. PyYAML follows the older YAML 1.1 rules. Without quotes:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>You write</th><th>You probably mean</th><th>PyYAML returns</th></tr></thead>
+    <tbody>
+      <tr><td><code>NO</code></td><td>Norway's country code</td><td>False (a boolean)</td></tr>
+      <tr><td><code>yes</code>, <code>on</code></td><td>the words</td><td>True</td></tr>
+      <tr><td><code>1.10</code></td><td>version 1.10</td><td>1.1 (a float)</td></tr>
+      <tr><td><code>0123</code></td><td>a zip code or ID</td><td>83 (read as octal)</td></tr>
+      <tr><td><code>12:30</code></td><td>a time</td><td>750 (a number)</td></tr>
+      <tr><td><code>2026-12-20</code></td><td>a text date</td><td>a date object</td></tr>
+      <tr><td><code>3.7.1</code></td><td>version 3.7.1</td><td>"3.7.1" (a string, fine)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Quoting fixes each of these: <code>"NO"</code> stays the text NO. But a plain value is easy to forget to quote.</p>
+  <p>Then I gave the same lines to Ruby's YAML. <code>NO</code>, <code>yes</code>, <code>on</code>, <code>1.10</code> and <code>0123</code> behaved the same. But <code>12:30</code> became <b>45,000</b> in Ruby and <b>750</b> in Python. The same file produced different data in two tools, with no error in either.</p>
+  <p>JSON has none of these traps. A value is a string only if it is in double quotes, and the number rules are fixed. The YAML 1.2 specification narrowed what counts as a boolean to true and false only, but a parser has to implement 1.2 for you to benefit, and <a href="https://pyyaml.org/wiki/PyYAMLDocumentation">PyYAML</a> still uses the 1.1 behaviour.</p>
+
+  <h2>What did YAML do better?</h2>
+  <ul>
+    <li><b>Comments.</b> YAML accepted <code>a: 1 # note</code>. JSON refused a comment with an error. For config files people edit, that is a real reason to pick YAML.</li>
+    <li><b>Trailing commas.</b> JSON refused <code>{"a":1,}</code>. YAML has no commas to forget.</li>
+    <li><b>Readability.</b> In the small file, YAML had no braces or quotes around keys, and I could scan it faster.</li>
+  </ul>
+  <p>YAML's weak spots were its own: a tab for indentation raised an error, and so did a line indented one space off. Both give a short error that points to the place. Duplicate keys were silently accepted by both formats in my test, and the last value won.</p>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>One machine, three runtimes.</b> Ratios will differ on other chips and parser versions. Ruby 2.6 is old, so a newer Ruby may be faster. Other YAML libraries (Go, Rust, JavaScript) may land elsewhere, and I did not test them.</li>
+    <li><b>One data shape.</b> Lists of records with short text. Data with long strings or many comments may show other ratios.</li>
+    <li><b>In-memory only.</b> I did not time reading from disk or the network, and did not measure memory use.</li>
+    <li><b>Slow runs used fewer repeats.</b> A 53-second parse was run twice, so its median is rough. Even so the gap is far bigger than any noise.</li>
+    <li><b>Config files are small.</b> For a 1 KB file the Python YAML parser needs 3.8 ms, well below what you would notice once at startup. Speed matters when files are big or parsed in a loop.</li>
+    <li><b>An AI helped build the test.</b> I wrote the plan and the scripts with an AI assistant's help and ran every measurement myself. The scripts are the ones I ran, with no changes after the results.</li>
+  </ul>
+
+  <h2>Should you use JSON or YAML?</h2>
+  <ul>
+    <li><b>APIs and data passed between programs:</b> JSON. It is faster, simpler and the same everywhere.</li>
+    <li><b>Large files and logs:</b> JSON. A 12 MB YAML file cost seconds to parse.</li>
+    <li><b>Small config files that humans edit:</b> YAML is fine, for comments and readability. Quote every string that could look like a number, date, time or yes/no word.</li>
+    <li><b>Reading YAML in Python:</b> use <code>safe_load</code> (never <code>load</code> on untrusted text), and the C loader if speed matters. In my test <code>safe_load</code> refused a tag that tries to run Python code.</li>
+    <li><b>Need comments in JSON?</b> Look at JSONC or a config format with a stricter spec, such as TOML.</li>
+  </ul>
+  <p>For another JSON question, see our <a href="/blog/json-vs-csv-test/">JSON vs CSV size test</a>.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>Is JSON faster than YAML?</h3><p>Yes. Parsing a 200 KB file took 2.0 ms as JSON in Python and 86.6 ms as YAML with the C parser (44 times slower), or 692 ms with the default parser (352 times slower). In Ruby, YAML was 20 times slower.</p><h3>Is YAML better than JSON for config files?</h3><p>Often yes for small files edited by hand, because YAML allows comments and has less punctuation. The cost is more surprises with types, such as NO becoming false, so quote your strings.</p><h3>Is YAML a superset of JSON?</h3><p>The YAML 1.2 specification was written so that JSON is valid YAML, so most JSON files parse as YAML. Parsers that follow YAML 1.1 can differ on edge cases, and the reverse is never true.</p><h3>Which is smaller, JSON or YAML?</h3><p>Compared with pretty-printed JSON, YAML was 42% smaller. Compared with minified JSON it was 6% bigger. After gzip, all three files were within 3% of each other.</p><h3>Why is YAML so slow to parse?</h3><p>YAML is a much bigger language than JSON: indentation rules, anchors, tags, many number and date forms, and multi-line strings. The parser has to work out the type of every plain value, which JSON never needs to do.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>IETF: <a href="https://www.rfc-editor.org/rfc/rfc8259">RFC 8259, The JSON Data Interchange Format</a>.</li>
+    <li>YAML.org: <a href="https://yaml.org/spec/1.2.2/">YAML Ain't Markup Language, version 1.2.2</a>.</li>
+    <li>PyYAML: <a href="https://pyyaml.org/wiki/PyYAMLDocumentation">PyYAML documentation</a>.</li>
+    <li>Python: <a href="https://docs.python.org/3/library/json.html">json module documentation</a>.</li>
+    <li>Ruby: <a href="https://docs.ruby-lang.org/en/master/Psych.html">Psych (YAML) documentation</a>.</li>
+    <li>MDN: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse">JSON.parse</a>.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-20.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/md5-vs-sha256-test/"><b>MD5 vs SHA256 speed tested: SHA256 was 3.6x faster than MD5</b><span>Test · Web performance</span></a><a class="r" href="/blog/websocket-vs-polling-test/"><b>WebSocket vs polling tested: polling every 250 ms used 17x more data</b><span>Test · Web performance</span></a><a class="r" href="/blog/png-vs-jpg-vs-webp-vs-avif-test/"><b>PNG vs JPG vs WebP vs AVIF tested: AVIF was 65% smaller than JPG</b><span>Test · Web performance</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
