@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV vs Parquet: Parquet loaded 14x faster, tested</title>
+<meta name="description" content="I saved 5 million rows as CSV and Parquet. Parquet was 2.7x smaller and 14x faster to load, but a fast CSV reader closed most of the gap.">
+<link rel="canonical" href="https://tabishapps.com/blog/csv-vs-parquet-test/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="CSV vs Parquet tested: Parquet loaded 14x faster and was 2.7x smaller">
+<meta property="og:description" content="CSV vs Parquet on an Apple M3 Pro: Parquet loaded 5 million rows 14x faster in pandas and was 2.7x smaller. A fast CSV reader loaded the CSV in 96 ms.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/csv-vs-parquet-test/">
+<meta property="og:image" content="https://tabishapps.com/blog/csv-vs-parquet-test/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/csv-vs-parquet-test/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/csv-vs-parquet-test/#article", "headline": "CSV vs Parquet tested: Parquet loaded 14x faster and was 2.7x smaller", "description": "I saved 5 million rows as CSV and Parquet. Parquet was 2.7x smaller and 14x faster to load, but a fast CSV reader closed most of the gap.", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/csv-vs-parquet-test/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/csv-vs-parquet-test/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "CSV vs Parquet tested: Parquet loaded 14x faster and was 2.7x smaller", "item": "https://tabishapps.com/blog/csv-vs-parquet-test/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Parquet faster than CSV?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In my test, pandas loaded 5 million rows from Parquet in 0.112 s and from CSV in 1.62 s (14 times faster). A multi-threaded CSV reader (pyarrow) took 0.096 s, so the gap depends a lot on the reader you use."}}, {"@type": "Question", "name": "Is Parquet smaller than CSV?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The 256 MB CSV became 96 MB with the default snappy compression (2.7 times smaller) and 60 MB with zstd. A gzipped CSV was 73 MB, smaller than default Parquet."}}, {"@type": "Question", "name": "Why is Parquet faster than CSV?", "acceptedAnswer": {"@type": "Answer", "text": "Parquet stores each column together with its type, so the reader does not parse text or guess types, and it can load only the columns you ask for. A CSV must be read and split line by line."}}, {"@type": "Question", "name": "When should I use CSV instead of Parquet?", "acceptedAnswer": {"@type": "Answer", "text": "For small files, files people open in Excel or edit by hand, and simple exports. With a few thousand rows you will not notice a speed difference."}}, {"@type": "Question", "name": "Does CSV lose data types?", "acceptedAnswer": {"@type": "Answer", "text": "The file keeps the text, but the reader guesses the types when loading. In my test the zip code 01234 came back as the number 1234 and the date came back as text. Parquet stores the types, so it came back unchanged."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Test</span><span>21 December 2026</span><span>7 min read</span></div>
+  <h1>CSV vs Parquet tested: Parquet loaded 14x faster and was 2.7x smaller</h1>
+  <ul class="summary">
+    <li><b>The test:</b> I made one table of 5 million orders (7 columns) and saved it as CSV, gzipped CSV and Parquet. I timed writing it, loading it all, loading two columns, and answering one real question with it. Apple M3 Pro, pandas and pyarrow.</li>
+    <li><b>The result:</b> the 256 MB CSV became a 96 MB Parquet file (2.7 times smaller; 60 MB with zstd). Writing was 12 times faster and loading everything in pandas was 14 times faster. But a fast CSV reader (pyarrow) loaded the CSV in 96 ms, as quickly as pandas loaded the Parquet.</li>
+    <li><b>The advice:</b> use Parquet for large tables you read again and again. Keep CSV for small files, hand edits and sharing with people. And note that CSV silently turned the zip code 01234 into 1234.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: time to load the same 5 million rows in milliseconds. CSV with pandas 1,622, gzipped CSV with pandas 1,919, CSV with the pyarrow reader 96, Parquet with pandas 112. File size 256 MB as CSV and 96 MB as Parquet." width="1200" height="675">
+    <figcaption>Loading the same 5 million rows: time in milliseconds (median, lower is better).</figcaption>
+  </figure>
+
+  <p class="lede">Every "CSV vs Parquet" guide says Parquet is smaller and faster. I wanted to know by how much, when it stops being true, and what CSV costs you besides time.</p>
+
+  <p>CSV is plain text, one row per line, described in <a href="https://www.rfc-editor.org/rfc/rfc4180">RFC 4180</a>. <a href="https://parquet.apache.org/docs/overview/">Apache Parquet</a> is a binary format that stores each column together and compresses it. That one design choice explains most of the numbers below.</p>
+
+  <h2>How did I compare CSV and Parquet?</h2>
+  <ul>
+    <li><b>The data:</b> 5 million rows made by a script with a fixed seed (42): order id, user id, a timestamp, country (10 values), status (4 values), amount and item count. This is typical shop data, with a mix of numbers and repeated words.</li>
+    <li><b>The files:</b> CSV written by pandas, the same CSV gzipped (level 6), Parquet with snappy compression (the default) and Parquet with zstd.</li>
+    <li><b>The tools:</b> Python 3.9, pandas 2.3.3 and pyarrow 21.0.0 on an Apple M3 Pro with 11 cores. pandas is what most people use. pyarrow has its own, much faster CSV reader, so I tested both to be fair.</li>
+    <li><b>Rules set before running:</b> the median of 3 runs for every number; files already on local disk (an SSD); default settings except where stated.</li>
+  </ul>
+
+  <h2>Is Parquet smaller than CSV?</h2>
+  <p>Yes, but less than many guides suggest, and gzip changes the picture:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>File</th><th>Size</th><th>vs CSV</th></tr></thead>
+    <tbody>
+      <tr><td>CSV</td><td>256.0 MB</td><td>1x</td></tr>
+      <tr><td>CSV, gzip</td><td>73.2 MB</td><td>3.5x smaller</td></tr>
+      <tr><td>Parquet, snappy (default)</td><td>95.9 MB</td><td>2.7x smaller</td></tr>
+      <tr><td>Parquet, zstd</td><td>59.9 MB</td><td>4.3x smaller</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>The surprise:</b> a gzipped CSV was smaller than the default Parquet file. Snappy is built to be quick, not small. If you only want to store or send a file, gzip or Brotli on a CSV is competitive (our <a href="/blog/brotli-vs-gzip-test/">Brotli vs gzip test</a> compares them for web files). Parquet's lead is in how fast you can use the data, not mainly in the file size.</p>
+
+  <h2>Is Parquet faster than CSV?</h2>
+  <p>Yes, a lot, when you use pandas. Median times:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Task</th><th>CSV</th><th>Parquet</th><th>Gap</th></tr></thead>
+    <tbody>
+      <tr><td>Write the 5 million rows</td><td>7.20 s</td><td>0.61 s</td><td>12x</td></tr>
+      <tr><td>Load everything (pandas)</td><td>1.62 s</td><td>0.112 s</td><td>14x</td></tr>
+      <tr><td>Load everything, with dates parsed</td><td>2.14 s</td><td>0.112 s</td><td>19x</td></tr>
+      <tr><td>Load 2 of 7 columns (pandas)</td><td>0.609 s</td><td>0.055 s</td><td>11x</td></tr>
+      <tr><td>Revenue of paid orders per country (pandas)</td><td>0.945 s</td><td>0.338 s</td><td>2.8x</td></tr>
+    </tbody>
+  </table></div>
+  <p>The last row is a real question, not just a load: read three columns, keep the paid orders, add up the amounts per country. Both files gave the same answer. The gap is smaller there because the grouping work takes the same time for both.</p>
+  <p>Parquet is faster for two reasons. It stores numbers as numbers, so nothing has to be turned from text. And it stores each column separately, so asking for 2 columns reads only 2 columns. A CSV has to be read and split line by line even if you want one column. Loading two columns from the CSV still took 0.6 s, since every line is read anyway.</p>
+
+  <h2>Does a faster CSV reader close the gap?</h2>
+  <p>Mostly, on a modern laptop. The pyarrow library has a multi-threaded CSV reader. It loaded the whole 256 MB CSV in 0.096 s, against 0.112 s for pandas reading the Parquet file. The same question (the revenue per country) took 0.125 s from CSV and 0.077 s from Parquet in pyarrow.</p>
+  <p>I also turned off threads. With one thread, pyarrow loaded the CSV in 0.688 s and the Parquet file in 0.154 s (4.5 times). So a lot of the headline gap is "pandas' default CSV reader is slow", and the rest is real: Parquet needs less work per row.</p>
+  <p>Caveat: that fast result needs all 11 cores. On a small server with 1 or 2 cores, the single-thread numbers are the better guide.</p>
+
+  <h2>What does CSV lose when you save and reload?</h2>
+  <p>This part is not about speed. I wrote a small table with a zip code, a date, text containing a comma and quotes, an empty true/false value and a 18-digit id, saved it both ways and read it back:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Column</th><th>Back from CSV</th><th>Back from Parquet</th></tr></thead>
+    <tbody>
+      <tr><td>zip code <code>"01234"</code></td><td>1234 (a number, the zero is gone)</td><td>"01234"</td></tr>
+      <tr><td>date 2026-12-21</td><td>plain text, unless you ask pandas to parse it</td><td>a real datetime</td></tr>
+      <tr><td>text <code>a,b</code> and <code>say "hi"</code></td><td>correct (quoting works)</td><td>correct</td></tr>
+      <tr><td>true / empty</td><td>True / NaN, mixed type "object"</td><td>True / None, mixed type "object"</td></tr>
+      <tr><td>id 100000000000000001</td><td>correct</td><td>correct</td></tr>
+    </tbody>
+  </table></div>
+  <p>The CSV file itself still contained <code>01234</code>. The loss happens when the reader guesses a type. You can avoid it by telling the reader that the column is text, but you have to know to do it, and a type guess can also differ between tools. Parquet stores the type with the data, so the reader never guesses.</p>
+
+  <h2>What did CSV do better?</h2>
+  <ul>
+    <li><b>You can open it anywhere.</b> Excel, a text editor, a phone, <code>grep</code>. Parquet needs a library or a viewer.</li>
+    <li><b>You can edit one line by hand</b> and see changes in a Git diff.</li>
+    <li><b>Appending is simple.</b> You add a line to the end. A Parquet file is written as a whole, so new data usually goes into new files.</li>
+    <li><b>No dependency.</b> For a few thousand rows, the speed difference is too small to notice, and the extra tooling is not worth it.</li>
+  </ul>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>One machine, one data shape.</b> An Apple M3 Pro with a fast SSD, and 7 columns of numbers and short repeated words. Long free text compresses differently, and a table with many random strings would shrink less in Parquet.</li>
+    <li><b>Local disk only.</b> On cloud storage, a smaller file and reading only some columns matter more, so Parquet's real-world lead may be bigger.</li>
+    <li><b>Three runs.</b> Medians of 3, so small differences (for example 96 ms against 112 ms) are not meaningful. Big ones are.</li>
+    <li><b>Only Python.</b> I did not test DuckDB, Polars, Spark or other tools. I did not measure memory, or Parquet features such as row-group filtering.</li>
+    <li><b>An AI helped build the test.</b> I wrote the plan and the scripts with an AI assistant's help and ran every measurement myself. The scripts are the ones I ran, with no changes after the results.</li>
+  </ul>
+
+  <h2>CSV vs Parquet: which should you use?</h2>
+  <ul>
+    <li><b>Big tables you read many times (analysis, data pipelines, ML data):</b> Parquet. Pick zstd compression if size matters.</li>
+    <li><b>Small files, exports for people, anything opened in Excel:</b> CSV.</li>
+    <li><b>Data sent to another team or system:</b> Parquet keeps the types, so nobody guesses. For a plain handover, CSV works if you document the columns.</li>
+    <li><b>Stuck with CSV?</b> Set the column types when you read it, and try a faster reader before you change formats.</li>
+  </ul>
+  <p>For other formats, see our <a href="/blog/json-vs-csv-test/">JSON vs CSV size test</a> and <a href="/blog/json-vs-yaml-test/">JSON vs YAML speed test</a>.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>Is Parquet faster than CSV?</h3><p>Yes. In my test, pandas loaded 5 million rows from Parquet in 0.112 s and from CSV in 1.62 s (14 times faster). A multi-threaded CSV reader (pyarrow) took 0.096 s, so the gap depends a lot on the reader you use.</p><h3>Is Parquet smaller than CSV?</h3><p>Yes. The 256 MB CSV became 96 MB with the default snappy compression (2.7 times smaller) and 60 MB with zstd. A gzipped CSV was 73 MB, smaller than default Parquet.</p><h3>Why is Parquet faster than CSV?</h3><p>Parquet stores each column together with its type, so the reader does not parse text or guess types, and it can load only the columns you ask for. A CSV must be read and split line by line.</p><h3>When should I use CSV instead of Parquet?</h3><p>For small files, files people open in Excel or edit by hand, and simple exports. With a few thousand rows you will not notice a speed difference.</p><h3>Does CSV lose data types?</h3><p>The file keeps the text, but the reader guesses the types when loading. In my test the zip code 01234 came back as the number 1234 and the date came back as text. Parquet stores the types, so it came back unchanged.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>IETF: <a href="https://www.rfc-editor.org/rfc/rfc4180">RFC 4180, Common Format and MIME Type for CSV Files</a>.</li>
+    <li>Apache Parquet: <a href="https://parquet.apache.org/docs/overview/">Parquet documentation overview</a>.</li>
+    <li>Apache Arrow: <a href="https://arrow.apache.org/docs/python/parquet.html">Reading and writing the Apache Parquet format</a>.</li>
+    <li>pandas: <a href="https://pandas.pydata.org/docs/reference/api/pandas.read_parquet.html">read_parquet</a> and <a href="https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html">read_csv</a>.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-21.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/json-vs-yaml-test/"><b>JSON vs YAML speed tested: YAML took 20x to 350x longer to parse</b><span>Test · Web performance</span></a><a class="r" href="/blog/md5-vs-sha256-test/"><b>MD5 vs SHA256 speed tested: SHA256 was 3.6x faster than MD5</b><span>Test · Web performance</span></a><a class="r" href="/blog/websocket-vs-polling-test/"><b>WebSocket vs polling tested: polling every 250 ms used 17x more data</b><span>Test · Web performance</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
