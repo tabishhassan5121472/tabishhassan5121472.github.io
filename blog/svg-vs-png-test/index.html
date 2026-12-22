@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVG vs PNG: SVG was smaller 94% of the time</title>
+<meta name="description" content="I turned 370 real SVG files into PNGs at 1x, 2x and 3x. Gzipped SVG was smaller than the 2x PNG for 94% of them. Here is where PNG still wins.">
+<link rel="canonical" href="https://tabishapps.com/blog/svg-vs-png-test/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="SVG vs PNG tested on 370 real files: gzipped SVG beat a 2x PNG 94% of the time">
+<meta property="og:description" content="SVG vs PNG on 370 real files: the median SVG was 317 bytes gzipped, the median 2x PNG 4,681 bytes. PNG was smaller for 24 very detailed files.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/svg-vs-png-test/">
+<meta property="og:image" content="https://tabishapps.com/blog/svg-vs-png-test/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/svg-vs-png-test/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/svg-vs-png-test/#article", "headline": "SVG vs PNG tested on 370 real files: gzipped SVG beat a 2x PNG 94% of the time", "description": "I turned 370 real SVG files into PNGs at 1x, 2x and 3x. Gzipped SVG was smaller than the 2x PNG for 94% of them. Here is where PNG still wins.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/svg-vs-png-test/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/svg-vs-png-test/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "SVG vs PNG tested on 370 real files: gzipped SVG beat a 2x PNG 94% of the time", "item": "https://tabishapps.com/blog/svg-vs-png-test/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is SVG smaller than PNG?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, for icons and simple graphics. In my test of 370 real files, the gzipped SVG was smaller than the 2x PNG in 346 cases (94%). The median was 317 bytes against 4,681 bytes."}}, {"@type": "Question", "name": "When should I use PNG instead of SVG?", "acceptedAnswer": {"@type": "Answer", "text": "When the image is a screenshot, has fine texture, is a traced photo, or goes where SVG is not accepted, such as many email clients and app stores. Also when the SVG is very detailed: in my test, files with many long decimal numbers were sometimes smaller as PNG."}}, {"@type": "Question", "name": "Is SVG better quality than PNG?", "acceptedAnswer": {"@type": "Answer", "text": "An SVG stays sharp at any size and on any screen density, because the browser draws it from shapes. A PNG is a fixed grid of pixels, so it looks soft if shown larger than its size."}}, {"@type": "Question", "name": "Does SVG load faster than PNG?", "acceptedAnswer": {"@type": "Answer", "text": "Smaller files usually download faster, and SVG was smaller in 94% of my tests at 2x. I did not measure drawing time, which can be higher for very complex SVGs."}}, {"@type": "Question", "name": "Should I gzip SVG files?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SVG is text. Gzip cut the median file from 533 to 317 bytes, and Brotli to 293 bytes. Make sure your server compresses the image/svg+xml type."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Test</span><span>22 December 2026</span><span>7 min read</span></div>
+  <h1>SVG vs PNG tested on 370 real files: gzipped SVG beat a 2x PNG 94% of the time</h1>
+  <ul class="summary">
+    <li><b>The test:</b> I found 489 real SVG files on my Mac (app icons, logos, chart images), kept the 370 that render cleanly, and turned each one into a PNG at 1x, 2x and 3x with headless Chrome. Then I compared file sizes, with and without gzip.</li>
+    <li><b>The result:</b> the median SVG was 533 bytes (317 gzipped). The median 2x PNG was 4,681 bytes, 14 times more than the gzipped SVG. A gzipped SVG was smaller than the 2x PNG for 346 of 370 files (94%).</li>
+    <li><b>The advice:</b> use SVG for icons, logos and simple graphics, and serve it compressed. Check the few files with hundreds of detailed path numbers, because there a PNG can be smaller.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: median file size of 370 real images. SVG gzipped 317 bytes, SVG as is 533 bytes, PNG at 1x 2.0 KB, PNG at 2x 4.7 KB, PNG at 3x 7.8 KB. SVG smaller than the retina PNG for 346 of 370 files." width="1200" height="675">
+    <figcaption>Median file size for the same 370 images (lower is better).</figcaption>
+  </figure>
+
+  <p class="lede">The usual advice is "SVG for icons and logos, PNG for everything else". I wanted to see how true that is on real files, and where it breaks.</p>
+
+  <p>An SVG describes a picture with shapes and numbers, so it stays sharp at any size. A PNG stores the pixels, so a bigger picture means more pixels and a bigger file. The formats are defined in the <a href="https://www.w3.org/TR/SVG2/">SVG 2 specification</a> and the <a href="https://www.w3.org/TR/png-3/">PNG specification</a>.</p>
+
+  <h2>How did I compare SVG and PNG?</h2>
+  <ul>
+    <li><b>The files:</b> every <code>.svg</code> I could find in app folders and documents on this Mac, with duplicates removed: 489 files. Most are interface icons (164 from one desktop app's icon set), plus icons from other apps, documentation graphics and chart images. I skipped 110 that embed a bitmap, use fonts or text, or load other files, because those would not be a fair SVG-versus-PNG match. After 3 unusable files, 2 render failures and 4 blank renders, 370 were left.</li>
+    <li><b>The PNGs:</b> headless Chrome drew each SVG on a transparent background at its natural size (kept between 24 and 512 pixels on the long side), at device scale 1, 2 and 3. 2x is a typical phone or laptop screen. I then re-saved every PNG with Pillow's <code>optimize</code> setting.</li>
+    <li><b>The SVG sizes:</b> the file as it is, gzip level 9 and Brotli quality 11. Web servers send SVG compressed, so the compressed size is what a visitor downloads. PNG is already compressed, so I counted it once.</li>
+    <li><b>Rules set before running:</b> compare bytes only, count a "win" when one file is strictly smaller, and report medians because a few very large files would skew averages.</li>
+  </ul>
+
+  <h2>Is SVG smaller than PNG?</h2>
+  <p>For these files, almost always:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Format (median per file)</th><th>Size</th><th>PNG same size or smaller than SVG gzip</th></tr></thead>
+    <tbody>
+      <tr><td>SVG, Brotli</td><td>293 B</td><td>-</td></tr>
+      <tr><td>SVG, gzip</td><td>317 B</td><td>-</td></tr>
+      <tr><td>SVG, as it is</td><td>533 B</td><td>-</td></tr>
+      <tr><td>PNG at 1x</td><td>2,042 B</td><td>61 of 370 files</td></tr>
+      <tr><td>PNG at 2x</td><td>4,681 B</td><td>24 of 370 files</td></tr>
+      <tr><td>PNG at 3x</td><td>7,768 B</td><td>8 of 370 files</td></tr>
+    </tbody>
+  </table></div>
+  <p>The last column counts the files where the PNG was the same size or smaller than the gzipped SVG. At 2x, the median PNG was 14 times the gzipped SVG. For all 370 files together, the SVGs added up to 1.07 MB gzipped (0.88 MB with Brotli), and the PNGs to 2.38 MB at 1x, 6.22 MB at 2x and 11.0 MB at 3x.</p>
+
+  <h2>Does SVG win if you do not compress it?</h2>
+  <p>Mostly, yes. The raw SVG was smaller than the PNG for 250 files at 1x (68%), 294 at 2x (79%) and 326 at 3x (88%). SVG is text, so compression helps it a lot: gzip took the median from 533 to 317 bytes. A server that sends SVG without compression gives away a good part of the win, so check that yours compresses <code>image/svg+xml</code>. Our <a href="/blog/brotli-vs-gzip-test/">Brotli vs gzip test</a> shows what each saves on text files.</p>
+
+  <h2>What about small icons and large images?</h2>
+  <p>The size you draw at matters, because a PNG grows with the picture and an SVG does not.</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Group</th><th>Files</th><th>Gzipped SVG smaller than 1x PNG</th><th>than 2x PNG</th></tr></thead>
+    <tbody>
+      <tr><td>Drawn at 64 px or less</td><td>113</td><td>83 (73%)</td><td>97 (86%)</td></tr>
+      <tr><td>Drawn larger than 64 px</td><td>257</td><td>226 (88%)</td><td>249 (97%)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Small icons are the closest contest, since a 24 px PNG can be a few hundred bytes. A small PNG is also only sharp on a 1x screen. On a 2x screen you need the 2x file, and then SVG wins 86% of the time. From 2x to 3x the median PNG grew 1.7 times; the SVG did not change at all.</p>
+
+  <h2>When is PNG smaller than SVG?</h2>
+  <p>The 24 files where the 2x PNG won had one thing in common: a lot of precise numbers. Their SVG code had a median of 89 numbers with decimals, against 26 for the files where SVG won, and an average of 3.1 digits after the decimal point against 2.2. Two kinds of file showed up:</p>
+  <ul>
+    <li><b>Very detailed logos.</b> Of the 6 files whose gzipped SVG was 32 KB or more, 2 lost to the 2x PNG (for example 143 KB of gzipped SVG against 108 KB of PNG). The largest SVG I tested, 226 KB gzipped, still won, because it was drawn at 512 px and its 2x PNG was 315 KB.</li>
+    <li><b>Small icons with long decimals.</b> Some icons were 1 to 2 KB of SVG for a single path, written with long numbers. The PNG of such an icon was smaller, even at 2x. Rounding the numbers is the usual fix, but I did not check the pictures after rounding, so I only say it may help.</li>
+  </ul>
+  <p>A photo is the extreme case. If you trace a photo into SVG paths, the file gets huge. SVG is not a replacement for WebP or JPEG; our <a href="/blog/png-vs-jpg-vs-webp-vs-avif-test/">PNG vs JPG vs WebP vs AVIF test</a> covers the pixel formats.</p>
+
+  <h2>Is a smaller PNG possible?</h2>
+  <p>Yes, and I checked, so the comparison is not unfair. Reducing a picture to 256 colors can cut PNG size a lot. I tried this on the 2x PNGs, keeping whichever version was smaller. The median PNG fell from 4,681 to 2,765 bytes (a 40% cut, with some quality loss). The gzipped SVG was still smaller for 324 of 370 files (87.6%). I did not test other PNG tools such as oxipng or pngquant. They may do somewhat better.</p>
+
+  <h2>What surprised me?</h2>
+  <ul>
+    <li>The median SVG was only 533 bytes. For files that small, the number of requests can matter more than the bytes, and inlining a tiny SVG in your HTML avoids the request. I did not measure that.</li>
+    <li>Even the raw, uncompressed SVG beat the 3x PNG for 88% of files.</li>
+    <li>The gap grew with screen density, as expected, but by how much surprised me: 14 times at 2x.</li>
+  </ul>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>My files are not your files.</b> They are mostly UI icons from desktop apps. A site with complex illustrations will have more files where PNG wins. The scripts are simple, so you can run the same comparison on your own files.</li>
+    <li><b>Bytes only.</b> I did not measure how long a browser takes to draw an SVG or decode a PNG. A complex SVG can cost more CPU to draw, especially when animated or used many times on a page.</li>
+    <li><b>Not tuned.</b> I did not run an SVG optimizer such as SVGO, which usually makes SVG smaller, and I used one basic PNG optimizer.</li>
+    <li><b>Chrome's drawing.</b> The PNGs show how Chrome drew the SVG. I checked that none were blank, but I did not compare every picture by eye.</li>
+    <li><b>An AI helped build the test.</b> I wrote the plan and the scripts with an AI assistant's help and ran every measurement myself.</li>
+  </ul>
+
+  <h2>SVG vs PNG: which should you use?</h2>
+  <ul>
+    <li><b>Icons, logos, simple illustrations, charts:</b> SVG, served with gzip or Brotli.</li>
+    <li><b>Screenshots, photos and anything with fine texture:</b> a pixel format, and WebP or AVIF before PNG for photos.</li>
+    <li><b>An SVG over about 30 KB gzipped:</b> compare it with a PNG or WebP at the size you really show it.</li>
+    <li><b>Email, app stores and social sharing cards:</b> many of these do not accept SVG, so keep a PNG for them.</li>
+  </ul>
+  <p>For loading the images you do ship, see our <a href="/blog/lazy-loading-images-test/">lazy loading test</a>.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>Is SVG smaller than PNG?</h3><p>Usually, for icons and simple graphics. In my test of 370 real files, the gzipped SVG was smaller than the 2x PNG in 346 cases (94%). The median was 317 bytes against 4,681 bytes.</p><h3>When should I use PNG instead of SVG?</h3><p>When the image is a screenshot, has fine texture, is a traced photo, or goes where SVG is not accepted, such as many email clients and app stores. Also when the SVG is very detailed: in my test, files with many long decimal numbers were sometimes smaller as PNG.</p><h3>Is SVG better quality than PNG?</h3><p>An SVG stays sharp at any size and on any screen density, because the browser draws it from shapes. A PNG is a fixed grid of pixels, so it looks soft if shown larger than its size.</p><h3>Does SVG load faster than PNG?</h3><p>Smaller files usually download faster, and SVG was smaller in 94% of my tests at 2x. I did not measure drawing time, which can be higher for very complex SVGs.</p><h3>Should I gzip SVG files?</h3><p>Yes. SVG is text. Gzip cut the median file from 533 to 317 bytes, and Brotli to 293 bytes. Make sure your server compresses the <code>image/svg+xml</code> type.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>W3C: <a href="https://www.w3.org/TR/SVG2/">Scalable Vector Graphics (SVG) 2</a>.</li>
+    <li>W3C: <a href="https://www.w3.org/TR/png-3/">Portable Network Graphics (PNG) Specification, Third Edition</a>.</li>
+    <li>MDN: <a href="https://developer.mozilla.org/en-US/docs/Web/SVG">SVG: Scalable Vector Graphics</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types">Image file type and format guide</a>.</li>
+    <li>Pillow: <a href="https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#png">PNG save options</a>.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-22.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/csv-vs-parquet-test/"><b>CSV vs Parquet tested: Parquet loaded 14x faster and was 2.7x smaller</b><span>Test · Web performance</span></a><a class="r" href="/blog/json-vs-yaml-test/"><b>JSON vs YAML speed tested: YAML took 20x to 350x longer to parse</b><span>Test · Web performance</span></a><a class="r" href="/blog/md5-vs-sha256-test/"><b>MD5 vs SHA256 speed tested: SHA256 was 3.6x faster than MD5</b><span>Test · Web performance</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
