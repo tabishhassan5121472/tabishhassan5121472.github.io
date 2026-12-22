@@ -1,312 +1,439 @@
-"""Build index.html (v3 design: the 3D hand) from the site data.
+"""Build index.html (v4 design: marigold hero, real app screens and screenshots) from the site data.
 
-Usage: python3 _build/build_home.py
-Reads _build/data/*.json and writes index.html. The previous design is kept in _build/build_home_v2.py
-(run that instead to go back). The 3D scene is assets/v3/hand.js, the page script assets/v3/home.js,
-the styles assets/v3/home.css. Folders starting with "_" are not published by GitHub Pages.
+Usage: python3 _build/build_home.py             writes index.html
+       python3 _build/build_home.py --preview   writes _build/v4/index.html (local only, never published)
+App screens are assets/work/apps/<app id>.jpg. The previous design (the 3D hand) is in _build/build_home_v3.py:
+run that to go back. All links are root-relative, so both outputs work the same.
 """
 import html
 import json
+import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "_build" / "data"
 APPS = json.loads((D / "apps.json").read_text())
-N_APPS = len(APPS)
-N_CATS = len({a["cat"] for a in APPS})
 DETAILS = json.loads((D / "details.json").read_text())
-WORK = json.loads((D / "work.json").read_text())
 E = lambda s: html.escape(str(s), quote=True)
 MAIL = "mailto:tabishhassan01998@gmail.com?subject=Project%20enquiry"
-STORE = "sass-products-hub/"
-N_TPL = len(WORK["templates"]) + 1  # plus Aurelo
-TPL_FROM = min(float(t["price"]) for t in WORK["templates"])
-V = "8"  # bump to refresh cached css/js
+N_APPS, N_CATS = len(APPS), len({a["cat"] for a in APPS})
+WORK = json.loads((D / "work.json").read_text())
+N_SYS, N_TPL = len(WORK["systems"]), len(WORK["templates"]) + 1  # plus Aurelo
+DEMO_DOWN = {"PipeCore"}  # 22 Dec 2026: Render answers "no-server". Empty this set when the demo is back.
+N_DEMO = N_SYS - len(DEMO_DOWN)
+LIVE = "--preview" not in sys.argv
+STORE = "/sass-products-hub/"
+APPSTORE = "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"
 
-SYS_ORDER = ["GymWren", "ClinArbor", "Passwell", "Binwright", "Keyfold", "SlateOne", "StaffCairn", "PipeCore", "Sumwright",
-             "LessonMoor", "Lettrove", "ChairTime", "RouteBase", "DispatchDesk", "GatherOps", "ShelfMark", "BillPath"]
-SYS_CAT = {"GymWren": "Gym & fitness", "ClinArbor": "Clinic & healthcare", "Passwell": "Restaurant POS", "Binwright": "Inventory & warehouse",
-           "Keyfold": "Hotel management", "SlateOne": "School management", "StaffCairn": "HR management", "PipeCore": "CRM & sales",
-           "Sumwright": "Accounting & invoicing", "LessonMoor": "E-learning / LMS", "Lettrove": "Real estate & rentals", "ChairTime": "Salon & spa",
-           "RouteBase": "Fleet & logistics", "DispatchDesk": "Field service", "GatherOps": "Events & ticketing", "ShelfMark": "Library management",
-           "BillPath": "Retail & wholesale billing"}
-N_SYS = len(SYS_ORDER)
 
-# (state key, title, what, tags, meta, link)
-SERVICES = [
-    ("ios", "iOS apps", "Native SwiftUI apps with StoreKit 2 subscriptions, SwiftData and widgets, designed to pass App Review the first time.",
-     ["SwiftUI", "StoreKit 2", "SwiftData", "Widgets"], "Fixed written quote · from $1,000", "services/ios-app-development/"),
-    ("web", "SaaS & web apps", "Multi-tenant products with sign-in, two-factor, billing, dashboards and APIs, deployed and monitored.",
-     ["Next.js", "React", "Node.js", "PostgreSQL"], "Fixed written quote · from $1,000", "services/web-app-development/"),
-    ("systems", "Business systems", "ERP, POS, HR, inventory and billing systems with roles, approvals, audit logs and offline-ready phone apps.",
-     ["MongoDB", "Expo", "PWA", "Audit logs"], "Fixed written quote · from $1,000", "services/custom-business-software/"),
-    ("sites", "Websites that move", "Animated marketing sites for real businesses: fast, editable from one content file, and built to turn visitors into enquiries.",
-     ["Next.js", "GSAP", "Lenis", "SEO"], f"{N_TPL} ready-made templates · from ${TPL_FROM:g}", "websites/"),
-    ("ai", "AI inside your product", "Practical AI features: assistants, document reading, search and automations, on Claude, OpenAI or private on-device models.",
-     ["Claude API", "OpenAI", "MLX", "RAG"], "Fixed written quote · from $1,000", "services/ai-integration/"),
-    ("agency", "White-label for agencies", "Overflow development for web agencies: I build under your brand, to your process, and your client never needs to know.",
-     ["Your brand", "Your process", "NDA-friendly"], "Per project or ongoing", "services/white-label-development/"),
-]
-PROCESS = [
-    ("Scope", "We turn your idea or requirements into a written spec, so we agree on what gets built before any code."),
-    ("Build", "I build in small steps and share a working demo you can click through, so there are no surprises."),
-    ("Launch", "Deployment, App Store submission, data migration and handover documentation."),
-    ("Support", "Fixes, updates and new features after launch, as your business grows."),
-]
-WORK_ROWS = [
-    ("Manufacturing ERP + company website", "Client · AC-parts manufacturer", "Next.js · Express · MongoDB", None),
-    ("Sales & distribution management", "Client · distribution business", "React · Node.js · PWA", None),
-    ("Volunteer matchmaking platform", "Client · non-profit, United States", "React · Express · Render", None),
-    ("MLX Caption", "Mac app · AI subtitles in 100 languages", "Python · MLX · Whisper", "mlx-caption/"),
-    (f"{N_SYS} business management systems", "Multi-tenant SaaS with live demos", "MERN · Expo", "#systems"),
-    (f"{N_APPS} iOS apps", f"Live on the App Store · {N_CATS} categories", "SwiftUI · StoreKit 2", "apps/"),
-]
-CARD_STATS = [(str(N_APPS), "iOS apps live\non the App Store"), (str(N_SYS), "business systems\nwith live demos"),
-              (str(N_TPL), "animated website\ntemplates"), ("3", "client systems\nin production")]
+def month(iso):
+    y, m, _ = iso.split("-")
+    return f"{date(int(y), int(m), 1):%b} {y}"
+
+
+def wall():
+    apps = sorted(APPS, key=lambda a: a.get("released") or "", reverse=True)
+    out = []
+    for a in apps:
+        label = f'{a["name"]} · {a["cat"]} · on the App Store since {month(a["released"])}' if a.get("released") else f'{a["name"]} · {a["cat"]}'
+        out.append(f'<a href="{E(a["url"])}" target="_blank" rel="noopener" data-l="{E(label)}" aria-label="{E(a["name"])} on the App Store">'
+                   f'<img src="/assets/apps/{a["id"]}.jpg" alt="" width="64" height="64"></a>')
+    return "".join(out)
 
 
 def demo(name):
-    acts = [a for a in DETAILS[f"system:{name}"].get("actions") or [] if "demo" in a[0].lower()]
-    return acts[0][1] if acts else None
+    return next(a[1] for a in DETAILS[f"system:{name}"]["actions"] if "demo" in a[0].lower())
 
 
-def services_html():
-    out = []
-    for i, (key, title, what, tags, meta, link) in enumerate(SERVICES, 1):
-        out.append(f'''<article class="svc panel" data-state="{key}">
-  <p class="eyebrow mono"><span class="pip"></span>What I build · {i:02d}/{len(SERVICES):02d}</p>
-  <h3 class="svc-title">{E(title)}</h3>
-  <p class="svc-what">{E(what)}</p>
-  <ul class="tags">{"".join(f"<li>{E(t)}</li>" for t in tags)}</ul>
-  <div class="svc-meta"><span class="mono">{E(meta)}</span><a class="link" href="{E(link)}">Details <span aria-hidden="true">→</span></a></div>
-</article>''')
-    return "\n".join(out)
+def plate(kind, title, what, facts, img, alt, links, flip=False, dark=False, band=""):
+    lis = "".join(f"<li>{E(f)}</li>" for f in facts)
+    ls = "".join(f'<a href="{E(u)}"{" target=_blank rel=noopener" if u.startswith("http") else ""}>{E(t)}</a>' for t, u in links)
+    return f'''<article class="band {band}"><div class="w plate{" flip" if flip else ""}">
+  <figure class="shot{" dark" if dark else ""}"><img src="{img}" alt="{E(alt)}" loading="lazy"></figure>
+  <div class="cap">
+    <p class="kind">{E(kind)}</p>
+    <h3>{E(title)}</h3>
+    <p>{E(what)}</p>
+    <ul>{lis}</ul>
+    <p class="links">{ls}</p>
+  </div>
+</div></article>'''
 
 
-def work_html():
-    out = []
-    for i, (title, who, kit, link) in enumerate(WORK_ROWS, 1):
-        inner = f'<span class="n mono">{i:02d}</span><span class="t">{E(title)}</span><span class="c">{E(who)}</span><span class="k mono">{E(kit)}</span>'
-        out.append(f'<a class="row" href="{E(link)}">{inner}<span class="go" aria-hidden="true">↗</span></a>' if link else f'<div class="row">{inner}<span class="go private mono">private</span></div>')
-    return "\n".join(out)
+CSS = r"""
+@font-face{font-family:"Bricolage";src:url("/assets/fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url("/assets/fonts/inter-tight.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--paper:#f5f4ef;--ink:#0d0d0f;--ink2:#3a3a40;--mute:#66655e;--rule:rgba(13,13,15,.16);--blue:#2f45ff;--sun:#ffc533}
+*{box-sizing:border-box}html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.w{width:min(1180px,100% - 48px);margin-inline:auto}
+.m{font-size:15px;line-height:1.45;color:var(--mute)}
+/* top bar: a plain ruled line, no floating pill */
+.top{border-bottom:1px solid var(--rule)}
+.top .w{display:flex;align-items:center;gap:28px;height:64px}
+.top .name{font:650 17px "Bricolage",sans-serif;letter-spacing:-.01em;text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:24px}.top nav a{font-size:15px;text-decoration:none;color:var(--ink2)}.top nav a:hover{color:var(--blue)}
+.top .hire{font-size:15px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--blue);padding-bottom:1px}
+/* hero: flat marigold, three real apps */
+.top,.hero{background:var(--sun)}.top{border-bottom-color:rgba(13,13,15,.25)}
+.hero{padding:0;overflow:hidden}
+.hero .g{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:40px;align-items:center;min-height:640px}
+.hero .g>div:first-child{padding:56px 0}
+.hero h1{margin:12px 0 22px;font:700 clamp(42px,5.9vw,82px)/.98 "Bricolage",sans-serif;letter-spacing:-.042em}
+.hero .sub{max-width:31em;margin:0 0 30px;font-size:19px;color:#2a2618}
+.hero .m{color:#3d3720}
+.cta{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.cta .go{padding:16px 26px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;border-radius:6px}.cta .go:hover{background:var(--blue)}
+.cta .see{font-weight:600;text-decoration:none;border-bottom:2px solid var(--ink)}
+.where{margin:32px 0 0;display:flex;gap:6px 18px;flex-wrap:wrap}.where b{color:var(--ink);font-weight:600}
+.ph{display:block;text-decoration:none}
+.ph .scr{display:block;padding:2.6%;border-radius:15% / 7%;background:#0b0b0d;box-shadow:0 26px 50px -22px rgba(13,13,15,.65)}
+.ph img{width:100%;height:auto;border-radius:13% / 6%}
+.trio{position:relative;align-self:stretch;min-height:640px}
+.trio .ph{position:absolute;width:43%}.trio .nm{display:none}
+.trio .h1{left:0;top:150px;--r:-7deg}.trio .h2{left:28.5%;top:44px;z-index:2;--r:0deg}.trio .h3{right:0;top:176px;--r:7deg}
+.trio .ph{transform:translateY(var(--y,0)) rotate(var(--r))}
+.trio .scr{transition:transform .3s ease}.trio .ph:hover .scr{transform:translateY(-14px)}
+/* every app, one band */
+.wall{position:relative;z-index:3;background:var(--ink);color:#fff;padding:22px 0 16px}
+.wall .icons{display:grid;grid-template-columns:repeat(25,1fr);gap:8px}
+.wall a{display:block;border-radius:22%;overflow:hidden;transition:transform .15s ease}
+.wall a:hover,.wall a:focus-visible{transform:scale(1.45);position:relative;z-index:2}
+.wall img{width:100%;height:auto;aspect-ratio:1}
+.wall .tag{display:flex;justify-content:space-between;gap:16px;margin:14px 0 0;color:#a9a8a0}.wall .tag span:first-child{color:#fff}
+.hero>.w:last-child{max-width:none;width:100%;background:var(--paper)}
+/* phones that slide with the page */
+.shelf{padding:92px 0 100px;overflow:hidden}
+.shelf .head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.shelf h2{margin:0;font:650 clamp(30px,3.6vw,46px)/1.08 "Bricolage",sans-serif;letter-spacing:-.03em}
+.rail{overflow-x:auto;scrollbar-width:none;padding:0 max(24px,calc((100vw - 1180px)/2))}.rail::-webkit-scrollbar{display:none}
+.track{display:flex;gap:34px;width:max-content;transform:translateX(var(--x,0));will-change:transform}
+.track .ph{width:236px}.track .ph:nth-child(even){margin-top:54px}
+.track .nm{display:block;margin-top:16px;font-size:15px;color:var(--mute)}.track .nm b{display:block;font:650 18px "Bricolage",sans-serif;color:var(--ink)}
+.track .ph:hover .nm b{color:var(--blue)}
+/* the four numbers, as a ruled table row */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);width:min(1180px,100% - 48px);margin:0 auto;border-bottom:1px solid var(--rule)}
+.facts div{padding:30px 20px 32px 0}.facts div+div{padding-left:20px;border-left:1px solid var(--rule)}
+.facts b{display:block;font:700 64px/1 "Bricolage",sans-serif;letter-spacing:-.03em}
+.facts span{display:block;margin-top:8px;font-size:15px;color:var(--ink2)}
+/* work */
+.work{padding:0}
+.work h2{margin:10px 0 14px;font:650 clamp(32px,4vw,52px)/1.05 "Bricolage",sans-serif;letter-spacing:-.03em}
+.work .lead{max-width:38em;margin:0 0 44px;font-size:19px;color:var(--ink2)}
+.clients{width:100%;border-collapse:collapse;margin:0 0 14px}
+.clients caption{text-align:left;padding:0 0 12px}
+.clients th,.clients td{padding:16px 16px 16px 0;border-top:1px solid var(--rule);text-align:left;vertical-align:top;font-size:16px}
+.clients tr:first-child th,.clients tr:first-child td{border-top:1px solid var(--ink)}
+.clients th{font:650 19px/1.25 "Bricolage",sans-serif;width:34%}
+.clients td.m{white-space:nowrap;padding-right:0;text-align:right}
+.clients tr:last-child th,.clients tr:last-child td{border-bottom:1px solid var(--rule)}
+.private{margin:0 0 84px;font-size:15px;color:var(--mute)}
+.plate{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:center}
+.band{padding:88px 0}.band.blue{background:var(--blue);color:#fff}.band.black{background:#0d0d0f;color:#fff}
+.band .cap p,.band .cap .kind{color:rgba(255,255,255,.86)}.band .cap li,.band .cap li:last-child{border-color:rgba(255,255,255,.28)}.band .links a{border-color:var(--sun)}.band .cap h3{font-size:clamp(36px,4.4vw,58px);line-height:1;font-weight:700}
+.band .shot{border:0;box-shadow:0 34px 70px -30px rgba(0,0,0,.7)}.band .shot img{border-radius:4px}
+.plate.flip .shot{order:2}
+.plate.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.shot{margin:0;border:1px solid var(--rule);background:#fff}
+.shot.dark{background:#111}
+.shot img{width:100%;height:auto}
+.cap .kind{margin:0 0 6px;font-size:15px;color:var(--mute)}
+.cap h3{margin:0 0 10px;font:650 30px/1.1 "Bricolage",sans-serif;letter-spacing:-.02em}
+.cap p{margin:0 0 14px;color:var(--ink2)}
+.cap ul{margin:0 0 18px;padding:0;list-style:none}
+.cap li{padding:8px 0;border-top:1px solid var(--rule);font-size:15.5px}
+.cap li:last-child{border-bottom:1px solid var(--rule)}
+.links{display:flex;gap:22px;flex-wrap:wrap}.links a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--blue)}
+.more{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:0 0 16px}
+.more a{text-decoration:none}.more img{border:1px solid var(--rule);aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.more b{display:block;margin-top:9px;font:650 16px "Bricolage",sans-serif}.more span{font-size:14px;color:var(--mute)}
+.all{font-weight:600;text-decoration:none;border-bottom:2px solid var(--ink)}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.sec{padding:84px 0;border-top:1px solid var(--rule)}
+#systems{background:#fff}.sec h2{margin:0 0 14px;font:650 clamp(30px,3.6vw,46px)/1.08 "Bricolage",sans-serif;letter-spacing:-.03em}
+.sec .lead{max-width:40em;margin:0 0 36px;font-size:18px;color:var(--ink2)}
+.tl{font-weight:600;text-decoration:none;border-bottom:2px solid var(--blue)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:64px;align-items:start}
+/* services: a price list */
+.svc{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:6px 32px;padding:22px 0;border-top:1px solid var(--rule);text-decoration:none}
+.svc:last-child{border-bottom:1px solid var(--rule)}
+.svc h3{margin:0;font:650 22px/1.2 "Bricolage",sans-serif;letter-spacing:-.015em}
+.svc p{margin:0;color:var(--ink2)}.svc span{font-weight:600;white-space:nowrap}
+.svc{transition:padding .18s ease,background .18s ease}.svc:hover{background:var(--sun);padding-inline:18px}
+/* systems: an index with one screenshot beside it */
+.idx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start}
+.sys{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto auto;gap:4px 18px;align-items:baseline;padding:11px 0;border-top:1px solid var(--rule)}
+.sys:last-child{border-bottom:1px solid var(--rule)}
+.sys b{font:650 18px "Bricolage",sans-serif}.sys span{color:var(--ink2);font-size:15.5px}
+.sys a{font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}.sys a:hover{color:var(--blue)}.sys a+a{font-weight:400;color:var(--mute)}
+.sys.on b{color:var(--blue)}
+.look{position:sticky;top:28px;margin:0}.look img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left;border:1px solid var(--rule);background:#fff}
+.look figcaption{margin-top:12px;min-height:3.1em;color:var(--ink2)}
+/* templates */
+.tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 22px;margin:0 0 30px}
+.tpls a{text-decoration:none}.tpls a:first-child{grid-column:span 2;grid-row:span 2}.tpls img{transition:transform .25s ease}.tpls a:hover img{transform:translateY(-6px)}.tpls img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--rule)}
+.tpls b{display:block;margin-top:10px;font:650 17px "Bricolage",sans-serif}.tpls span{font-size:15px;color:var(--mute)}
+/* process and history */
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.2em minmax(0,1fr);padding:18px 0;border-top:1px solid var(--rule);counter-increment:s}
+.steps li::before{content:counter(s);font:650 22px/1.2 "Bricolage",sans-serif;color:var(--blue)}
+.steps li:last-child,.hist div:last-child{border-bottom:1px solid var(--rule)}
+.steps h3,.hist h3{margin:0 0 4px;font:650 20px/1.25 "Bricolage",sans-serif}.steps p,.hist p{margin:0;color:var(--ink2)}
+.hist{margin:0}.hist div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 24px;padding:20px 0;border-top:1px solid var(--rule)}.hist .yr{color:var(--mute)}
+/* products */
+.prods{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin:0 0 28px}
+.prods a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:18px 0;border-top:1px solid var(--rule);text-decoration:none}
+.prods h3{margin:0;font:650 19px/1.25 "Bricolage",sans-serif}.prods a:hover h3{color:var(--blue)}.prods p{grid-column:1/-1;margin:0;font-size:15.5px;color:var(--ink2)}
+/* contact */
+.end{background:var(--sun);color:var(--ink);padding:96px 0 34px}
+.end h2{margin:0 0 16px;font:650 clamp(36px,5vw,64px)/1.04 "Bricolage",sans-serif;letter-spacing:-.035em}
+.end .lead{max-width:34em;margin:0 0 30px;font-size:19px;color:#2a2618}
+.end .mail{display:inline-block;font:650 clamp(19px,3vw,34px)/1.2 "Bricolage",sans-serif;text-decoration:none;border-bottom:3px solid var(--ink);overflow-wrap:anywhere}
+.end .foot{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:88px;padding-top:22px;border-top:1px solid rgba(13,13,15,.3);font-size:15px;color:#3d3720}
+.end .foot a{text-decoration:none}.end .foot a:hover{color:var(--ink);text-decoration:underline}.end .foot span{margin-right:auto}
+.menu{display:none;position:relative}.menu summary{cursor:pointer;list-style:none;font-size:15px;padding:12px 0}.menu summary::-webkit-details-marker{display:none}
+.menu div{position:absolute;right:0;top:46px;z-index:9;display:grid;min-width:210px;padding:8px 18px;background:var(--paper);border:1px solid var(--ink)}
+.menu div a{padding:11px 0;text-decoration:none}.menu div a+a{border-top:1px solid var(--rule)}
+@media (max-width:900px){
+ .top nav{display:none}.menu{display:block}.sec{padding:64px 0}.split,.idx{grid-template-columns:1fr;gap:30px}.look{display:none}.svc{grid-template-columns:1fr auto}.svc p{grid-column:1/-1;grid-row:2}.tpls{grid-template-columns:1fr 1fr}.prods{grid-template-columns:1fr}.hero .g{grid-template-columns:1fr;gap:0;min-height:0}.hero .g>div:first-child{padding:44px 0 26px}.trio{min-height:0;height:min(104vw,620px);width:min(100%,560px);margin:0 auto}.trio .h1{top:22%}.trio .h2{top:4%}.trio .h3{top:26%}.wall .icons{grid-template-columns:repeat(15,1fr)}.band{padding:60px 0}.shelf{padding:64px 0 70px}.track{gap:22px}.track .ph{width:190px}
+ .facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0;padding-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--rule)}
+ .plate,.plate.flip{grid-template-columns:1fr;gap:26px}.plate.flip .shot{order:0}
+ .clients th{width:auto}.clients td.m{display:none}.more{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){.facts{width:calc(100% - 32px)}.sys{grid-template-columns:minmax(0,1fr) auto auto}.sys span{grid-column:1/-1;grid-row:2}.svc{grid-template-columns:1fr}.svc p{grid-row:auto}.tpls{gap:24px 14px}.hist div{grid-template-columns:1fr}.end .foot span{width:100%}.w{width:calc(100% - 32px)}.wall .icons{grid-template-columns:repeat(10,1fr);gap:6px}.wall .tag span:last-child{display:none}.facts b{font-size:48px}.tpls a:first-child{grid-row:auto}.clients tr{display:block;border-top:1px solid var(--rule);padding:14px 0}.clients tr:first-child{border-top:1px solid var(--ink)}.clients th,.clients td{display:block;border:0!important;padding:0}.clients td{margin-top:4px;color:var(--ink2)}.clients td.m{display:none}}
+"""
+
+SERVICES = [
+    ("iOS apps", "Native SwiftUI apps with subscriptions, widgets and offline storage, submitted to the App Store for you.", "from $1,000", "/services/ios-app-development/"),
+    ("Web apps", "Products with sign-in, billing, dashboards and an API, deployed and monitored. Next.js, React, Node.js, PostgreSQL.", "from $1,000", "/services/web-app-development/"),
+    ("Business systems", "ERP, point of sale, HR, stock and billing, with roles, approvals and an audit log.", "from $1,000", "/services/custom-business-software/"),
+    ("Websites", "Marketing sites for real businesses, built new or from one of my templates.", "templates from $29.99", "/websites/"),
+    ("AI features", "Assistants, document reading and search inside a product you already have.", "from $1,000", "/services/ai-integration/"),
+    ("White-label for agencies", "I build under your brand and to your process. The client stays yours.", "per project", "/services/white-label-development/"),
+]
+SYSTEMS = [("GymWren", "Gym and fitness"), ("ClinArbor", "Clinic"), ("Passwell", "Restaurant point of sale"), ("Binwright", "Stock and warehouse"),
+           ("Keyfold", "Hotel"), ("SlateOne", "School"), ("StaffCairn", "HR"), ("PipeCore", "CRM and sales"), ("Sumwright", "Accounting"),
+           ("LessonMoor", "Online courses"), ("Lettrove", "Property rentals"), ("ChairTime", "Salon and spa"), ("RouteBase", "Fleet and delivery"),
+           ("DispatchDesk", "Field service"), ("GatherOps", "Events and tickets"), ("ShelfMark", "Library"), ("BillPath", "Retail billing")]
+assert {n for n, _ in SYSTEMS} == set(WORK["systems"])
+TEMPLATES = [("dastarkhwan-desi", "Dastarkhwan", "Restaurant"), ("amina-doctor-clinic", "Dr. Amina Rahman", "Clinic"), ("form-field-architecture", "Form / Field", "Architecture studio"),
+             ("cedar-school", "Cedar School", "School"), ("rep-reset-gym", "Rep / Reset", "Gym")]
+STEPS = [("Scope", "We turn your idea into a written spec and a fixed quote, so we agree on every feature before I write code."),
+         ("Build", "I build in small steps and share a working demo you can click through as it grows."),
+         ("Launch", "I handle deployment, App Store submission, data migration and handover notes. You own all the code."),
+         ("Support", "Fixes, updates and new features after launch.")]
+HISTORY = [("2023 to now", "Freelance developer", "A volunteer-matching platform for a US non-profit, plus business systems for clients in Pakistan. My own apps and products alongside."),
+           ("July 2022 to Oct 2026", "Frontend developer, CitrusBits", "React and TypeScript across five portals of RadiusXR, an AR healthcare platform. Before that, the online ordering site for Rubio's Coastal Grill: 40% faster page loads, and it passed ADA audits."),
+           ("2017 to 2021", "BS Software Engineering, The University of Lahore", "")]
+PRODUCTS = {
+    "product:mlx-caption": "Subtitles for any video in up to 100 languages, made on your own Mac.",
+    "product:shipkit-for-ios": "A SwiftUI starter kit with StoreKit 2 and SwiftData, plus an App Store compliance checklist.",
+    "product:plinth": "A Next.js 15 starter with sign-in, a credit-based billing ledger and a streaming AI chat.",
+    "product:ai-automation-templates": "Three Python automations on the Claude API: content repurposing, customer-voice mining and support drafts.",
+}
+
+BY_ID = {str(a["id"]): a for a in APPS}
+HERO_PHONES = ["6795020153", "6802963628", "6788760648"]  # FamilyDinner, CurbNotes, TypeMaster
+SHELF = ["6806553919", "6788760886", "6792655799", "6788760138", "6788760809", "6788760630", "6802781063", "6792656058"]
 
 
-def steps_html():
-    names = ["one", "two", "three", "four"]
-    return "\n".join(f'''<div class="step panel" data-state="{names[i]}" data-step="{i + 1}">
-  <p class="eyebrow mono">Step {i + 1} of 4</p><h3>{E(t)}</h3><p>{E(p)}</p></div>''' for i, (t, p) in enumerate(PROCESS))
+def phone(i, cls="", lazy=True):
+    a = BY_ID[i]
+    return (f'<a class="ph {cls}" href="{E(a["url"])}" target="_blank" rel="noopener"><span class="scr"><img src="/assets/work/apps/{i}.jpg" alt="{E(a["name"])} app screen" width="480" height="1044"{" loading=lazy" if lazy else ""}></span>'
+            f'<span class="nm"><b>{E(a["name"])}</b> {E(a["cat"])}</span></a>')
 
 
-def systems_html():
-    out = []
-    for name in SYS_ORDER:
-        d = DETAILS[f"system:{name}"]
-        link = demo(name)
-        out.append(f'''<article class="sys glass"><div class="shot"><img src="{E(WORK["systems"][name])}" alt="{E(name)} dashboard" loading="lazy" decoding="async"></div>
-<div class="body"><span class="cat mono">{E(SYS_CAT[name])}</span><h3>{E(name)}</h3><p>{E(d["subtitle"])}</p>
-<div class="acts">{f'<a href="{E(link)}" target="_blank" rel="noopener">Live demo ↗</a>' if link else ""}{f'<a class="buy" href="{E(d["buy"])}" target="_blank" rel="noopener">Source code · $99 ↗</a>' if d.get("buy") else ""}</div></div></article>''')
-    return "\n".join(out)
+heroph = "".join(phone(i, f"h{n}", False) for n, i in enumerate(HERO_PHONES, 1))
+shelf = "".join(phone(i) for i in SHELF)
+ext = lambda u: ' target="_blank" rel="noopener"' if u.startswith("http") else ""
+services = "".join(f'<a class="svc" href="{u}"><h3>{E(t)}</h3><p>{E(d)}</p><span>{E(c)}</span></a>' for t, d, c, u in SERVICES)
+systems = "".join(f'<div class="sys{" on" if i == 0 else ""}" data-img="/{E(WORK["systems"][n])}" data-t="{E(DETAILS["system:" + n]["subtitle"])}"><b>{E(n)}</b><span>{E(c)}</span>'
+                  + ('<a></a>' if n in DEMO_DOWN else f'<a href="{E(demo(n))}" target="_blank" rel="noopener" aria-label="{E(n)} live demo">Demo</a>') +
+                  
+                  f'<a href="{E(DETAILS["system:" + n]["buy"])}" target="_blank" rel="noopener" aria-label="{E(n)} source code, $99">Code $99</a></div>' for i, (n, c) in enumerate(SYSTEMS))
+TPL = {t["slug"]: t for t in WORK["templates"]}
+templates = "".join(f'<a href="/{E(TPL[k]["demo"])}"><img src="/{E(TPL[k]["img"])}" alt="{E(n)} website template" loading="lazy" width="1000" height="625"><b>{E(n)}</b><span>{E(c)}, ${E(TPL[k]["price"])}</span></a>' for k, n, c in TEMPLATES)
+steps = "".join(f"<li><div><h3>{E(t)}</h3><p>{E(d)}</p></div></li>" for t, d in STEPS)
+history = "".join(f'<div><span class="yr">{E(y)}</span><section><h3>{E(t)}</h3>{f"<p>{E(d)}</p>" if d else ""}</section></div>' for y, t, d in HISTORY)
 
 
-def templates_html():
-    out = [f'''<a class="tpl glass" href="{E(WORK["aurelo"]["url"])}" target="_blank" rel="noopener"><div class="img"><img src="assets/work/templates/aurelo.jpg" alt="Aurelo AI SaaS landing page" loading="lazy" decoding="async"><span class="badge mono">New · premium</span></div>
-<div class="row"><h3>Aurelo — AI SaaS landing page</h3><span class="price mono">$49</span></div></a>''']
-    for x in WORK["templates"]:
-        name = E(x["name"].replace(" (Next.js)", ""))
-        href = x.get("demo") or x["url"]
-        out.append(f'''<a class="tpl glass" href="{E(href)}" target="_blank" rel="noopener"><div class="img"><img src="{E(x["img"])}" alt="{E(x["name"])}" loading="lazy" decoding="async"></div>
-<div class="row"><h3>{name}</h3><span class="price mono">${E(x["price"])}</span></div></a>''')
-    return "\n".join(out)
+def product(k):
+    d = DETAILS[k]
+    u = "/mlx-caption/" if k == "product:mlx-caption" else (d.get("actions") or [["", STORE]])[0][1]
+    return (f'<a href="{E(u)}"{ext(u)}><h3>{E(d["title"].split(" — ")[0].split(":")[0])}</h3><span class="m">{E(dict(d["facts"]).get("Price", ""))}</span><p>{E(PRODUCTS[k])}</p></a>')
 
 
-def apps_html():
-    picks = sorted(APPS, key=lambda a: a.get("released", ""), reverse=True)[:18]
-    return "\n".join(f'<a class="app" href="{E(a["url"])}" target="_blank" rel="noopener"><img src="{E(a["icon"])}" alt="" loading="lazy" decoding="async" width="72" height="72"><span class="nm">{E(a["name"])}</span><span class="ct mono">{E(a["cat"])}</span></a>' for a in picks)
+products = "".join(map(product, PRODUCTS))
+LIVE_HEAD = """<link rel="canonical" href="https://tabishapps.com/">
+<meta property="og:title" content="Tabish Hassan, software developer">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tabishapps.com/">
+<meta property="og:image" content="https://tabishapps.com/assets/home-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:description" content="iOS apps on the App Store, business systems with live demos, and client systems in production. Open to new projects.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://tabishapps.com/#me","name":"Tabish Hassan","url":"https://tabishapps.com/","jobTitle":"Software developer","email":"mailto:hello@tabishapps.com","address":{"@type":"PostalAddress","addressLocality":"Rawalpindi","addressCountry":"PK"},"sameAs":["https://github.com/tabishhassan5121472","https://x.com/TabishHassanDev","https://dev.to/tabishhassan5121472","https://tabishhassan.hashnode.dev","https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]},{"@type":"WebSite","@id":"https://tabishapps.com/#site","url":"https://tabishapps.com/","name":"Tabish Hassan","publisher":{"@id":"https://tabishapps.com/#me"}}]}</script>"""
+BEACON = """<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script>"""
 
-
-def products_html():
-    keys = ["product:mlx-caption", "product:shipkit-for-ios", "product:plinth", "product:ai-automation-templates"]
-    out = []
-    for k in keys:
-        d = DETAILS[k]
-        first = (d.get("actions") or [["", STORE]])[0]
-        href = "mlx-caption/" if k == "product:mlx-caption" else first[1]
-        out.append(f'''<a class="prod glass" href="{E(href)}"{'' if href.startswith(('mlx', '/')) else ' target="_blank" rel="noopener"'}><img src="{E(d.get("image") or "")}" alt="" loading="lazy" decoding="async"><div><p class="mono price">{E(dict(d["facts"]).get("Price", ""))}</p><h3>{E(d["title"].split(" — ")[0].split(":")[0])}</h3><p>{E(d["subtitle"])}</p></div></a>''')
-    return "\n".join(out)
-
-
-ICONS = [a["icon"] for a in sorted(APPS, key=lambda a: a.get("released", ""), reverse=True)[:12]]
-
-page = f'''<!doctype html>
+PAGE = f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tabish Hassan — iOS apps, SaaS, business systems and websites</title>
-<meta name="description" content="Independent developer in Pakistan: {N_APPS} iOS apps, {N_SYS} business systems with live demos, client systems in production and website templates. Open to new projects.">
-<meta name="theme-color" content="#120b2e">
-<meta property="og:title" content="Tabish Hassan — iOS apps, SaaS, business systems and websites">
-<meta property="og:description" content="{N_APPS} iOS apps on the App Store, {N_SYS} business systems with live demos, and production systems for clients. Available for new projects.">
-<link rel="canonical" href="https://tabishapps.com/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://tabishapps.com/">
-<meta property="og:image" content="https://tabishapps.com/assets/work/templates/aurelo.jpg">
-<script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"Person","@id":"https://tabishapps.com/#me","name":"Tabish Hassan","url":"https://tabishapps.com/","jobTitle":"Software developer","email":"mailto:hello@tabishapps.com","address":{{"@type":"PostalAddress","addressLocality":"Rawalpindi","addressCountry":"PK"}},"sameAs":["https://github.com/tabishhassan5121472","https://x.com/TabishHassanDev","https://dev.to/tabishhassan5121472","https://tabishhassan.hashnode.dev","https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}},{{"@type":"WebSite","@id":"https://tabishapps.com/#site","url":"https://tabishapps.com/","name":"Tabish Hassan","publisher":{{"@id":"https://tabishapps.com/#me"}}}}]}}</script>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/3d/hand-right.glb" as="fetch" crossorigin>
-<link rel="stylesheet" href="assets/v3/home.css?v={V}">
-<script type="importmap">{{"imports":{{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}}}</script>
+<title>Tabish Hassan: iOS apps and business software</title>
+<meta name="description" content="Independent developer in Pakistan: {N_APPS} iOS apps, {N_SYS} business systems, client systems in production and website templates. Open to new projects.">
+<meta name="theme-color" content="#f5f4ef">
+{LIVE_HEAD if LIVE else '<meta name="robots" content="noindex">'}
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>{CSS}</style>
 </head>
 <body>
-<canvas id="stage" aria-hidden="true"></canvas>
-<div class="veil" aria-hidden="true"></div>
-
-<header class="nav"><div class="bar glass">
-  <a class="logo" href="#top" aria-label="Tabish Hassan, home"><span class="mark">TH</span><span>Tabish Hassan</span></a>
-  <nav aria-label="Main"><ul>
-    <li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#systems">Systems</a></li><li><a href="#templates">Templates</a></li>
-    <li><a href="apps/">Apps</a></li><li><a href="blog/">Blog</a></li><li><a href="{STORE}">Store</a></li>
-  </ul></nav>
-  <a class="btn primary hire" href="{MAIL}">Hire me <span aria-hidden="true">↗</span></a>
-  <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+<header class="top"><div class="w">
+  <a class="name" href="#top">Tabish Hassan</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#systems">Systems</a><a href="/apps/">Apps</a><a href="/tools/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a></nav>
+  <a class="hire" href="{MAIL}">Start a project</a>
+  <details class="menu"><summary>Menu</summary><div><a href="#work">Work</a><a href="#services">Services</a><a href="#systems">Systems</a><a href="#templates">Templates</a><a href="/apps/">Apps</a><a href="/tools/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="#contact">Contact</a></div></details>
 </div></header>
-<nav class="mobile-menu glass" aria-label="Mobile">
-  <a href="#services">Services</a><a href="#work">Work</a><a href="#systems">Systems</a><a href="#templates">Templates</a><a href="apps/">Apps</a><a href="services/">All services</a><a href="websites/">Websites</a><a href="blog/">Blog</a><a href="{STORE}">Store</a><a href="#contact">Contact</a>
-</nav>
 
 <main id="top">
-<section class="hero" data-state="hero">
-  <div class="wrap">
-    <p class="eyebrow mono reveal"><span class="pip live"></span>Independent developer · available for projects</p>
-    <h1 class="reveal"><span class="kicker">Tabish Hassan</span><span class="big">The whole build.<br><em>At your fingertip.</em></span></h1>
-    <p class="sub reveal">iOS apps, SaaS platforms, business systems and websites that move. One developer from the first sketch to production, working remotely with clients worldwide.</p>
-    <div class="cta reveal"><a class="btn primary" href="{MAIL}">Start a project <span aria-hidden="true">↗</span></a><a class="btn" href="#services">See what I build</a></div>
-  </div>
-  <dl class="ledger wrap">
-    <div><dt>iOS apps live on the App Store</dt><dd data-count="{N_APPS}">{N_APPS}</dd></div>
-    <div><dt>business systems with live demos</dt><dd data-count="{N_SYS}">{N_SYS}</dd></div>
-    <div><dt>animated website templates</dt><dd data-count="{N_TPL}">{N_TPL}</dd></div>
-    <div><dt>client systems in production</dt><dd data-count="3">3</dd></div>
-  </dl>
-  <p class="scroll-hint mono" aria-hidden="true">Scroll</p>
-</section>
-
-<section class="services" id="services" aria-label="Services">
-  <div class="wrap">
-{services_html()}
-  </div>
-  <div class="pager mono" aria-hidden="true">{"".join(f'<span data-for="{s[0]}">{i:02d}</span>' for i, s in enumerate(SERVICES, 1))}</div>
-</section>
-
-<section class="work" id="work" data-state="work">
-  <div class="wrap">
-    <p class="eyebrow mono">Selected work</p>
-    <h2>Work that shipped.<br><em>Software running real businesses.</em></h2>
-    <p class="lead">Client systems built requirement by requirement and tested end to end before handover, plus the products and platforms I ship on my own.</p>
-    <div class="rows glass">
-{work_html()}
+<section class="hero"><div class="w">
+  <div class="g">
+    <div>
+      <p class="m">Software developer · Rawalpindi, Pakistan</p>
+      <h1>I build iOS apps and the software small businesses run on.</h1>
+      <p class="sub">{N_APPS} apps on the App Store, {N_SYS} business systems ({N_DEMO if DEMO_DOWN else "all"} with a live demo), and 3 client systems in production. I do the whole job myself, from the written spec to launch.</p>
+      <div class="cta"><a class="go" href="{MAIL}">Start a project</a><a class="see" href="#work">See the work</a></div>
+      <p class="where m"><span>Open to new projects</span><span>UTC+5</span><span>My time now: <b id="clock">--:--</b></span></p>
     </div>
+    <div class="trio">{heroph}</div>
   </div>
-</section>
-
-<section class="process" id="process" aria-label="How I work">
-  <div class="process-head wrap">
-    <p class="eyebrow mono">How I work</p>
-    <h2>Four steps.<br><em>Count them.</em></h2>
-  </div>
-  <div class="digits mono" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
-  <div class="wrap steps">
-{steps_html()}
-  </div>
-</section>
-
-<section class="ways" id="ways" data-state="ways">
-  <div class="wrap">
-    <p class="eyebrow mono">Working together</p>
-    <h2>Three ways <em>to work with me.</em></h2>
-    <div class="way-grid">
-      <a class="way glass" href="services/"><span class="mono tag">01 · Custom build</span><h3>A fixed-price project</h3><p>A written quote with every feature listed before I start. You own all the code. Projects start from $1,000.</p><span class="link">See services →</span></a>
-      <a class="way glass hot" href="services/white-label-development/"><span class="mono tag">02 · For agencies</span><h3>White-label development</h3><p>Overflow builds under your agency's brand. You keep the client; I do the development to your process.</p><span class="link">How it works →</span></a>
-      <a class="way glass" href="#systems"><span class="mono tag">03 · Ready-made</span><h3>Start from a finished product</h3><p>{N_SYS} business systems as full source code for $99 each, and {N_TPL} website templates from ${TPL_FROM:g}. Then I adapt it to you.</p><span class="link">Browse them →</span></a>
-    </div>
-  </div>
-</section>
-
-<div class="library" data-state="rest">
-<section class="block" id="systems">
-  <div class="wrap">
-    <p class="eyebrow mono">Business management systems</p>
-    <h2>{N_SYS} complete platforms, <em>each with a live demo.</em></h2>
-    <p class="lead">Multi-tenant SaaS with sign-in, two-factor, roles, billing plans and audit logs. Many come with phone apps for staff or customers. Each is sold as full source code for $99, paid once. Demos run on free hosting, so the first visit can take up to a minute to wake up; all demo data is made up.</p>
-    <div class="sys-grid">
-{systems_html()}
-    </div>
-  </div>
-</section>
-
-<section class="block" id="templates">
-  <div class="wrap">
-    <p class="eyebrow mono">Website templates</p>
-    <h2>Sites that move, <em>ready to make yours.</em></h2>
-    <p class="lead">Next.js templates with cinematic photo motion, built for real businesses: cafes, clinics, schools, gyms, restaurants and more. Every one is editable from a single content file and has a live demo. <a class="link" href="websites/">Websites for businesses →</a></p>
-    <div class="tpl-grid">
-{templates_html()}
-    </div>
-  </div>
-</section>
-
-<section class="block" id="apps">
-  <div class="wrap">
-    <p class="eyebrow mono">On the App Store</p>
-    <h2>{N_APPS} iOS apps, <em>shipped since April 2026.</em></h2>
-    <p class="lead">Native SwiftUI apps across {N_CATS} categories, from finance and health to education and sport. The newest are below.</p>
-    <div class="app-grid">
-{apps_html()}
-    </div>
-    <div class="more"><a class="btn" href="apps/">Browse all {N_APPS} apps <span aria-hidden="true">→</span></a><a class="btn" href="https://apps.apple.com/us/developer/tabish-hassan/id1885918100" target="_blank" rel="noopener">View on the App Store <span aria-hidden="true">↗</span></a></div>
-  </div>
-</section>
-
-<section class="block" id="products">
-  <div class="wrap">
-    <p class="eyebrow mono">Products</p>
-    <h2>Tools I build <em>and sell.</em></h2>
-    <p class="lead">The kits and apps that came out of shipping everything above. <a class="link" href="{STORE}">See all in the Sass Products Hub store →</a></p>
-    <div class="prod-grid">
-{products_html()}
-    </div>
-  </div>
-</section>
 </div>
+<div class="wall" id="apps"><div class="w">
+  <div class="icons">{wall()}</div>
+  <p class="tag m"><span id="tag">All {N_APPS} apps, newest first. Every icon opens its App Store page.</span><span>{N_CATS} categories</span></p>
+</div></div>
+<div class="w">
+  <div class="facts">
+    <div><b>{N_APPS}</b><span>iOS apps live on the App Store</span></div>
+    <div><b>{N_SYS}</b><span>business systems{f", {N_DEMO} with live demos" if DEMO_DOWN else " with live demos"}</span></div>
+    <div><b>{N_TPL}</b><span>website templates for businesses</span></div>
+    <div><b>3</b><span>client systems in production</span></div>
+  </div>
+</div></section>
+
+<section class="shelf" aria-label="Some of my iOS apps">
+  <div class="w head"><h2>A few of the apps, up close</h2><a class="tl" href="/apps/">Browse all {N_APPS}</a></div>
+  <div class="rail" tabindex="0"><div class="track">{shelf}</div></div>
+</section>
+
+<section class="work" id="work"><div class="w">
+  <h2>Three client systems, and two products of mine</h2>
+  <p class="lead">The client work comes first. Below it are products I built and sell myself, which you can open and click through.</p>
+
+  <table class="clients">
+    <caption class="m">Client systems in production</caption>
+    <tr><th>Manufacturing ERP and company website</th><td>For an AC-parts manufacturer in Pakistan</td><td class="m">Next.js · Express · MongoDB</td></tr>
+    <tr><th>Sales and distribution management</th><td>For a distribution business in Pakistan, with an installable phone app</td><td class="m">React · Node.js · PWA</td></tr>
+    <tr><th>Volunteer matchmaking platform</th><td>For a non-profit in the United States</td><td class="m">React · Express · Render</td></tr>
+  </table>
+  <p class="private">These belong to the clients, so there are no public screenshots. Passwell, below, is the closest thing I can show in public.</p>
+
+</div>
+{plate("Restaurant point of sale", "Passwell", DETAILS["system:Passwell"]["subtitle"],
+       ["Floor plan, orders and kitchen display", "Stock counted down per recipe", "Roles, shifts, cash drawer and audit trail"],
+       "/assets/work/systems/passwell.jpg", "Passwell floor plan screen with twelve tables, five of them cooking",
+       [("Open the live demo ↗", demo("Passwell")), (f"All {N_SYS} systems", "#systems")], band="blue")}
+
+{plate("Mac app", "MLX Caption", "Turns a video into timed subtitles in up to 100 languages, entirely on the Mac. Nothing is uploaded.",
+       ["Runs on Apple silicon with MLX and Whisper", "Transcript, scene notes and summary", "Sold once, no subscription"],
+       "/mlx-caption/transcript.jpg", "MLX Caption showing a video with Welsh subtitles and a Japanese transcript",
+       [("See MLX Caption", "/mlx-caption/")], flip=True, dark=True, band="black")}
+</section>
+
+<section class="sec" id="services"><div class="w">
+  <h2>What I take on</h2>
+  <p class="lead">You get a written quote with every feature listed before I start, and the price stays fixed.</p>
+  <div>{services}</div>
+</div></section>
+
+<section class="sec" id="systems"><div class="w">
+  <h2>{N_SYS} business systems</h2>
+  <p class="lead">Each one has sign-in, roles, billing plans and an audit log, and is sold once as full source code for $99. I can also adapt one to your business. The demos run on free hosting, so the first visit can take up to a minute to wake up. All demo data is made up.</p>
+  <div class="idx"><div id="syslist">{systems}</div>
+    <figure class="look"><img id="lookimg" src="/{E(WORK["systems"][SYSTEMS[0][0]])}" alt="Screenshot of the selected system" width="1200" height="750"><figcaption id="lookcap">{E(DETAILS["system:" + SYSTEMS[0][0]]["subtitle"])}</figcaption></figure></div>
+</div></section>
+
+<section class="sec" id="templates"><div class="w">
+  <h2>Website templates</h2>
+  <p class="lead">Next.js sites for cafes, clinics, schools, gyms and restaurants. All the text and photos live in one file, so they are quick to make yours. These open as live demos.</p>
+  <div class="tpls">{templates}</div>
+  <a class="tl" href="/websites/">More website templates</a>
+</div></section>
+
+<section class="sec" id="process"><div class="w split">
+  <h2>How a project goes</h2>
+  <ol class="steps">{steps}</ol>
+</div></section>
+
+<section class="sec" id="experience"><div class="w split">
+  <div><h2>Where I've worked</h2><a class="tl" href="/about/">More about me</a></div>
+  <div class="hist">{history}</div>
+</div></section>
+
+<section class="sec" id="products"><div class="w">
+  <h2>Products I sell</h2>
+  <p class="lead">These came out of building everything above.</p>
+  <div class="prods">{products}</div>
+  <a class="tl" href="{STORE}">Everything in the store</a>
+</div></section>
 </main>
 
-<section class="contact" id="contact" data-state="contact">
-  <div class="wrap">
-    <p class="eyebrow mono"><span class="pip live"></span>Let's talk</p>
-    <h2 class="big">Have something<br><em>in mind?</em></h2>
-    <p class="lead">Tell me what you want to build. I reply within two business days with questions, a plan and a quote.</p>
-    <div class="cta"><a class="btn primary" href="{MAIL}">Email me <span aria-hidden="true">↗</span></a><a class="btn" href="https://apps.apple.com/us/developer/tabish-hassan/id1885918100" target="_blank" rel="noopener">My App Store page <span aria-hidden="true">↗</span></a></div>
-    <a class="mail mono" href="{MAIL}">tabishhassan01998@gmail.com</a>
-  </div>
-  <footer class="wrap">
-    <p class="word" aria-hidden="true">TABISH</p>
-    <div class="foot">
-      <span>© <span id="year">2026</span> Tabish Hassan</span>
-      <nav aria-label="Footer"><a href="services/">Services</a><a href="websites/">Websites for businesses</a><a href="blog/">Blog</a><a href="tools/">Free tools</a><a href="apps/">iPhone apps</a><a href="about/">About</a><a href="mlx-caption/">MLX Caption</a><a href="{STORE}">Sass Products Hub</a><a href="privacy-policy.html">App privacy</a><a href="terms-of-service.html">App terms</a><a href="support.html">App support</a></nav>
-    </div>
-  </footer>
-</section>
-
-<script>window.HOME_ICONS = {json.dumps(ICONS)}; window.HOME_N_APPS = {N_APPS}; window.HOME_CARDS = {json.dumps(CARD_STATS)};</script>
-<script src="assets/vendor/gsap.min.js" defer></script>
-<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/v3/home.js?v={V}" defer></script>
-<script type="module" src="assets/v3/hand.js?v={V}"></script>
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}}'></script><!-- End Cloudflare Web Analytics -->
+<section class="end" id="contact"><div class="w">
+  <h2>Tell me what you want to build</h2>
+  <p class="lead">I reply within two business days with questions, a plan and a quote.</p>
+  <a class="mail" href="{MAIL}">tabishhassan01998@gmail.com</a>
+  <footer class="foot"><span>© 2026 Tabish Hassan</span><a href="/services/">Services</a><a href="/websites/">Websites</a><a href="/apps/">Apps</a><a href="{APPSTORE}" target="_blank" rel="noopener">App Store</a><a href="/mlx-caption/">MLX Caption</a><a href="{STORE}">Store</a><a href="/tools/">Free tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy-policy.html">App privacy</a><a href="/terms-of-service.html">App terms</a><a href="/support.html">App support</a></footer>
+</div></section>
+<script>
+(() => {{
+  const clock = document.getElementById('clock');
+  const tick = () => clock.textContent = new Intl.DateTimeFormat('en-GB', {{hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Karachi'}}).format(new Date());
+  tick(); setInterval(tick, 20000);
+  const tag = document.getElementById('tag'), idle = tag.textContent, wall = document.querySelector('.wall .icons');
+  const show = e => {{ const a = e.target.closest('a'); if (a) tag.textContent = a.dataset.l; }};
+  wall.addEventListener('mouseover', show); wall.addEventListener('focusin', show);
+  wall.addEventListener('mouseleave', () => tag.textContent = idle);
+  const list = document.getElementById('syslist'), img = document.getElementById('lookimg'), cap = document.getElementById('lookcap');
+  const pick = e => {{ const r = e.target.closest('.sys'); if (!r || r.classList.contains('on')) return;
+    list.querySelector('.on').classList.remove('on'); r.classList.add('on'); img.src = r.dataset.img; cap.textContent = r.dataset.t; }};
+  list.addEventListener('mouseover', pick); list.addEventListener('focusin', pick);
+  // Phones move with the scroll position; nothing moves on its own.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(min-width: 901px)').matches) {{
+    const shelf = document.querySelector('.shelf'), rail = shelf.querySelector('.rail'), track = shelf.querySelector('.track'), trio = document.querySelectorAll('.trio .ph');
+    let queued = false;
+    const move = () => {{ queued = false;
+      const r = shelf.getBoundingClientRect(), t = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+      const pad = parseFloat(getComputedStyle(rail).paddingLeft), far = Math.max(0, track.scrollWidth + pad * 2 - innerWidth);
+      track.style.setProperty('--x', `${{-far * Math.min(1, Math.max(0, (t - .22) / .56))}}px`);
+      if (scrollY < innerHeight) trio.forEach((p, i) => p.style.setProperty('--y', `${{-scrollY * [.05, .16, .09][i]}}px`)); }};
+    addEventListener('scroll', () => {{ if (!queued) {{ queued = true; requestAnimationFrame(move); }} }}, {{passive: true}});
+    addEventListener('resize', move); rail.style.overflowX = 'hidden'; move();
+    track.addEventListener('focusin', e => {{ rail.scrollLeft = 0; const a = e.target.getBoundingClientRect(); if (a.right > innerWidth || a.left < 0) rail.scrollLeft = a.left - 60; }});
+  }}
+  const menu = document.querySelector('.menu'); menu.addEventListener('click', e => {{ if (e.target.closest('a')) menu.open = false; }});
+}})();
+</script>
+{BEACON if LIVE else ''}
 </body>
 </html>
 '''
-(ROOT / "index.html").write_text(page)
-print("wrote index.html", len(page) // 1024, "KB")
+
+out = ROOT / "index.html" if LIVE else ROOT / "_build" / "v4" / "index.html"
+out.parent.mkdir(exist_ok=True)
+out.write_text(PAGE)
+print("wrote", out, f"({N_APPS} apps, {len(PAGE) // 1024} KB)")
