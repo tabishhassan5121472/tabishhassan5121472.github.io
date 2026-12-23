@@ -7,7 +7,7 @@
   --line2: rgba(255, 255, 255, 0.16);
   --text: #eef2f8;
   --muted: #9aa4b5;
-  --dim: #6b7486;
+  --dim: #8089a0;
   --a1: #ff8c42;
   --a2: #b98cff;
   --a3: #4cc9f0;
@@ -339,3 +339,14 @@ html.modal-open { overflow: hidden; }
 .shots { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
 .shots img { height: 420px; width: auto; border-radius: 18px; border: 1px solid var(--line); scroll-snap-align: start; flex: none; }
 @media (max-width: 600px) { .shots img { height: 340px; } .modal { padding: 0; } .modal-panel { max-height: 100%; height: 100%; border-radius: 0; } }
+
+/* accessibility: skip links */
+.skip { position: absolute; left: -999px; top: 8px; z-index: 200; background: #fff; color: #0d0d0f; padding: 10px 16px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+.skip:focus { left: 8px; }
+main:focus, [tabindex="-1"]:focus { outline: none; }
+
+/* accessibility: the card title is the real button; the whole card stays clickable */
+.card h2 { font-size: 19px; letter-spacing: -.3px; margin-bottom: 8px; }
+.product h2 { font-size: 17px; line-height: 1.35; margin: 0; }
+.card-open { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; letter-spacing: inherit; }
+.card-open:focus-visible { outline: 2px solid var(--a2); outline-offset: 4px; border-radius: 6px; }

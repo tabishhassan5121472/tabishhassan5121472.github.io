@@ -101,6 +101,9 @@ a{color:inherit}img{display:block;max-width:100%}
 .wall .icons{display:grid;grid-template-columns:repeat(25,1fr);gap:8px}
 .wall a{display:block;border-radius:22%;overflow:hidden;transition:transform .15s ease}
 .wall a:hover,.wall a:focus-visible{transform:scale(1.45);position:relative;z-index:2}
+.wall a.skip,.wall a.skip:focus-visible{transform:none;border-radius:8px;position:absolute;z-index:200}
+.skip{position:absolute;left:-999px;top:8px;z-index:200;background:#fff;color:#0d0d0f;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}.skip:focus{left:8px}main:focus,[tabindex="-1"]:focus{outline:none}
+
 .wall img{width:100%;height:auto;aspect-ratio:1}
 .wall .tag{display:flex;justify-content:space-between;gap:16px;margin:14px 0 0;color:#a9a8a0}.wall .tag span:first-child{color:#fff}
 .hero>.w:last-child{max-width:none;width:100%;background:var(--paper)}
@@ -293,6 +296,7 @@ PAGE = f'''<!doctype html>
 <style>{CSS}</style>
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 <header class="top"><div class="w">
   <a class="name" href="#top">Tabish Hassan</a>
   <nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#systems">Systems</a><a href="/apps/">Apps</a><a href="/tools/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a></nav>
@@ -300,7 +304,7 @@ PAGE = f'''<!doctype html>
   <details class="menu"><summary>Menu</summary><div><a href="#work">Work</a><a href="#services">Services</a><a href="#systems">Systems</a><a href="#templates">Templates</a><a href="/apps/">Apps</a><a href="/tools/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="#contact">Contact</a></div></details>
 </div></header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 <section class="hero"><div class="w">
   <div class="g">
     <div>
@@ -313,11 +317,11 @@ PAGE = f'''<!doctype html>
     <div class="trio">{heroph}</div>
   </div>
 </div>
-<div class="wall" id="apps"><div class="w">
+<div class="wall" id="apps"><a class="skip" href="#after-apps">Skip the app icons</a><div class="w">
   <div class="icons">{wall()}</div>
   <p class="tag m"><span id="tag">All {N_APPS} apps, newest first. Every icon opens its App Store page.</span><span>{N_CATS} categories</span></p>
 </div></div>
-<div class="w">
+<div class="w" id="after-apps" tabindex="-1">
   <div class="facts">
     <div><b>{N_APPS}</b><span>iOS apps live on the App Store</span></div>
     <div><b>{N_SYS}</b><span>business systems{f", {N_DEMO} with live demos" if DEMO_DOWN else " with live demos"}</span></div>

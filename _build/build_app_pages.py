@@ -140,8 +140,9 @@ HEAD = """<!doctype html>
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="bar">
-  <a class="logo" href="{up}" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <a class="logo" href="{up}"><span class="mark" aria-hidden="true">TH</span>Tabish Hassan</a>
   <ul><li><a href="{up}apps/">Apps</a></li><li><a href="{up}blog/">Blog</a></li><li><a href="{up}">Home</a></li></ul>
 </div></header>
 """
@@ -208,7 +209,7 @@ def app_page(a, slug, related):
     head = HEAD.format(title=e(title), desc=e(desc), url=url, image=e(icon), up="../../",
                        ld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
     return head + f"""
-<main class="article app-page"><div class="wrap">
+<main id="main" tabindex="-1" class="article app-page"><div class="wrap">
   <div class="meta mono"><a href="../">Apps</a><span>{e(genre)}</span><span>Free on the App Store</span></div>
   <div class="app-hero">
     <img class="app-icon" src="{e(icon)}" alt="{e(short)} app icon" width="120" height="120">
@@ -217,7 +218,7 @@ def app_page(a, slug, related):
   <p class="lede">{linkify(e(intro))}</p>
   <div class="cta-row"><a class="btn primary" href="{e(store)}" rel="noopener">Download on the App Store <span class="arr">↗</span></a></div>
 
-  {f'<div class="app-shots" aria-label="Screenshots">{shots_html}</div>' if shots else ''}
+  {f'<div class="app-shots" role="region" aria-label="Screenshots" tabindex="0">{shots_html}</div>' if shots else ''}
 
   <div class="table-scroll"><table class="glance"><tbody>
     {''.join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in glance)}
@@ -284,7 +285,7 @@ def index_page(entries):
     head = HEAD.format(title=e(title), desc=e(desc), url=f"{SITE}/apps/", image=e(entries[0][0].get("artworkUrl512", "")),
                        up="../", ld=json.dumps(ld, ensure_ascii=False))
     return head + f"""
-<main class="article apps-index"><div class="wrap" style="max-width:1100px">
+<main id="main" tabindex="-1" class="article apps-index"><div class="wrap" style="max-width:1100px">
   <div class="meta mono"><span>iPhone apps</span><span>{n} apps</span><span>Updated {date.today().strftime('%-d %B %Y')}</span></div>
   <h1>{n} iPhone apps, all free to download</h1>
   <p class="lede">Small, focused apps for everyday jobs: tracking money, health and habits, learning, family life and sport. Each page shows what the app does, screenshots and the App Store link.</p>

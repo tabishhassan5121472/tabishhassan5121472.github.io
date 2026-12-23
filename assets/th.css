@@ -9,7 +9,7 @@
   --card: #fbfaf7;
   --ink: #0d0d0f;
   --ink-2: #3a3a40;
-  --muted: #84837c;
+  --muted: #63625c;
   --line: rgba(13, 13, 15, 0.12);
   --cobalt: #2f45ff;
   --cobalt-soft: #e2e5ff;
@@ -273,3 +273,8 @@ footer a:hover { color: var(--lime); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* accessibility: skip links */
+.skip { position: absolute; left: -999px; top: 8px; z-index: 200; background: #fff; color: #0d0d0f; padding: 10px 16px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+.skip:focus { left: 8px; }
+main:focus, [tabindex="-1"]:focus { outline: none; }

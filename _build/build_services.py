@@ -264,7 +264,7 @@ def head(title, desc, url, up, jsonld):
 
 def nav(up, subject):
     return f"""<header class="nav"><div class="bar">
-  <a class="logo" href="{up}" aria-label="Tabish Hassan, home"><span class="mark">TH</span><span class="full">Tabish Hassan</span></a>
+  <a class="logo" href="{up}"><span class="mark" aria-hidden="true">TH</span><span class="full">Tabish Hassan</span></a>
   <ul>
     <li><a href="{up}services/">Services</a></li><li><a href="{up}#work">Work</a></li><li><a href="{up}apps/">Apps</a></li><li><a href="{up}blog/">Blog</a></li>
   </ul>

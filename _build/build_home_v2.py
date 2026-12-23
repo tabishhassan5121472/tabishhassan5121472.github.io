@@ -132,7 +132,7 @@ page = f'''<!doctype html>
 </head>
 <body>
 <header class="nav"><div class="bar">
-  <a class="logo" href="#top" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <a class="logo" href="#top"><span class="mark" aria-hidden="true">TH</span>Tabish Hassan</a>
   <ul>
     <li><a href="#work">Work</a></li><li><a href="#systems">Systems</a></li><li><a href="#templates">Templates</a></li>
     <li><a href="#apps">Apps</a></li><li><a href="services/">Services</a></li><li><a href="websites/">Websites</a></li><li><a href="blog/">Blog</a></li><li><a href="{STORE}">Store</a></li>
