@@ -7,6 +7,10 @@ run that to go back. All links are root-relative, so both outputs work the same.
 """
 import html
 import json
+import re
+import shutil
+import subprocess
+import tempfile
 import sys
 from datetime import date
 from pathlib import Path
@@ -32,14 +36,24 @@ def month(iso):
     return f"{date(int(y), int(m), 1):%b} {y}"
 
 
+WALL_COLS = 15
+
+
 def wall():
+    """All app icons as one image (assets/apps/wall.webp, rebuilt here), so the band is a single download."""
     apps = sorted(APPS, key=lambda a: a.get("released") or "", reverse=True)
+    rows = -(-len(apps) // WALL_COLS)
+    with tempfile.TemporaryDirectory() as tmp:
+        for n, a in enumerate(apps):
+            shutil.copy(ROOT / "assets" / "apps" / f'{a["id"]}.jpg', Path(tmp) / f"{n:03d}.jpg")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{tmp}/%03d.jpg", "-vf", f"scale=112:112:flags=lanczos,tile={WALL_COLS}x{rows}:color=0x0d0d0f",
+                        "-frames:v", "1", "-c:v", "libwebp", "-quality", "82", str(ROOT / "assets" / "apps" / "wall.webp")], check=True)
     out = []
-    for a in apps:
+    for n, a in enumerate(apps):
         label = f'{a["name"]} · {a["cat"]} · on the App Store since {month(a["released"])}' if a.get("released") else f'{a["name"]} · {a["cat"]}'
-        out.append(f'<a href="{E(a["url"])}" target="_blank" rel="noopener" data-l="{E(label)}" aria-label="{E(a["name"])} on the App Store">'
-                   f'<img src="/assets/apps/{a["id"]}.jpg" alt="" width="64" height="64"></a>')
-    return "".join(out)
+        x, y = n % WALL_COLS * 100 / (WALL_COLS - 1), n // WALL_COLS * 100 / max(1, rows - 1)
+        out.append(f'<a href="{E(a["url"])}" target="_blank" rel="noopener" data-l="{E(label)}" aria-label="{E(a["name"])} on the App Store" style="background-position:{x:.4g}% {y:.4g}%"></a>')
+    return f'<style>.wall .icons a{{background-size:{WALL_COLS * 100}% {rows * 100}%}}</style>' + "".join(out)
 
 
 def demo(name):
@@ -99,12 +113,11 @@ a{color:inherit}img{display:block;max-width:100%}
 /* every app, one band */
 .wall{position:relative;z-index:3;background:var(--ink);color:#fff;padding:22px 0 16px}
 .wall .icons{display:grid;grid-template-columns:repeat(25,1fr);gap:8px}
-.wall a{display:block;border-radius:22%;overflow:hidden;transition:transform .15s ease}
+.wall .icons a{display:block;aspect-ratio:1;border-radius:22%;overflow:hidden;transition:transform .15s ease;background:url(/assets/apps/wall.webp) no-repeat}
 .wall a:hover,.wall a:focus-visible{transform:scale(1.45);position:relative;z-index:2}
 .wall a.skip,.wall a.skip:focus-visible{transform:none;border-radius:8px;position:absolute;z-index:200}
 .skip{position:absolute;left:-999px;top:8px;z-index:200;background:#fff;color:#0d0d0f;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}.skip:focus{left:8px}main:focus,[tabindex="-1"]:focus{outline:none}
 
-.wall img{width:100%;height:auto;aspect-ratio:1}
 .wall .tag{display:flex;justify-content:space-between;gap:16px;margin:14px 0 0;color:#a9a8a0}.wall .tag span:first-child{color:#fff}
 .hero>.w:last-child{max-width:none;width:100%;background:var(--paper)}
 /* phones that slide with the page */
@@ -191,7 +204,10 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offs
 .prods a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:18px 0;border-top:1px solid var(--rule);text-decoration:none}
 .prods h3{margin:0;font:650 19px/1.25 "Bricolage",sans-serif}.prods a:hover h3{color:var(--blue)}.prods p{grid-column:1/-1;margin:0;font-size:15.5px;color:var(--ink2)}
 /* contact */
-.end{background:var(--sun);color:var(--ink);padding:96px 0 34px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.rows{margin:22px 0 26px}.rows a{display:block;padding:16px 0;border-top:1px solid var(--rule);text-decoration:none}.rows a:last-child{border-bottom:1px solid var(--rule)}
+.rows h3{margin:0;font:650 19px/1.3 "Bricolage",sans-serif}.rows p{margin:4px 0 0;font-size:15.5px;color:var(--ink2)}.rows a:hover h3{color:var(--blue)}
+.end{background:var(--sun);color:var(--ink);padding:96px 0 0}.end.tail{padding:0 0 34px}
 .end h2{margin:0 0 16px;font:650 clamp(36px,5vw,64px)/1.04 "Bricolage",sans-serif;letter-spacing:-.035em}
 .end .lead{max-width:34em;margin:0 0 30px;font-size:19px;color:#2a2618}
 .end .mail{display:inline-block;font:650 clamp(19px,3vw,34px)/1.2 "Bricolage",sans-serif;text-decoration:none;border-bottom:3px solid var(--ink);overflow-wrap:anywhere}
@@ -201,7 +217,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offs
 .menu div{position:absolute;right:0;top:46px;z-index:9;display:grid;min-width:210px;padding:8px 18px;background:var(--paper);border:1px solid var(--ink)}
 .menu div a{padding:11px 0;text-decoration:none}.menu div a+a{border-top:1px solid var(--rule)}
 @media (max-width:900px){
- .top nav{display:none}.menu{display:block}.sec{padding:64px 0}.split,.idx{grid-template-columns:1fr;gap:30px}.look{display:none}.svc{grid-template-columns:1fr auto}.svc p{grid-column:1/-1;grid-row:2}.tpls{grid-template-columns:1fr 1fr}.prods{grid-template-columns:1fr}.hero .g{grid-template-columns:1fr;gap:0;min-height:0}.hero .g>div:first-child{padding:44px 0 26px}.trio{min-height:0;height:min(104vw,620px);width:min(100%,560px);margin:0 auto}.trio .h1{top:22%}.trio .h2{top:4%}.trio .h3{top:26%}.wall .icons{grid-template-columns:repeat(15,1fr)}.band{padding:60px 0}.shelf{padding:64px 0 70px}.track{gap:22px}.track .ph{width:190px}
+ .top nav{display:none}.menu{display:block}.sec{padding:64px 0}.split,.idx{grid-template-columns:1fr;gap:30px}.look{display:none}.svc{grid-template-columns:1fr auto}.svc p{grid-column:1/-1;grid-row:2}.tpls{grid-template-columns:1fr 1fr}.prods{grid-template-columns:1fr}.duo{grid-template-columns:1fr;gap:54px}.hero .g{grid-template-columns:1fr;gap:0;min-height:0}.hero .g>div:first-child{padding:44px 0 26px}.trio{min-height:0;height:min(104vw,620px);width:min(100%,560px);margin:0 auto}.trio .h1{top:22%}.trio .h2{top:4%}.trio .h3{top:26%}.wall .icons{grid-template-columns:repeat(15,1fr)}.band{padding:60px 0}.shelf{padding:64px 0 70px}.track{gap:22px}.track .ph{width:190px}
  .facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0;padding-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--rule)}
  .plate,.plate.flip{grid-template-columns:1fr;gap:26px}.plate.flip .shot{order:0}
  .clients th{width:auto}.clients td.m{display:none}.more{grid-template-columns:1fr 1fr}
@@ -270,6 +286,27 @@ def product(k):
 
 
 products = "".join(map(product, PRODUCTS))
+
+TOOLS = [("app-cost-calculator", "App Cost Calculator", "Pick platforms, screens and features. Get hours, price, timeline and yearly upkeep."),
+         ("website-cost-calculator", "Website Cost Calculator", "Builder, WordPress, freelancer or agency: the first year and every year after."),
+         ("clipping-tool", "Clipping Tool", "Turn a gameplay video into vertical clips for Shorts, TikTok and Reels, in your browser.")]
+assert all((ROOT / "tools" / k / "index.html").exists() for k, _, _ in TOOLS)
+tools = "".join(f'<a href="/tools/{k}/"><h3>{E(t)}</h3><p>{E(d)}</p></a>' for k, t, d in TOOLS)
+
+
+def posts():
+    """The business guides, then the newest tests. Trend and AI-tool articles are left off the home page."""
+    found = []
+    for f in (ROOT / "blog").glob("*/index.html"):
+        h = f.read_text()
+        sec, day, head = (re.search(rf'"{k}": "((?:[^"\\\\]|\\\\.)+)"', h) for k in ("articleSection", "datePublished", "headline"))
+        if sec and day and head:
+            found.append((day[1], sec[1], json.loads(f'"{head[1]}"'), f.parent.name))
+    found.sort(reverse=True)
+    pick = [x for x in found if x[1] == "Guides for businesses"][:3] + [x for x in found if x[1] == "Web performance"][:3]
+    return "".join(f'<a href="/blog/{slug}/"><span class="m">{"Guide" if sec.startswith("Guides") else "Test"}</span><h3>{E(head)}</h3></a>' for _, sec, head, slug in pick)
+
+
 LIVE_HEAD = """<link rel="canonical" href="https://tabishapps.com/">
 <meta property="og:title" content="Tabish Hassan, software developer">
 <meta property="og:type" content="website">
@@ -369,7 +406,7 @@ PAGE = f'''<!doctype html>
   <h2>{N_SYS} business systems</h2>
   <p class="lead">Each one has sign-in, roles, billing plans and an audit log, and is sold once as full source code for $99. I can also adapt one to your business. The demos run on free hosting, so the first visit can take up to a minute to wake up. All demo data is made up.</p>
   <div class="idx"><div id="syslist">{systems}</div>
-    <figure class="look"><img id="lookimg" src="/{E(WORK["systems"][SYSTEMS[0][0]])}" alt="Screenshot of the selected system" width="1200" height="750"><figcaption id="lookcap">{E(DETAILS["system:" + SYSTEMS[0][0]]["subtitle"])}</figcaption></figure></div>
+    <figure class="look"><img id="lookimg" src="/{E(WORK["systems"][SYSTEMS[0][0]])}" alt="Screenshot of the selected system" width="1200" height="750" loading="lazy"><figcaption id="lookcap">{E(DETAILS["system:" + SYSTEMS[0][0]]["subtitle"])}</figcaption></figure></div>
 </div></section>
 
 <section class="sec" id="templates"><div class="w">
@@ -395,14 +432,22 @@ PAGE = f'''<!doctype html>
   <div class="prods">{products}</div>
   <a class="tl" href="{STORE}">Everything in the store</a>
 </div></section>
-</main>
+
+<section class="sec" id="more"><div class="w duo">
+  <div><h2>Free tools</h2><div class="rows">{tools}</div><a class="tl" href="/tools/">All the tools</a></div>
+  <div><h2>From the blog</h2><div class="rows">{posts()}</div><a class="tl" href="/blog/">All the articles</a></div>
+</div></section>
 
 <section class="end" id="contact"><div class="w">
   <h2>Tell me what you want to build</h2>
   <p class="lead">I reply within two business days with questions, a plan and a quote.</p>
   <a class="mail" href="{MAIL}">tabishhassan01998@gmail.com</a>
-  <footer class="foot"><span>© 2026 Tabish Hassan</span><a href="/services/">Services</a><a href="/websites/">Websites</a><a href="/apps/">Apps</a><a href="{APPSTORE}" target="_blank" rel="noopener">App Store</a><a href="/mlx-caption/">MLX Caption</a><a href="{STORE}">Store</a><a href="/tools/">Free tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy-policy.html">App privacy</a><a href="/terms-of-service.html">App terms</a><a href="/support.html">App support</a></footer>
 </div></section>
+</main>
+
+<footer class="end tail"><div class="w">
+  <div class="foot"><span>© 2026 Tabish Hassan</span><a href="/services/">Services</a><a href="/websites/">Websites</a><a href="/apps/">Apps</a><a href="{APPSTORE}" target="_blank" rel="noopener">App Store</a><a href="/mlx-caption/">MLX Caption</a><a href="{STORE}">Store</a><a href="/tools/">Free tools</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy-policy.html">App privacy</a><a href="/terms-of-service.html">App terms</a><a href="/support.html">App support</a></div>
+</div></footer>
 <script>
 (() => {{
   const clock = document.getElementById('clock');
