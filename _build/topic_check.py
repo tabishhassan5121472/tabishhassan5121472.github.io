@@ -137,8 +137,16 @@ if __name__ == "__main__":
     args = [a for a in args if a != "--rank"]
     table = []
     for t in args:
-        s_score, phr = search_signal(t)
-        h_score, n, big, top = hn_signal(t)
+        try:
+            s_score, phr = search_signal(t)
+        except Exception as e:
+            s_score, phr = 0, []
+            print(f"  (Google phrasings failed for '{t}': {str(e)[:60]})")
+        try:
+            h_score, n, big, top = hn_signal(t)
+        except Exception as e:
+            h_score, n, big, top = 0, 0, 0, []
+            print(f"  (Hacker News lookup failed for '{t}': {str(e)[:60]})")
         try:
             d_score, used, med = devto_signal(t, tag)
         except Exception:
