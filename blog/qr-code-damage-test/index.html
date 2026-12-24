@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR code damage test: how much can you cover?</title>
+<meta name="description" content="I covered QR codes at all four error-correction levels. They scanned with 4% to 21% hidden, not the 7% to 30% on the label. Here are the numbers.">
+<link rel="canonical" href="https://tabishapps.com/blog/qr-code-damage-test/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="QR code damage test: scans worked at 4-21% covered, not the 7-30% on the label">
+<meta property="og:description" content="QR code damage test: a box in the middle still scanned at 4% (L), 9% (M), 14% (Q) and 21% (H), against 7, 15, 25 and 30% quoted. A thin line broke L and M.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/qr-code-damage-test/">
+<meta property="og:image" content="https://tabishapps.com/blog/qr-code-damage-test/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/qr-code-damage-test/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/qr-code-damage-test/#article", "headline": "QR code damage test: scans worked at 4-21% covered, not the 7-30% on the label", "description": "I covered QR codes at all four error-correction levels. They scanned with 4% to 21% hidden, not the 7% to 30% on the label. Here are the numbers.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/qr-code-damage-test/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/qr-code-damage-test/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "QR code damage test: scans worked at 4-21% covered, not the 7-30% on the label", "item": "https://tabishapps.com/blog/qr-code-damage-test/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much of a QR code can be damaged and still scan?", "acceptedAnswer": {"@type": "Answer", "text": "Less than the label says. In my test, a white box in the middle still scanned when it covered 4% of a level L code, 9% of level M, 14% of level Q and 21% of level H. The quoted figures are 7%, 15%, 25% and 30%."}}, {"@type": "Question", "name": "Which QR code error correction level should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Level M is the usual default and fine for a clean print. Use Q or H for codes that may get dirty, scratched or carry a logo. Higher levels make the grid bigger for the same text."}}, {"@type": "Question", "name": "Can I put a logo in the middle of a QR code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but keep it small. At level H a box covering 21% of the area still scanned in my test, but random scattered damage failed much earlier, so keep the logo under about 10% and test it on several phones."}}, {"@type": "Question", "name": "Why does my QR code not scan when only a small part is damaged?", "acceptedAnswer": {"@type": "Answer", "text": "Damage to the three big corner squares, or a thin line across the whole code, can break a scan even when little area is lost. In my test a single-module white stripe broke levels L and M."}}, {"@type": "Question", "name": "What do the QR code levels L, M, Q and H mean?", "acceptedAnswer": {"@type": "Answer", "text": "They are four amounts of built-in repair data: L about 7%, M 15%, Q 25% and H 30% of the code's data words. Real-world damage tolerance is lower than these figures."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Test</span><span>24 December 2026</span><span>6 min read</span></div>
+  <h1>QR code damage test: scans worked at 4-21% covered, not the 7-30% on the label</h1>
+  <ul class="summary">
+    <li><b>The test:</b> I made the same QR code at all four error-correction levels (L, M, Q, H), covered part of it, and checked if two scanners built into macOS could still read it. I ran four kinds of test, including 660 random-damage scans per level.</li>
+    <li><b>The result:</b> the percentages printed on the label are the best case. A white box in the middle still scanned at only 4% (L), 9% (M), 14% (Q) and 21% (H), against the quoted 7%, 15%, 25% and 30%. Level M, the usual default, held 9%.</li>
+    <li><b>The advice:</b> do not plan around the label. Use level Q or H if a code can get dirty, keep logos under about 10% of the area, and keep the three big corner squares clean.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: the biggest white box in the middle of a QR code that still scanned. Level L 4% (quoted 7%), level M 9% (quoted 15%), level Q 14% (quoted 25%), level H 21% (quoted 30%). A thin white line across the whole code broke levels L and M." width="1200" height="675">
+    <figcaption>The biggest centre cover that still scanned, against the figure quoted for each level.</figcaption>
+  </figure>
+
+  <p class="lede">QR code damage is the thing everyone worries about when they add a logo or print on a rough surface. Every QR code generator offers four "error correction" levels, and every guide quotes 7%, 15%, 25% and 30%. Many people put a logo in the middle because of those numbers. I wanted to know how far you can really go.</p>
+
+  <p>A QR code stores extra data so it can repair itself. The method is called Reed-Solomon error correction, and the level decides how much extra data is added. The maker of the format, Denso Wave, <a href="https://www.qrcode.com/en/about/error_correction.html">lists the four levels</a> as 7%, 15%, 25% and 30%. The footnote there says this is the share of the "codewords" that can be restored. A codeword is 8 bits of the data area. That is not the same as "you can cover 30% of the picture".</p>
+
+  <h2>How did I test QR code damage?</h2>
+  <ul>
+    <li><b>The code:</b> one web address, 33 characters (<code>https://example.com/menu/table-12</code>), made with Apple's own QR generator at each of the four levels. Level L and M came out as 29 by 29 squares ("modules"), Q and H as 33 by 33, because stronger correction needs more space.</li>
+    <li><b>The rendering:</b> each code was drawn at 8 pixels per module, black on white, with the standard 4-module white border. This is a clean screen image, not a photo.</li>
+    <li><b>The scanners:</b> Apple's Vision framework (the barcode reader apps use on iPhone and Mac) and Core Image's QR detector. A scan counted only if the text it returned matched exactly.</li>
+    <li><b>Damage 1, a white box in the middle</b> (like a logo). I grew it 1% of the code's area at a time until the scan failed.</li>
+    <li><b>Damage 2, random blotches.</b> White or black 3-by-3 patches at random places until 2% to 30% of the area was hit. 60 random patterns for each size and level, 660 scans per level.</li>
+    <li><b>Damage 3, a white stripe</b> across the whole middle of the code, 1 module thick and thicker.</li>
+    <li><b>Damage 4, colour and border:</b> lower contrast, inverted colours, and no white border.</li>
+  </ul>
+  <p>I wrote the test program (about 200 lines of Swift) with an AI assistant's help and ran every measurement myself. The numbers below come straight from its output.</p>
+
+  <h2>How much of a QR code can you cover?</h2>
+  <p>Less than the label says, at every level, and both scanners agreed within one percentage point except at level H (21% for Vision, 19% for Core Image).</p>
+  <table>
+    <thead><tr><th>Level</th><th>Quoted</th><th>Biggest centre cover that scanned</th><th>Share of the quoted figure</th></tr></thead>
+    <tbody>
+      <tr><td>L</td><td>7%</td><td>4%</td><td>57%</td></tr>
+      <tr><td>M</td><td>15%</td><td>9%</td><td>60%</td></tr>
+      <tr><td>Q</td><td>25%</td><td>14%</td><td>56%</td></tr>
+      <tr><td>H</td><td>30%</td><td>21% (19% on Core Image)</td><td>70%</td></tr>
+    </tbody>
+  </table>
+  <figure>
+    <img src="figure.jpg" alt="Four QR codes at levels L, M, Q and H, each with a white box in the middle at the largest size that still scanned" width="1200" height="360" loading="lazy">
+    <figcaption>The four codes at the largest middle cover that still scanned. The box grows with the level.</figcaption>
+  </figure>
+
+  <h2>Why is the real number lower than the label?</h2>
+  <p>This is how Reed-Solomon coding works, and the Wikipedia article on <a href="https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction">Reed-Solomon error correction</a> explains it. A code with a given number of extra codewords can repair that many missing codewords if it knows which ones are missing. If it does not know where the damage is, it can fix only about half as many. A scanner looking at a dirty or covered code does not know which squares are wrong.</p>
+  <p>My numbers fit that pattern: between 56% and 70% of the label. The label figure is the best case, and it does not describe a middle-of-the-code logo. The box also removes the small alignment square that larger codes use to keep the grid straight, and it wipes whole runs of data together. I did not test this explanation on its own, so treat it as the likely reason and not as proven.</p>
+
+  <h2>Does it matter where the damage is?</h2>
+  <p>Yes, a lot. I covered the same share of area with small random patches instead of one box. Because the patches can land on the three big corner squares, even small damage failed often.</p>
+  <table>
+    <thead><tr><th>Area hit by random patches</th><th>L</th><th>M</th><th>Q</th><th>H</th></tr></thead>
+    <tbody>
+      <tr><td>2%</td><td>77%</td><td>80%</td><td>87%</td><td>87%</td></tr>
+      <tr><td>6%</td><td>3%</td><td>33%</td><td>55%</td><td>48%</td></tr>
+      <tr><td>10%</td><td>0%</td><td>12%</td><td>32%</td><td>23%</td></tr>
+      <tr><td>15%</td><td>0%</td><td>0%</td><td>0%</td><td>5%</td></tr>
+    </tbody>
+  </table>
+  <p>The table shows the share of 60 random patterns that still scanned. With only 60 patterns, differences of a few points between neighbouring cells, such as Q against H at 6%, are noise. The trend is clear: scattered damage is far worse than one block, and 15% scattered damage killed almost every code, even at level H.</p>
+
+  <h2>What surprised me?</h2>
+  <ul>
+    <li><b>A thin line is worse than a big box.</b> One white stripe, a single module thick, across the whole middle of the code broke levels L and M. That is about 3% of the area, while the same codes survived a 4% and a 9% box. Level Q survived 2 modules of stripe and level H survived 4.</li>
+    <li><b>Colour was not a problem on a clean screen.</b> At level M, dark squares as light as grey 230 on white still scanned, and so did a code with no white border and an inverted (white on black) code. Many camera apps are stricter than Apple's reader, so do not copy this to print.</li>
+    <li><b>Higher levels cost space.</b> Going from M to Q grew the grid from 29 to 33 modules for this short address. Each square gets smaller at the same print size, which hurts scanning at a distance.</li>
+  </ul>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>Two scanners from the same maker.</b> Both are Apple's. Google's ML Kit, ZXing, and the scanners in other phone cameras are different programs and may do better or worse.</li>
+    <li><b>Clean digital images, not photos.</b> Real scanning adds blur, glare, tilt, curved surfaces and poor light. A damaged code in a photo will fail sooner than my numbers.</li>
+    <li><b>One short address.</b> A longer text uses a bigger grid with more codewords per square, so the percentages can change. I did not test that.</li>
+    <li><b>Whole-percent steps.</b> The centre box grew by 1% at a time, so each figure is accurate to about one point.</li>
+    <li><b>Square white boxes.</b> A real logo is usually round and may be coloured. I did not test shapes.</li>
+  </ul>
+
+  <h2>What should you do with a QR code?</h2>
+  <ul>
+    <li><b>Printing for a clean place</b> (a menu, a poster): level M is fine. Keep the code large and the border white.</li>
+    <li><b>Likely to get dirty or scratched</b> (labels, stickers outdoors): level Q or H, and print it bigger.</li>
+    <li><b>Adding a logo:</b> keep it under about 10% of the area at level H, and test it with several phones. Do not rely on the 30% figure.</li>
+    <li><b>Always:</b> keep the three big corner squares and the white border clear, and scan the final print with at least two different phones.</li>
+  </ul>
+  <p>If you generate codes in a build step, a test like this is also a cheap check. For another test of everyday file choices, see our <a href="/blog/svg-vs-png-test/">SVG vs PNG test</a>.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>How much of a QR code can be damaged and still scan?</h3><p>Less than the label says. In my test, a white box in the middle still scanned when it covered 4% of a level L code, 9% of level M, 14% of level Q and 21% of level H. The quoted figures are 7%, 15%, 25% and 30%.</p><h3>Which QR code error correction level should I use?</h3><p>Level M is the usual default and fine for a clean print. Use Q or H for codes that may get dirty, scratched or carry a logo. Higher levels make the grid bigger for the same text.</p><h3>Can I put a logo in the middle of a QR code?</h3><p>Yes, but keep it small. At level H a box covering 21% of the area still scanned in my test, but random scattered damage failed much earlier, so keep the logo under about 10% and test it on several phones.</p><h3>Why does my QR code not scan when only a small part is damaged?</h3><p>Damage to the three big corner squares, or a thin line across the whole code, can break a scan even when little area is lost. In my test a single-module white stripe broke levels L and M.</p><h3>What do the QR code levels L, M, Q and H mean?</h3><p>They are four amounts of built-in repair data: L about 7%, M 15%, Q 25% and H 30% of the code's data words. Real-world damage tolerance is lower than these figures.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>Denso Wave: <a href="https://www.qrcode.com/en/about/error_correction.html">QR Code error correction</a> (the 7, 15, 25 and 30% figures and the codeword footnote).</li>
+    <li>Wikipedia: <a href="https://en.wikipedia.org/wiki/QR_code">QR code</a> and <a href="https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction">Reed-Solomon error correction</a>.</li>
+    <li>Apple: <a href="https://developer.apple.com/documentation/vision/vndetectbarcodesrequest">VNDetectBarcodesRequest</a> and <a href="https://developer.apple.com/documentation/coreimage/cidetector">CIDetector</a>.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-24.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/svg-vs-png-test/"><b>SVG vs PNG tested on 370 real files: gzipped SVG beat a 2x PNG 94% of the time</b><span>Test · Web performance</span></a><a class="r" href="/blog/csv-vs-parquet-test/"><b>CSV vs Parquet tested: Parquet loaded 14x faster and was 2.7x smaller</b><span>Test · Web performance</span></a><a class="r" href="/blog/json-vs-yaml-test/"><b>JSON vs YAML speed tested: YAML took 20x to 350x longer to parse</b><span>Test · Web performance</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
