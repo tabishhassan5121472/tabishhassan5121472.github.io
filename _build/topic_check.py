@@ -7,19 +7,34 @@ Uses only free public endpoints, and sends only the topic words:
   1. Google autocomplete: do people search this, and which phrasings? (search demand)
   2. Hacker News (Algolia API): how did similar stories do in the last 12 months? (share demand)
   3. dev.to API: how many articles already exist for the tag, and how they did. (competition, reach)
-Prints a 0-10 score per signal, a total, and the best search phrasings to use in the title,
-H2s and FAQ. It is a guide, not a promise: a strong test with a clear chart can still win
+  4. Wikipedia pageviews API: how many people read about the subject each month. (size of the audience)
+Prints a 0-10 score per signal, a total, a REACH tier, and the best search phrasings to use in the
+title, H2s and FAQ.
+
+REACH tier (Tabish, 24 Dec 2026: target articles that can reach 500k to 1M views):
+  A = the subject has a mass audience and similar stories have gone very big. 500k+ views is possible.
+  B = a large audience. 50k to 500k is possible.
+  C = a niche subject. Even a perfect article stays under about 50k. Do not pick these.
+The tier is a ceiling, not a forecast: it says how many people could care, not how many will come.
+Reaching the ceiling still needs the article to rank or to be shared.
+    python3 _build/topic_check.py --rank "topic one" "topic two" ...   prints a table, best reach first It is a guide, not a promise: a strong test with a clear chart can still win
 on a weak topic, and a weak article will lose on a strong one.
 """
-import json, statistics, sys, time, urllib.parse, urllib.request
+import json, statistics, sys, time, urllib.error, urllib.parse, urllib.request
 
-UA = {"User-Agent": "topic-check/1.0"}
+UA = {"User-Agent": "topic-check/1.1 (blog topic research for tabishapps.com)"}
 
 
-def get(url):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return json.loads(r.read().decode("utf-8", "replace"))
+def get(url, tries=4):
+    for n in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.loads(r.read().decode("utf-8", "replace"))
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or n == tries - 1:
+                raise
+            time.sleep(4 * (n + 1))  # rate limited: wait and try again
 
 
 def autocomplete(q):
@@ -72,11 +87,55 @@ def devto_signal(topic, tag=None):
     return min(10, round(med / 10)), tag, med
 
 
+def wiki_signal(topic):
+    """Monthly readers of the closest English Wikipedia article: a free, official proxy for audience size.
+    Tries the full topic, then shorter forms, and reports which article it used."""
+    words = [w for w in topic.split() if w.lower() not in ("vs", "versus", "how", "to", "why", "best", "the", "a", "is", "does", "what")]
+    tries = [" ".join(words)] + [" ".join(words[:n]) for n in (2, 1) if len(words) > n]
+    best = (0, "-")
+    key = [w.lower() for w in words if len(w) > 2]
+    # the four last complete months
+    first = time.gmtime(time.time())
+    end = time.strftime("%Y%m01", first)
+    start = time.strftime("%Y%m01", time.gmtime(time.time() - 135 * 86400))
+    for t in tries:
+        try:
+            hits = get("https://en.wikipedia.org/w/api.php?action=query&list=search&srlimit=3&format=json&srsearch=" + urllib.parse.quote(t))["query"]["search"]
+            # only an article whose title shares a word with the topic counts; a loose match would inflate the number
+            title = next((h["title"] for h in hits if any(k in h["title"].lower().replace("-", "") for k in key)), None)
+            if not title:
+                continue
+            items = get("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%s/monthly/%s/%s"
+                        % (urllib.parse.quote(title.replace(" ", "_"), safe=""), start, end)).get("items", [])
+            months = [i["views"] for i in items if i["timestamp"][:6] != time.strftime("%Y%m", first)]
+            if months:
+                monthly = round(statistics.median(months))  # median, so one spike month does not decide
+                if monthly > best[0]:
+                    best = (monthly, title)
+        except Exception as e:
+            print(f"  (audience lookup failed for '{t}': {str(e)[:60]})")
+        time.sleep(1.2)
+    return best
+
+
+def reach(s_score, hn_top, wiki_monthly):
+    """A/B/C ceiling. Thresholds are rough and deliberately strict for A."""
+    hn_best = hn_top[0][0] if hn_top else 0
+    if wiki_monthly >= 150_000 and (hn_best >= 500 or s_score >= 8):
+        return "A", "500k+ possible"
+    if wiki_monthly >= 30_000 and (hn_best >= 150 or s_score >= 6):
+        return "B", "50k to 500k possible"
+    return "C", "under about 50k: pick another topic"
+
+
 if __name__ == "__main__":
     args = sys.argv[1:] or ["claude code vs cursor"]
     tag = None
     if "--tag" in args:
         i = args.index("--tag"); tag = args[i + 1]; del args[i:i + 2]
+    rank = "--rank" in args
+    args = [a for a in args if a != "--rank"]
+    table = []
     for t in args:
         s_score, phr = search_signal(t)
         h_score, n, big, top = hn_signal(t)
@@ -90,7 +149,12 @@ if __name__ == "__main__":
         print(f"Search demand  {s_score}/10  ({len(phr)} Google phrasings)")
         print(f"Share demand   {h_score}/10  (HN, 12 months: {n} stories, {big} with 100+ points)")
         print(f"Dev.to reach   {d_score}/10  (tag '{used}', median {med} reactions on top posts)")
+        w_monthly, w_title = wiki_signal(t)
+        tier, tier_note = reach(s_score, top, w_monthly)
+        table.append((tier, -w_monthly, -total, t, w_title))
+        print(f"Audience size  {w_monthly:,} readers a month of the Wikipedia article '{w_title}'")
         print(f"TOTAL {total}/10 -> {verdict}")
+        print(f"REACH {tier} -> {tier_note}")
         print("Use these phrasings in the title, H2s and FAQ:")
         for p in phr:
             print("  -", p)
@@ -98,3 +162,7 @@ if __name__ == "__main__":
             print("Best similar HN stories (study their angle):")
             for p, title in top:
                 print(f"  {p:>5}  {title}")
+    if rank:
+        print("\n=== Ranked, best reach first (write only A, or B if no A; never C) ===")
+        for tier, w, tot, t, title in sorted(table):
+            print(f"  {tier}  {-w:>10,} /month  total {-tot:>4}  {t}   [{title}]")
