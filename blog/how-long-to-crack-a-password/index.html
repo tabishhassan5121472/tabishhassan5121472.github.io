@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How long to crack a password: tested on a Mac</title>
+<meta name="description" content="My Mac tried 16 million password guesses a second. See how long 6 digits, 8 letters or 5 random words last on a Mac and on one GPU, and why storage matters.">
+<link rel="canonical" href="https://tabishapps.com/blog/how-long-to-crack-a-password/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="How long to crack a password? My Mac guessed 16 million a second">
+<meta property="og:description" content="My Mac guessed 16 million passwords a second with a fast hash and 42 a second with a slow one. One published GPU result is 10,000 times faster. Length and storage decide.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/how-long-to-crack-a-password/">
+<meta property="og:image" content="https://tabishapps.com/blog/how-long-to-crack-a-password/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/how-long-to-crack-a-password/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/how-long-to-crack-a-password/#article", "headline": "How long to crack a password? My Mac guessed 16 million a second", "description": "My Mac tried 16 million password guesses a second. See how long 6 digits, 8 letters or 5 random words last on a Mac and on one GPU, and why storage matters.", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/how-long-to-crack-a-password/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/how-long-to-crack-a-password/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "How long to crack a password? My Mac guessed 16 million a second", "item": "https://tabishapps.com/blog/how-long-to-crack-a-password/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does it take to crack a password?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the length, the kind of characters and how the site stored the password. In my test a Mac checked about 16 million guesses a second against a fast hash, so a random 8-letter lowercase password took 1.9 hours on average. Against a slow hash it took 78 years."}}, {"@type": "Question", "name": "How long does it take to crack an 8 character password?", "acceptedAnswer": {"@type": "Answer", "text": "A random 8-character password from the whole keyboard takes about 6.7 years on my Mac with a fast hash, and 5.6 hours on one RTX 4090 using a published benchmark. 8 lowercase letters take 1.9 hours on my Mac and under a second on that GPU."}}, {"@type": "Question", "name": "How long does it take to crack a 12 character password?", "acceptedAnswer": {"@type": "Answer", "text": "Twelve random lowercase letters took 97 years on my Mac and 3.4 days on one RTX 4090, both against a fast hash. Twelve random characters from the whole keyboard are far stronger, at hundreds of millions of years on my Mac."}}, {"@type": "Question", "name": "How long does it take to crack a 6 digit PIN or code?", "acceptedAnswer": {"@type": "Answer", "text": "Under a second against a fast hash, since there are only a million possibilities. A slow hash stretched it to 3.3 hours on my Mac. A short PIN is safe only because sites limit attempts."}}, {"@type": "Question", "name": "What makes a password hard to crack?", "acceptedAnswer": {"@type": "Answer", "text": "Length and randomness. Each extra random character multiplies the work, and a password picked at random cannot be guessed from a list. A unique password for each site also matters, because one leak then gives away nothing else."}}, {"@type": "Question", "name": "Are 5 random words better than a complex password?", "acceptedAnswer": {"@type": "Answer", "text": "In these numbers, yes. Five words picked by dice from a 7,776-word list gave 29 thousand years on my Mac against a fast hash, longer than 8 random keyboard characters, and the words are easier to remember."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Test</span><span>25 December 2026</span><span>7 min read</span></div>
+  <h1>How long to crack a password? My Mac guessed 16 million a second</h1>
+  <ul class="summary">
+    <li><b>The test:</b> I measured how many password guesses an Apple M3 Pro Mac can check per second, using a fast hash (MD5), a slow hash (PBKDF2 with 600,000 rounds) and scrypt. Then I worked out how long common password types last.</li>
+    <li><b>The result:</b> with a fast hash the Mac checked about 16 million guesses a second, so a random 8-letter lowercase password fell in 1.9 hours on average. With the slow hash it managed 42 a second, 370,000 times fewer. A published result for one gaming GPU is 10,000 times faster than my Mac.</li>
+    <li><b>The advice:</b> length beats tricks. Use 5 random words or 12 or more random characters, never reuse a password, and prefer sites that offer passkeys or two-step login.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: average time to guess a random password. 8 lowercase letters take 1.9 hours on my Mac with a fast hash, 78 years with a slow hash, and under 1 second on one RTX 4090. 5 random words take 29 thousand years on my Mac with a fast hash and 2.7 years on one RTX 4090." width="1200" height="675">
+    <figcaption>Average time to find a random password, by password type and by how the site stored it.</figcaption>
+  </figure>
+
+  <p class="lede">How long to crack a password? There is no single answer, and the charts that circulate online rarely show where the numbers come from. So I measured one input myself: how fast a real computer can guess. Everything else on this page is arithmetic on that number, and I show the arithmetic.</p>
+
+  <h2>How does password cracking work?</h2>
+  <p>Websites should not store your password. They store a "hash", a scrambled fingerprint of it. When a database leaks, an attacker has the hashes and no passwords. So they guess: they take a possible password, hash it the same way, and compare. If the fingerprints match, the guess was right. This is called an offline attack, and it can run as fast as the attacker's hardware allows.</p>
+  <p>Two things set the time. One is how many guesses are possible (the length and the kind of characters). The other is how many guesses per second the attacker can check, which depends on the hash the site chose. A fast hash such as MD5 was built for speed. A slow hash such as PBKDF2, bcrypt or scrypt is built on purpose to take time. For how the slow ones compare, see our <a href="/blog/argon2-vs-bcrypt-test/">Argon2 vs bcrypt test</a>.</p>
+
+  <h2>How did I measure guesses per second?</h2>
+  <ul>
+    <li><b>The machine:</b> an Apple M3 Pro with 11 cores and 36 GB of memory.</li>
+    <li><b>The program:</b> a small C program using Apple's CommonCrypto library. For each guess it builds an 8-letter candidate, hashes it, and moves on. It runs on 1 core and on all 11, for 2 seconds per run.</li>
+    <li><b>The hashes:</b> MD5 and SHA-256 (fast), and PBKDF2-HMAC-SHA256 with 10,000 and 600,000 rounds (slow). The OWASP password storage guidance gives 600,000 rounds as the minimum for PBKDF2 with SHA-256.</li>
+    <li><b>scrypt:</b> measured separately with Node.js (OpenSSL), with the parameters N=32768, r=8, p=1, over 4 runs of 3 seconds on 11 threads.</li>
+    <li><b>Repeats:</b> 8 runs for each setting. I report the median. The Mac was busy with other work during the test (a load average above 20), so single runs varied a lot: the fastest MD5 run was twice the median. Treat my figures as typical, not as the machine's best.</li>
+  </ul>
+  <p>I wrote the test program with an AI assistant's help and ran every measurement myself. The numbers below come straight from the program's output.</p>
+
+  <h2>How many passwords can a Mac guess per second?</h2>
+  <table>
+    <thead><tr><th>Hash used by the site</th><th>1 core (median)</th><th>11 cores (median)</th><th>11 cores (fastest run)</th></tr></thead>
+    <tbody>
+      <tr><td>MD5</td><td>2.2 million a second</td><td>15.6 million a second</td><td>31.4 million a second</td></tr>
+      <tr><td>SHA-256</td><td>3.4 million a second</td><td>24.4 million a second</td><td>41.7 million a second</td></tr>
+      <tr><td>PBKDF2-SHA256, 10,000 rounds</td><td>274 a second</td><td>2,673 a second</td><td>4,280 a second</td></tr>
+      <tr><td>PBKDF2-SHA256, 600,000 rounds</td><td>5.5 a second</td><td>42 a second</td><td>77 a second</td></tr>
+      <tr><td>scrypt (N=32768, r=8, p=1)</td><td>about 11 a second</td><td>about 46 a second</td><td>61 a second</td></tr>
+    </tbody>
+  </table>
+  <p>The same Mac checked 15.6 million MD5 guesses a second and only 42 PBKDF2 guesses a second. That is 370,000 times fewer, from one setting in the site's code. This one choice matters more than any rule about symbols.</p>
+
+  <h2>How long does it take to crack a password?</h2>
+  <p>Below, I used the 11-core medians: 15.6 million guesses a second for the fast hash and 42 a second for the slow one. Every password is assumed to be picked at random from the set shown. On average an attacker finds it after trying half of all possibilities, so the times are half of the full search. "Random words" means words picked by dice from a list of 7,776 words (the EFF's diceware list), not a phrase you made up.</p>
+  <table>
+    <thead><tr><th>Password type</th><th>Possible passwords</th><th>My Mac, fast hash (MD5)</th><th>My Mac, slow hash (PBKDF2)</th><th>One RTX 4090, fast hash</th></tr></thead>
+    <tbody>
+      <tr><td>4-digit PIN</td><td>1.00e+04</td><td>under 1 second</td><td>2.0 minutes</td><td>under 1 second</td></tr><tr><td>6 digits</td><td>1.00e+06</td><td>under 1 second</td><td>3.3 hours</td><td>under 1 second</td></tr><tr><td>8 digits</td><td>1.00e+08</td><td>3.2 seconds</td><td>14 days</td><td>under 1 second</td></tr><tr><td>8 lowercase letters</td><td>2.09e+11</td><td>1.9 hours</td><td>78 years</td><td>under 1 second</td></tr><tr><td>8 letters and digits (upper, lower, 0-9)</td><td>2.18e+14</td><td>81 days</td><td>82 thousand years</td><td>11 minutes</td></tr><tr><td>8 of any keyboard character</td><td>6.63e+15</td><td>6.7 years</td><td>2.5 million years</td><td>5.6 hours</td></tr><tr><td>10 lowercase letters</td><td>1.41e+14</td><td>52 days</td><td>53 thousand years</td><td>7.2 minutes</td></tr><tr><td>12 lowercase letters</td><td>9.54e+16</td><td>97 years</td><td>36 million years</td><td>3.4 days</td></tr><tr><td>12 of any keyboard character</td><td>5.40e+23</td><td>548 million years</td><td>203 trillion years</td><td>52 thousand years</td></tr><tr><td>4 random words (7,776-word list)</td><td>3.66e+15</td><td>3.7 years</td><td>1.4 million years</td><td>3.1 hours</td></tr><tr><td>5 random words</td><td>2.84e+19</td><td>29 thousand years</td><td>11 billion years</td><td>2.7 years</td></tr><tr><td>6 random words</td><td>2.21e+23</td><td>224 million years</td><td>83 trillion years</td><td>21 thousand years</td></tr>
+    </tbody>
+  </table>
+  <p>The last column does not come from my test. It uses a published hashcat benchmark of an NVIDIA RTX 4090 at 164.1 billion MD5 guesses per second (see the sources). That is about 10,500 times my Mac. A hash that is fast on a Mac is fast on a GPU too, and gaming graphics cards are built for this kind of arithmetic.</p>
+
+  <h2>What surprised me?</h2>
+  <ul>
+    <li><b>Length beats symbols.</b> Twelve random lowercase letters (97 years on my Mac with a fast hash) outlast eight random characters from the whole keyboard (6.7 years), even though each lowercase letter is one of only 26 choices. Every added character multiplies the search by the size of the character set.</li>
+    <li><b>The site's hash matters more than the password.</b> An 8-letter lowercase password lasted 1.9 hours against a fast hash and 78 years against the slow one, on the same Mac. You cannot see which hash a site uses, which is one reason to use a unique password for each site.</li>
+    <li><b>A fast GPU removes most of the safety margin of an 8-character password.</b> Eight random characters from the whole keyboard last 5.6 hours on average against the published RTX 4090 result, when the site stored them with a fast hash.</li>
+    <li><b>Random words are strong.</b> Five random words (29 thousand years on my Mac, 2.7 years on one RTX 4090 with a fast hash) beat 12 random characters on my Mac and are much easier to type.</li>
+  </ul>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>People do not pick random passwords.</b> Attackers try common passwords, names, dates and patterns first, so a password such as "Summer2026!" can fall in seconds even though it has 11 characters. The times above are for random passwords only. I did not test wordlists.</li>
+    <li><b>One Mac, not a cracking rig.</b> My numbers come from a busy laptop CPU. A real attacker may use many GPUs, and one published result on one card is faster than anything I measured by four orders of magnitude.</li>
+    <li><b>GPU figures are from a different source.</b> The benchmark was run by another person in October 2022 with hashcat 6.2.6 and optimised kernels. I did not run it. Slow hashes shrink on GPUs too: the same benchmark reports 184 thousand bcrypt guesses a second.</li>
+    <li><b>Hash settings differ.</b> My scrypt, PBKDF2 and the settings of any real site can differ, and real sites often add a secret or extra checks.</li>
+    <li><b>This is not about logging in.</b> A site that limits login attempts lets an attacker try a handful of guesses an hour, not millions a second. The speeds here apply after a database has leaked.</li>
+  </ul>
+
+  <h2>What should you do?</h2>
+  <ul>
+    <li><b>Use a password manager and a unique password per site.</b> Then one leak cannot open your other accounts.</li>
+    <li><b>Go long.</b> For a password you must remember, use 5 or 6 random words. For everything else, let the manager make 16 or more random characters.</li>
+    <li><b>Do not rely on symbol rules.</b> "P@ssw0rd" has all the symbols, and it is among the first guesses any attacker tries.</li>
+    <li><b>Turn on two-step login, or better, a passkey.</b> A passkey has no password to guess. Our <a href="/blog/preventing-cyber-attacks-with-passkeys/">passkeys guide</a> shows what they stop.</li>
+    <li><b>If you build a site:</b> hash passwords with Argon2id, bcrypt, scrypt or PBKDF2 at the current OWASP settings. Never use MD5 or plain SHA-256. Our <a href="/blog/md5-vs-sha256-test/">MD5 vs SHA256 test</a> shows why speed is the problem here.</li>
+  </ul>
+
+  <h2>FAQ</h2><section class="faq"><h3>How long does it take to crack a password?</h3><p>It depends on the length, the kind of characters and how the site stored the password. In my test a Mac checked about 16 million guesses a second against a fast hash, so a random 8-letter lowercase password took 1.9 hours on average. Against a slow hash it took 78 years.</p><h3>How long does it take to crack an 8 character password?</h3><p>A random 8-character password from the whole keyboard takes about 6.7 years on my Mac with a fast hash, and 5.6 hours on one RTX 4090 using a published benchmark. 8 lowercase letters take 1.9 hours on my Mac and under a second on that GPU.</p><h3>How long does it take to crack a 12 character password?</h3><p>Twelve random lowercase letters took 97 years on my Mac and 3.4 days on one RTX 4090, both against a fast hash. Twelve random characters from the whole keyboard are far stronger, at hundreds of millions of years on my Mac.</p><h3>How long does it take to crack a 6 digit PIN or code?</h3><p>Under a second against a fast hash, since there are only a million possibilities. A slow hash stretched it to 3.3 hours on my Mac. A short PIN is safe only because sites limit attempts.</p><h3>What makes a password hard to crack?</h3><p>Length and randomness. Each extra random character multiplies the work, and a password picked at random cannot be guessed from a list. A unique password for each site also matters, because one leak then gives away nothing else.</p><h3>Are 5 random words better than a complex password?</h3><p>In these numbers, yes. Five words picked by dice from a 7,776-word list gave 29 thousand years on my Mac against a fast hash, longer than 8 random keyboard characters, and the words are easier to remember.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>Chick3nman: <a href="https://gist.github.com/Chick3nman/32e662a5bb63bc4f51b847bb422222fd">hashcat 6.2.6 benchmark on an RTX 4090</a>, October 2022 (MD5 164.1 GH/s, SHA-256 21.98 GH/s, bcrypt 184.0 kH/s).</li>
+    <li>OWASP: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">Password Storage Cheat Sheet</a> (hash choices and the 600,000-round PBKDF2 minimum).</li>
+    <li>EFF: <a href="https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases">Dice-generated passphrases and the 7,776-word list</a>.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-25.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/qr-code-damage-test/"><b>QR code damage test: scans worked at 4-21% covered, not the 7-30% on the label</b><span>Test · Web performance</span></a><a class="r" href="/blog/svg-vs-png-test/"><b>SVG vs PNG tested on 370 real files: gzipped SVG beat a 2x PNG 94% of the time</b><span>Test · Web performance</span></a><a class="r" href="/blog/csv-vs-parquet-test/"><b>CSV vs Parquet tested: Parquet loaded 14x faster and was 2.7x smaller</b><span>Test · Web performance</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
