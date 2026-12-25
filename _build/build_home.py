@@ -226,9 +226,9 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offs
 """
 
 SERVICES = [
-    ("iOS apps", "Native SwiftUI apps with subscriptions, widgets and offline storage, submitted to the App Store for you.", "from $1,000", "/services/ios-app-development/"),
-    ("Web apps", "Products with sign-in, billing, dashboards and an API, deployed and monitored. Next.js, React, Node.js, PostgreSQL.", "from $1,000", "/services/web-app-development/"),
+    ("Web apps and SaaS", "Front end and back end: products with sign-in, billing, dashboards and an API, deployed and monitored. React, Next.js, TypeScript, Node.js, NestJS, MongoDB, PostgreSQL.", "from $1,000", "/services/web-app-development/"),
     ("Business systems", "ERP, point of sale, HR, stock and billing, with roles, approvals and an audit log.", "from $1,000", "/services/custom-business-software/"),
+    ("iOS apps", "Native SwiftUI apps with subscriptions, widgets and offline storage, submitted to the App Store for you.", "from $1,000", "/services/ios-app-development/"),
     ("Websites", "Marketing sites for real businesses, built new or from one of my templates.", "templates from $29.99", "/websites/"),
     ("AI features", "Assistants, document reading and search inside a product you already have.", "from $1,000", "/services/ai-integration/"),
     ("White-label for agencies", "I build under your brand and to your process. The client stays yours.", "per project", "/services/white-label-development/"),
@@ -324,8 +324,8 @@ PAGE = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tabish Hassan: iOS apps and business software</title>
-<meta name="description" content="Independent developer in Pakistan: {N_APPS} iOS apps, {N_SYS} business systems, client systems in production and website templates. Open to new projects.">
+<title>Tabish Hassan: web apps, business systems and iOS apps</title>
+<meta name="description" content="Full-stack developer in Pakistan: React, Next.js, Node.js and NestJS web apps, {N_SYS} business systems, {N_APPS} iOS apps and client systems in production.">
 <meta name="theme-color" content="#f5f4ef">
 {LIVE_HEAD if LIVE else '<meta name="robots" content="noindex">'}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -345,9 +345,9 @@ PAGE = f'''<!doctype html>
 <section class="hero"><div class="w">
   <div class="g">
     <div>
-      <p class="m">Software developer · Rawalpindi, Pakistan</p>
-      <h1>I build iOS apps and the software small businesses run on.</h1>
-      <p class="sub">{N_APPS} apps on the App Store, {N_SYS} business systems ({N_DEMO if DEMO_DOWN else "all"} with a live demo), and 3 client systems in production. I do the whole job myself, from the written spec to launch.</p>
+      <p class="m">Full-stack developer · Rawalpindi, Pakistan</p>
+      <h1>I build web apps, business systems and iOS apps.</h1>
+      <p class="sub">Front end and back end in React, Next.js, Node.js and NestJS, with 4+ years of production React and TypeScript. 3 client systems in production, {N_SYS} business systems ({N_DEMO if DEMO_DOWN else "all"} with a live demo), and {N_APPS} apps on the App Store.</p>
       <div class="cta"><a class="go" href="{MAIL}">Start a project</a><a class="see" href="#work">See the work</a></div>
       <p class="where m"><span>Open to new projects</span><span>UTC+5</span><span>My time now: <b id="clock">--:--</b></span></p>
     </div>
