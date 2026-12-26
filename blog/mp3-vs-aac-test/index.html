@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MP3 vs AAC: what 128 and 320 kbps cut off, tested</title>
+<meta name="description" content="MP3 vs AAC tested on a Mac: the highest pitch each keeps at 96 to 320 kbps, MB per hour, and what 10 re-saves do. 128 kbps cuts at 16.7 kHz in MP3.">
+<link rel="canonical" href="https://tabishapps.com/blog/mp3-vs-aac-test/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="MP3 vs AAC: 128 kbps cuts everything above 16.7 kHz, Apple AAC keeps 18.3">
+<meta property="og:description" content="MP3 at 128 kbps keeps nothing above 16.7 kHz and 320 kbps reaches 20.2 kHz. Apple AAC at 128 kbps reaches 18.3 kHz. A 320 kbps file is 2.5 times the size of a 128 kbps one.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/mp3-vs-aac-test/">
+<meta property="og:image" content="https://tabishapps.com/blog/mp3-vs-aac-test/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/mp3-vs-aac-test/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/mp3-vs-aac-test/#article", "headline": "MP3 vs AAC: 128 kbps cuts everything above 16.7 kHz, Apple AAC keeps 18.3", "description": "MP3 vs AAC tested on a Mac: the highest pitch each keeps at 96 to 320 kbps, MB per hour, and what 10 re-saves do. 128 kbps cuts at 16.7 kHz in MP3.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/mp3-vs-aac-test/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/mp3-vs-aac-test/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "MP3 vs AAC: 128 kbps cuts everything above 16.7 kHz, Apple AAC keeps 18.3", "item": "https://tabishapps.com/blog/mp3-vs-aac-test/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between MP3 and AAC?", "acceptedAnswer": {"@type": "Answer", "text": "Both are lossy formats that shrink audio by discarding sound you are less likely to notice. AAC is the newer one. In my test Apple's AAC kept pitches up to 18.3 kHz at 128 kbps, and MP3 only up to 16.7 kHz."}}, {"@type": "Question", "name": "Is AAC better than MP3?", "acceptedAnswer": {"@type": "Answer", "text": "At the same size, usually on the high pitches, but not on every measure and not for every encoder. FFmpeg's own AAC encoder was 1 kHz behind Apple's, and on a spoken sentence MP3 matched the original wave more closely. Without a listening test, call it close."}}, {"@type": "Question", "name": "Is 320 kbps better than 128 kbps?", "acceptedAnswer": {"@type": "Answer", "text": "It keeps more of the top pitches: MP3 reached 20.2 kHz at 320 kbps against 16.7 kHz at 128 kbps. It also takes 2.5 times the space, 144 MB an hour against 58 MB. Many people cannot hear the difference on ordinary headphones."}}, {"@type": "Question", "name": "What bitrate is best for MP3?", "acceptedAnswer": {"@type": "Answer", "text": "192 kbps (or LAME's V2 setting) is a common balance. It kept up to 18.8 kHz in my test at 87 MB an hour. Go to 256 or 320 kbps only if you want extra margin and have the space."}}, {"@type": "Question", "name": "Does converting MP3 to AAC improve quality?", "acceptedAnswer": {"@type": "Answer", "text": "No. The MP3 already lost its detail, and a new lossy file can only lose more. In my re-saving test, 10 passes cut the waveform match from 41 dB to 30 dB for MP3."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Test</span><span>26 December 2026</span><span>7 min read</span></div>
+  <h1>MP3 vs AAC: 128 kbps cuts everything above 16.7 kHz, Apple AAC keeps 18.3</h1>
+  <ul class="summary">
+    <li><b>The test:</b> I encoded the same test sounds as MP3 (LAME), AAC (Apple's encoder), Opus and Vorbis at several bitrates, then measured the highest pitch each file still contains, the size per hour, and what happens when you re-save a file again and again.</li>
+    <li><b>The result:</b> on white noise, MP3 at 128 kbps kept nothing above 16.7 kHz and MP3 at 320 kbps reached 20.2 kHz. Apple's AAC at 128 kbps reached 18.3 kHz, so it keeps more at the same file size. A 320 kbps file is 2.5 times the size of a 128 kbps file (144 MB an hour against 58 MB).</li>
+    <li><b>The advice:</b> for music you play on phones and earbuds, AAC at 128 to 192 kbps or MP3 at 192 kbps is a fair deal. Keep a lossless original, and never re-save a lossy file as another lossy file.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: highest frequency kept by MP3 and Apple AAC. At 128 kbps MP3 keeps 16.7 kHz and AAC 18.3 kHz. At 192 kbps MP3 keeps 18.8 kHz and AAC 19.7 kHz. At 256 kbps MP3 keeps 19.5 kHz and AAC 21.5 kHz or more." width="1200" height="675">
+    <figcaption>Highest frequency each file kept, found with white noise, by format and bitrate.</figcaption>
+  </figure>
+
+  <p class="lede">MP3 vs AAC is one of the oldest questions in digital music, and the answers online are mostly opinions. Bitrate numbers sound exact, but 128 kbps does not mean the same thing in every encoder. So I measured what each setting really does to a sound, and what it costs in disk space.</p>
+
+  <h2>What is the difference between MP3 and AAC?</h2>
+  <p>Both are lossy formats. They make a file small by throwing away sound that most people are unlikely to notice, such as very high pitches and quiet sounds hidden by loud ones. AAC came later and was designed as the successor to MP3. On paper it should sound better at the same bitrate. The bitrate (kbps, kilobits per second) is the data budget: 128 kbps is about 58 MB per hour of audio, whatever the format.</p>
+  <p>A lossy file cannot get the lost sound back. That is why the choice of bitrate and encoder matters, and why a lossless original is worth keeping. Our <a href="/blog/png-vs-jpg-vs-webp-vs-avif-test/">image format test</a> shows the same trade-off with pictures.</p>
+
+  <h2>How did I test MP3 vs AAC?</h2>
+  <ul>
+    <li><b>The machine:</b> an Apple M3 Pro Mac running macOS 27.0, with FFmpeg 9.0.</li>
+    <li><b>The encoders:</b> LAME for MP3, Apple's AudioToolbox AAC encoder (called <code>aac_at</code> in FFmpeg), FFmpeg's own AAC encoder, libopus for Opus and libvorbis for Vorbis. Constant bitrates of 96, 128, 192, 256 and 320 kbps for MP3, and 96, 128, 192 and 256 for AAC.</li>
+    <li><b>The test sounds:</b> 30 seconds of white noise, a synthetic music-like mix (chords, a bass drum and noise bursts like hi-hats) and a spoken sentence made by macOS's voice "Samantha". I made all three myself so the source was lossless. I did not use real songs, because I cannot publish them and most files on this Mac are already compressed.</li>
+    <li><b>Cutoff:</b> white noise has the same energy at every pitch, so it shows exactly where an encoder stops. I decoded each file and measured its spectrum. The cutoff is the highest pitch whose level is within 20 dB of the average level between 1 and 10 kHz, checked in steps of 100 Hz. My scan stops at 21.5 kHz.</li>
+    <li><b>Waveform match:</b> for the spoken sentence I compared each decoded file with the original and computed the signal-to-distortion ratio (SDR) in decibels. Higher means the wave is closer to the original.</li>
+    <li><b>Re-saving:</b> I encoded the sentence at 128 kbps, then encoded that result again, up to 10 times in a row.</li>
+  </ul>
+  <p>I wrote the test scripts with an AI assistant's help and ran every encode and measurement myself. The numbers come straight from the scripts' output. I did not run a listening test.</p>
+
+  <h2>What does 128 kbps vs 320 kbps cut off?</h2>
+  <p>Here is the highest pitch (in kHz) each file kept on white noise, with its real bitrate and size per hour. People with good hearing can hear up to about 20 kHz when young, and the upper limit usually falls with age (see the Wikipedia article on hearing range).</p>
+  <table>
+    <thead><tr><th>Setting</th><th>Highest pitch kept (kHz)</th><th>Size per hour</th></tr></thead>
+    <tbody>
+      <tr><td>MP3 96 kbps</td><td>15.4</td><td>43 MB</td></tr>
+      <tr><td>MP3 128 kbps</td><td>16.7</td><td>58 MB</td></tr>
+      <tr><td>MP3 192 kbps</td><td>18.8</td><td>87 MB</td></tr>
+      <tr><td>MP3 256 kbps</td><td>19.5</td><td>116 MB</td></tr>
+      <tr><td>MP3 320 kbps</td><td>20.2</td><td>144 MB</td></tr>
+      <tr><td>AAC (Apple) 96 kbps</td><td>15.7</td><td>44 MB</td></tr>
+      <tr><td>AAC (Apple) 128 kbps</td><td>18.3</td><td>58 MB</td></tr>
+      <tr><td>AAC (Apple) 192 kbps</td><td>19.7</td><td>87 MB</td></tr>
+      <tr><td>AAC (Apple) 256 kbps</td><td>21.5 or more (scan limit)</td><td>116 MB</td></tr>
+      <tr><td>AAC (FFmpeg's own encoder) 128 kbps</td><td>17.3</td><td>58 MB</td></tr>
+      <tr><td>Opus, asked for 96 kbps</td><td>20.1 (file averaged 64 kbps on noise)</td><td>29 MB</td></tr>
+      <tr><td>Vorbis, asked for 128 kbps</td><td>19.1 (file averaged 86 kbps on noise)</td><td>39 MB</td></tr>
+    </tbody>
+  </table>
+  <p>Opus and Vorbis use variable bitrates, so on this easy noise they came in far below the number I asked for. Do not compare their size column with the constant-bitrate rows.</p>
+
+  <h2>Is AAC better than MP3?</h2>
+  <p>On the cutoff measure, yes, at 128 and 192 kbps: Apple's AAC kept 1.6 kHz more than MP3 at 128 kbps and 0.9 kHz more at 192. At 96 kbps the two were almost level. The advantage is not a law of nature, though. FFmpeg's own AAC encoder at 128 kbps cut at 17.3 kHz, a full kilohertz below Apple's encoder at the same size. "AAC" is a format, and quality depends on the encoder that writes it.</p>
+  <p>On the waveform measure the picture flips. For the spoken sentence, MP3 matched the original wave better than Apple AAC at every bitrate I tried:</p>
+  <table>
+    <thead><tr><th>Bitrate</th><th>MP3 (SDR, dB)</th><th>Apple AAC (SDR, dB)</th></tr></thead>
+    <tbody>
+      <tr><td>96 kbps</td><td>32.1</td><td>31.7</td></tr>
+      <tr><td>128 kbps</td><td>41.0</td><td>37.2</td></tr>
+      <tr><td>192 kbps</td><td>53.2</td><td>48.0</td></tr>
+      <tr><td>256 kbps</td><td>61.9</td><td>58.8</td></tr>
+    </tbody>
+  </table>
+  <p>A higher SDR does not mean it sounds better. Codecs are built to discard what you cannot hear, not to copy the wave. AAC may drop or replace some detail on purpose. What the table does show is that the two formats do not lose the same things: MP3 keeps the wave closer, AAC keeps more of the top pitches.</p>
+
+  <h2>What happens if you re-save a file again and again?</h2>
+  <p>I took the spoken sentence and encoded it at 128 kbps, then encoded the result again, up to 10 times. The table shows how far the wave drifted from the original.</p>
+  <table>
+    <thead><tr><th>Times encoded</th><th>MP3 128 kbps (SDR, dB)</th><th>Apple AAC 128 kbps (SDR, dB)</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>41.0</td><td>37.2</td></tr>
+      <tr><td>3</td><td>36.3</td><td>35.7</td></tr>
+      <tr><td>10</td><td>30.0</td><td>33.6</td></tr>
+    </tbody>
+  </table>
+  <p>MP3 started ahead and finished behind. MP3 also got quieter: after 10 passes the average volume dropped from -19.5 dB to -23.9 dB, a loss of 4.4 dB. Apple AAC stayed at -19.5 dB. I saw this in my chain of FFmpeg and LAME; I did not look into the cause, so treat it as an observation, not a rule about all MP3 tools.</p>
+
+  <h2>How much space do 128 kbps and 320 kbps files use?</h2>
+  <p>A constant bitrate is simple arithmetic, and the measured files matched it within 1 percent. A four-minute song is about 3.8 MB at 128 kbps, 5.8 MB at 192 kbps and 9.6 MB at 320 kbps. A phone with 128 GB free holds roughly 2,200 hours at 128 kbps, or 890 hours at 320 kbps. Variable-bitrate settings can do better: LAME's V2 setting averaged 110 kbps on the spoken sentence and 143 kbps for V0.</p>
+
+  <h2>What surprised me?</h2>
+  <ul>
+    <li><b>128 kbps is not one quality.</b> The same 128 kbps gave a 16.7 kHz cutoff in MP3, 17.3 kHz in FFmpeg's AAC and 18.3 kHz in Apple's AAC. The encoder matters as much as the format.</li>
+    <li><b>Doubling the bitrate is not doubling the benefit.</b> MP3 went from 16.7 to 18.8 kHz when I went from 128 to 192 kbps, but only from 19.5 to 20.2 kHz between 256 and 320 kbps. The last 64 kbps buy 0.7 kHz that few adults can hear.</li>
+    <li><b>Re-saving costs you.</b> Ten passes at 128 kbps cut MP3's waveform match by 11 dB on the sentence and made it quieter. Download once, and keep the original.</li>
+  </ul>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>It is not a listening test.</b> I measured pitch limits and wave match. Whether you can hear a difference depends on the music, your ears and your headphones. Real songs have little energy above 16 kHz, so the cutoff on white noise is the worst case, not what you will lose on a typical track.</li>
+    <li><b>Synthetic sources.</b> The noise, the music-like mix and the computer voice are not real recordings. I left the music-like mix out of the tables because its noise bursts cannot be matched wave by wave, so its SDR jumped around without meaning.</li>
+    <li><b>One machine and one version of each tool.</b> Other LAME or AAC versions, and encoders such as Fraunhofer's, can give different cutoffs. Apple's encoder is the one in Apple Music and iPhones, but I tested it through FFmpeg.</li>
+    <li><b>Constant bitrate only.</b> Most people now use variable bitrate or streaming services with their own settings, which I did not test.</li>
+  </ul>
+
+  <h2>What should you do?</h2>
+  <ul>
+    <li><b>Keep the original lossless file</b> (WAV, FLAC or Apple Lossless) and make lossy copies from it, once.</li>
+    <li><b>For a phone or earbuds,</b> AAC at 128 to 192 kbps is a good size for quality. If you need MP3 for an old player, use 192 kbps or the V2 setting.</li>
+    <li><b>Do not convert MP3 to AAC, or the other way.</b> You lose quality and gain no size benefit. Convert only from the original.</li>
+    <li><b>If you build a site or app with audio,</b> check what your encoder does at your bitrate, as I did here. The tools are free, and the same care applies to <a href="/blog/brotli-vs-gzip-test/">compressing text for the web</a>.</li>
+  </ul>
+
+  <h2>FAQ</h2><section class="faq"><h3>What is the difference between MP3 and AAC?</h3><p>Both are lossy formats that shrink audio by discarding sound you are less likely to notice. AAC is the newer one. In my test Apple's AAC kept pitches up to 18.3 kHz at 128 kbps, and MP3 only up to 16.7 kHz.</p><h3>Is AAC better than MP3?</h3><p>At the same size, usually on the high pitches, but not on every measure and not for every encoder. FFmpeg's own AAC encoder was 1 kHz behind Apple's, and on a spoken sentence MP3 matched the original wave more closely. Without a listening test, call it close.</p><h3>Is 320 kbps better than 128 kbps?</h3><p>It keeps more of the top pitches: MP3 reached 20.2 kHz at 320 kbps against 16.7 kHz at 128 kbps. It also takes 2.5 times the space, 144 MB an hour against 58 MB. Many people cannot hear the difference on ordinary headphones.</p><h3>What bitrate is best for MP3?</h3><p>192 kbps (or LAME's V2 setting) is a common balance. It kept up to 18.8 kHz in my test at 87 MB an hour. Go to 256 or 320 kbps only if you want extra margin and have the space.</p><h3>Does converting MP3 to AAC improve quality?</h3><p>No. The MP3 already lost its detail, and a new lossy file can only lose more. In my re-saving test, 10 passes cut the waveform match from 41 dB to 30 dB for MP3.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>FFmpeg wiki: <a href="https://trac.ffmpeg.org/wiki/Encode/MP3">Encode/MP3</a> (LAME settings, constant and variable bitrate) and <a href="https://trac.ffmpeg.org/wiki/Encode/AAC">Encode/AAC</a> (the different AAC encoders).</li>
+    <li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Advanced_Audio_Coding">Advanced Audio Coding</a>, <a href="https://en.wikipedia.org/wiki/MP3">MP3</a> and <a href="https://en.wikipedia.org/wiki/Hearing_range">Hearing range</a>.</li>
+    <li>Test scripts and raw results: <code>run.py</code>, <code>analyze.mjs</code> and <code>results.json</code>, run on 26 Dec 2026.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-26.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/how-long-to-crack-a-password/"><b>How long to crack a password? My Mac guessed 16 million a second</b><span>Test · Web performance</span></a><a class="r" href="/blog/qr-code-damage-test/"><b>QR code damage test: scans worked at 4-21% covered, not the 7-30% on the label</b><span>Test · Web performance</span></a><a class="r" href="/blog/svg-vs-png-test/"><b>SVG vs PNG tested on 370 real files: gzipped SVG beat a 2x PNG 94% of the time</b><span>Test · Web performance</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
