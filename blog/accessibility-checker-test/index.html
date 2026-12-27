@@ -63,6 +63,7 @@
     <li><b>The other checks:</b> a script pressed Tab through every page and recorded each stop. It then walked through the booking: it sent the form with answers missing, opened the confirmation window, pressed Escape and pressed Tab again. It left the results page alone until the page signed out. It also loaded each page at 320 pixels wide. These are the steps a person does with a keyboard. I scripted them so the output is saved.</li>
   </ul>
   <p>I built the pages and the test scripts with an AI assistant's help. Every number here comes from the saved output of the scan and the scripts.</p>
+  <p>All 13 problems are written up one by one, with screenshots, in the <a href="/services/healthcare-accessibility/sample-report/">full sample report</a>, so you can check every claim in this article.</p>
 
   <h2>What did the accessibility checker find?</h2>
   <p>Three things, and each report was correct:</p>
@@ -150,6 +151,8 @@
   </ul>
   <p>Forms and loading behavior are where most of this hides, and they also affect speed. Our <a href="/blog/lazy-loading-images-test/">lazy loading test</a> and <a href="/blog/http-cache-control-test/">Cache-Control test</a> measure that side of the same pages.</p>
 
+  <p><b>A note on why I ran this.</b> I do this kind of testing as paid work, and the sample portal was built for that. If you want the same checks on your own product, the details are on my <a href="/services/healthcare-accessibility/">accessibility audit page for healthcare software</a>.</p>
+
   <h2>FAQ</h2><section class="faq"><h3>What is the best free accessibility checker?</h3><p>axe-core, WAVE and Lighthouse are free and widely used, and Lighthouse runs axe-core rules inside Chrome. I only tested axe-core here, so I cannot rank them. Whichever you pick, add a keyboard pass, because all of them read the code and none of them uses the page.</p><h3>Can an accessibility checker make a website meet WCAG?</h3><p>No. A checker can show some failures. It cannot show that a page has none. In this test the scan passed 104 rule checks on pages where a keyboard user could not book a visit.</p><h3>How many problems does an automated accessibility checker find?</h3><p>It depends on how you count and on the page. Here it was 3 of 13 planted problems. The UK government's audit found 40% for the best tool on its test page. Deque reports 57% when counting total issue volume.</p><h3>Is a WCAG checker Chrome extension enough?</h3><p>It is a good first step and not enough alone. An extension scans the page you are looking at in its current state. Errors, pop-up windows and timeouts only appear when someone uses the page, so check those by hand.</p><h3>How do I check a website for accessibility by hand?</h3><p>Start with the keyboard. Do your main task with Tab, Enter, Space and Escape only. Then send forms with mistakes, zoom to 400%, and check that nothing is shown by color alone. After that, try a screen reader.</p></section>
 
   <h2>Sources</h2>
@@ -157,7 +160,7 @@
     <li>Deque: <a href="https://github.com/dequelabs/axe-core">axe-core on GitHub</a> and <a href="https://www.deque.com/blog/automated-testing-study-identifies-57-percent-of-digital-accessibility-issues/">the 2021 study that reports 57%</a>.</li>
     <li>UK Government Digital Service: <a href="https://alphagov.github.io/accessibility-tool-audit/">accessibility tool audit</a> (142 barriers, 13 tools, last updated April 2018).</li>
     <li>W3C: <a href="https://www.w3.org/WAI/test-evaluate/tools/selecting/">Selecting Web Accessibility Evaluation Tools</a> and <a href="https://www.w3.org/TR/WCAG21/">WCAG 2.1</a>.</li>
-    <li>Raw output of this test: the axe-core results and the keyboard and journey checks for each page, saved as JSON on 26 Dec 2026.</li>
+    <li>This test: the <a href="/services/healthcare-accessibility/sample-report/">sample report</a> with all 13 problems and screenshots. The raw output (the axe-core results and the keyboard and journey checks for each page) was saved as JSON on 26 Dec 2026.</li>
   </ul>
   <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-27.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/mp3-vs-aac-test/"><b>MP3 vs AAC: 128 kbps cuts everything above 16.7 kHz, Apple AAC keeps 18.3</b><span>Test · Web performance</span></a><a class="r" href="/blog/how-long-to-crack-a-password/"><b>How long to crack a password? My Mac guessed 16 million a second</b><span>Test · Web performance</span></a><a class="r" href="/blog/qr-code-damage-test/"><b>QR code damage test: scans worked at 4-21% covered, not the 7-30% on the label</b><span>Test · Web performance</span></a></section><!--/seo:foot-->
 </div></main>
