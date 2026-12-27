@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrome memory usage: what 12 websites cost in RAM</title>
+<meta name="description" content="Chrome memory usage tested on a Mac: CNN took 970 MB, Hacker News 30 MB, a plain tab 19 MB. Adding up process sizes (RSS) overcounts 3 to 5 times.">
+<link rel="canonical" href="https://tabishapps.com/blog/chrome-memory-usage-test/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="Chrome memory usage: one CNN page took 970 MB, Hacker News took 30 MB">
+<meta property="og:description" content="An empty Chrome used 185 MB. One CNN page added 970 MB on average, Hacker News 30 MB. Forty plain tabs added 741 MB. Summing process sizes overcounted 2.8 to 5.1 times.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/chrome-memory-usage-test/">
+<meta property="og:image" content="https://tabishapps.com/blog/chrome-memory-usage-test/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/chrome-memory-usage-test/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/chrome-memory-usage-test/#article", "headline": "Chrome memory usage: one CNN page took 970 MB, Hacker News took 30 MB", "description": "Chrome memory usage tested on a Mac: CNN took 970 MB, Hacker News 30 MB, a plain tab 19 MB. Adding up process sizes (RSS) overcounts 3 to 5 times.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/chrome-memory-usage-test/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/chrome-memory-usage-test/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Chrome memory usage: one CNN page took 970 MB, Hacker News took 30 MB", "item": "https://tabishapps.com/blog/chrome-memory-usage-test/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much memory does Chrome use?", "acceptedAnswer": {"@type": "Answer", "text": "On my Mac an empty Chrome used about 185 MB, one plain tab added about 19 MB, and a heavy news page added 720 to 1,210 MB. Twelve popular sites together used about 3.2 GB."}}, {"@type": "Question", "name": "How much RAM does each Chrome tab use?", "acceptedAnswer": {"@type": "Answer", "text": "From about 10 MB for a blank tab and 30 MB for a simple page such as Hacker News to around 1 GB for the heaviest news front pages I tried (CNN, Yahoo, The New York Times). The average plain tab in my 40-tab test was 19 MB."}}, {"@type": "Question", "name": "Why does Chrome use so much memory?", "acceptedAnswer": {"@type": "Answer", "text": "Chrome runs each site in its own process for speed and security, and heavy pages bring many frames, scripts and adverts. In my test, CNN used 20 to 32 page processes and Hacker News used 4."}}, {"@type": "Question", "name": "How do I check Chrome memory usage per tab?", "acceptedAnswer": {"@type": "Answer", "text": "Use Chrome's Task Manager and sort by memory footprint. Be careful with tools that add up per-process sizes: in my test that made 12 sites look 2.8 to 2.9 times bigger than they were."}}, {"@type": "Question", "name": "Does closing tabs free memory in Chrome?", "acceptedAnswer": {"@type": "Answer", "text": "Mostly, but not all of it. After I closed 12 tabs, Chrome still held about 376 MB more than a fresh start. Restarting Chrome clears it."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Test</span><span>27 December 2026</span><span>9 min read</span></div>
+  <h1>Chrome memory usage: one CNN page took 970 MB, Hacker News took 30 MB</h1>
+  <ul class="summary">
+    <li><b>The test:</b> I opened 12 well-known websites in Chrome on a Mac, each one alone in a fresh Chrome, and measured the real memory of every Chrome process. I also opened up to 40 tiny tabs, then all 12 sites together.</li>
+    <li><b>The result:</b> an empty Chrome used about 185 MB. One CNN page added 970 MB on average, Hacker News added 30 MB, and a tiny local page added 34 MB. Forty tiny tabs added 741 MB, about 19 MB each. Adding up the process sizes the usual way (RSS) made 12 sites look 2.8 to 2.9 times bigger than they were, and 40 tabs 5.1 times.</li>
+    <li><b>The advice:</b> the number of tabs matters less than which pages they are. A few news front pages can outweigh 40 plain tabs, so close those first. Do not trust a figure made by adding process sizes together.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: extra memory Chrome used with one site open alone. CNN 970 MB, Yahoo 890, New York Times 870, ESPN 650, GitHub 470, BBC 430, YouTube 390, Microsoft 170, The Guardian 160, Wikipedia 140, Apple 140, Hacker News 30 MB." width="1200" height="675">
+    <figcaption>Memory added on top of an empty Chrome, with one site open alone. Average of two runs.</figcaption>
+  </figure>
+
+  <p class="lede">Chrome memory usage is one of the most complained-about things on any computer, and most advice online repeats the same few numbers without showing how they were measured. So I ran a controlled test on my own Mac and kept every step simple enough to repeat.</p>
+
+  <h2>Why does Chrome use so much memory?</h2>
+  <p>Chrome does not run your tabs in one program. It runs a separate process for each site, plus helper processes for graphics, networking and other jobs. This keeps one crashing or hostile page from taking down the rest, and it is part of Chrome's security design called <a href="https://www.chromium.org/Home/chromium-security/site-isolation/">site isolation</a>. The price is that every process carries its own copy of some data. The Chromium team's own <a href="https://www.chromium.org/developers/memory-usage-backgrounder/">memory usage notes</a> say the same: more processes use more memory, and adding up process sizes counts shared memory more than once.</p>
+  <p>Pages also matter. A modern news front page loads many scripts, images, videos and adverts, and adverts often live inside frames from other sites. Those frames can get processes of their own. My test shows how much that adds up to.</p>
+
+  <h2>How did I measure Chrome memory usage?</h2>
+  <ul>
+    <li><b>The machine:</b> an Apple M3 Pro Mac with 36 GB of memory, macOS 27.0, Google Chrome 159.0.8154.113. Chrome ran in "new headless" mode with a fresh, empty profile each time: no extensions, no sign-in, a 1280 by 800 window and a normal desktop browser identity.</li>
+    <li><b>The measure:</b> for every process in Chrome's process tree (the main process, graphics, network and utility helpers, and all page processes) I read its physical memory footprint with macOS's <code>footprint</code> tool and added them up. This counts the memory each process owns and does not count shared code twice. I also read each process's resident size (RSS) from <code>ps</code>, to show what happens if you add those up instead.</li>
+    <li><b>The warm-up:</b> a freshly started Chrome peaked at about 445 MB twenty seconds after launch, then fell to about 187 MB by forty seconds. My first runs measured too early and caught that peak, so I threw them away. Every figure below waits 40 seconds first.</li>
+    <li><b>Each site alone:</b> start a fresh Chrome, wait 40 seconds, record the baseline, open one site in one tab, wait for the page to load, wait 15 more seconds, record again. The difference is what the site cost. I did this twice for each of 12 sites.</li>
+    <li><b>Tiny tabs:</b> 1, 5, 10, 20 and 40 tabs of a small local page, with a pause after each step.</li>
+    <li><b>12 sites together:</b> the 12 sites in one Chrome, opened one after another, then a check after 60 seconds, then after closing every tab. Twice.</li>
+  </ul>
+  <p>I wrote the test scripts (Node.js using Chrome's remote debugging) with an AI assistant's help and ran every measurement myself. The numbers come straight from the scripts' output.</p>
+
+  <h2>How much memory does one website use in Chrome?</h2>
+  <p>Here is the extra memory each site added on top of an empty Chrome (about 185 MB). I show both runs, because the heaviest sites changed a lot between them.</p>
+  <table>
+    <thead><tr><th>Site (front page)</th><th>Run 1 (MB)</th><th>Run 2 (MB)</th><th>Average (MB)</th></tr></thead>
+    <tbody>
+      <tr><td>CNN</td><td>1,209</td><td>736</td><td>972</td></tr>
+      <tr><td>Yahoo</td><td>798</td><td>979</td><td>888</td></tr>
+      <tr><td>The New York Times</td><td>1,016</td><td>721</td><td>868</td></tr>
+      <tr><td>ESPN</td><td>635</td><td>664</td><td>650</td></tr>
+      <tr><td>GitHub</td><td>503</td><td>438</td><td>470</td></tr>
+      <tr><td>BBC</td><td>417</td><td>445</td><td>431</td></tr>
+      <tr><td>YouTube (home page)</td><td>365</td><td>406</td><td>386</td></tr>
+      <tr><td>Microsoft</td><td>168</td><td>165</td><td>166</td></tr>
+      <tr><td>The Guardian</td><td>175</td><td>144</td><td>160</td></tr>
+      <tr><td>Wikipedia (the Google Chrome article)</td><td>142</td><td>138</td><td>140</td></tr>
+      <tr><td>Apple</td><td>141</td><td>137</td><td>139</td></tr>
+      <tr><td>Hacker News</td><td>30</td><td>29</td><td>30</td></tr>
+      <tr><td>A small local text page (control)</td><td>34</td><td>35</td><td>34</td></tr>
+      <tr><td>A blank tab (control)</td><td>6</td><td>15</td><td>10</td></tr>
+    </tbody>
+  </table>
+  <p>The three heaviest pages, CNN, Yahoo and The New York Times, each added between 720 and 1,210 MB in a single tab. The lightest real page, Hacker News, added 30 MB, about the same as a local page with plain text. CNN's page used between 20 and 32 page processes in the two runs, against 4 for Hacker News, which is the frames-from-other-sites effect at work. I did not look inside the pages, so I cannot say which advert or script cost what.</p>
+
+  <h2>How much memory does each Chrome tab use?</h2>
+  <p>It depends on the page, as the table shows. For the simplest kind of tab, the numbers were steady. I opened tiny local pages and measured the growth:</p>
+  <table>
+    <thead><tr><th>Tiny tabs open</th><th>Extra memory (MB)</th><th>Per tab (MB)</th><th>Sum of process sizes (RSS, MB)</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>34</td><td>34</td><td>847</td></tr>
+      <tr><td>5</td><td>113</td><td>23</td><td>1,246</td></tr>
+      <tr><td>10</td><td>197</td><td>20</td><td>1,740</td></tr>
+      <tr><td>20</td><td>378</td><td>19</td><td>2,741</td></tr>
+      <tr><td>40</td><td>741</td><td>19</td><td>4,735</td></tr>
+    </tbody>
+  </table>
+  <p>A plain tab cost about 19 MB once there were enough of them. The first one costs more because Chrome starts its helper processes. So 40 plain tabs cost less than one CNN page. In real life most tabs are not plain, so the first table is the better guide to your own browsing.</p>
+
+  <h2>Why does Task Manager show more memory than Chrome uses?</h2>
+  <p>The last column above is the trap. With 40 tabs, the process sizes (RSS) added up to 4,735 MB, but the real footprint was 926 MB in total: the sum was 5.1 times too big. With the 12 sites together it was 8,756 MB and 9,249 MB against real totals of 3,164 MB and 3,208 MB, 2.8 and 2.9 times too big. Each process counts the shared system libraries and shared memory it uses, so adding the processes counts those again and again. The more tabs you have, the bigger the error. If a tool tells you Chrome "uses 9 GB", check how it adds up the processes before you worry.</p>
+
+  <h2>How much memory do 12 websites use together?</h2>
+  <p>Opening all 12 sites in one Chrome, one after another, made 3,164 MB in the first run and 3,208 MB in the second, with 62 to 64 processes in total (55 to 57 of them page processes). That is about 3 GB with nothing else running, in a browser with no extensions. Alone, the 12 sites would have added about 5.3 GB if memory simply added up (5,300 MB from the table), so sites do not cost the same together as alone. I did not look into why, and heavy pages may also load less when many are opened at once.</p>
+  <p>I kept the 12 sites open for another 60 seconds without touching them. The total fell by 4% in the first run (3,164 to 3,049 MB) and by 2% in the second (3,208 to 3,138 MB). Idle pages did not keep growing.</p>
+
+  <h2>Does Chrome give the memory back when you close tabs?</h2>
+  <p>Only part of it. After I closed all 12 tabs and waited 15 seconds, both runs showed 563 MB, against 187 MB for a fresh Chrome. That is about 376 MB left over. In a separate check I loaded CNN in one tab and then sent the same tab back to a blank page: it held 323 to 343 MB, against 199 to 201 MB for a tab that had never left blank. Chrome may hand the rest back later, or when memory runs short; I did not wait long enough to see. A restart gives it all back.</p>
+
+  <h2>What surprised me?</h2>
+  <ul>
+    <li><b>Tab count is a poor guide.</b> Forty plain tabs cost 741 MB. One CNN page cost 970 MB on average, and 1,209 MB in one run.</li>
+    <li><b>The same page can cost very different amounts.</b> CNN added 1,209 MB in one run and 736 MB in the next, and The New York Times 1,016 and 721 MB. Adverts and video change from visit to visit.</li>
+    <li><b>The startup peak.</b> An empty Chrome rose to 445 MB twenty seconds after launch and fell to 187 MB. A quick measure right after starting would have given a number more than twice too high.</li>
+  </ul>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>It is not your Chrome.</b> I used headless mode, an empty profile, no extensions, no sign-in and no ad blocker. A real Chrome with extensions and logged-in sites such as Gmail will use more, and background tabs may be treated differently from the foreground tab in my test.</li>
+    <li><b>One Mac, one browser version, one day.</b> Windows and Linux count memory differently, and other versions of Chrome can differ.</li>
+    <li><b>Only two runs per site.</b> The ranges for CNN, Yahoo and The New York Times are wide. Treat the averages as the typical order of magnitude, not as exact values.</li>
+    <li><b>Pages depend on place and time.</b> My connection is in Pakistan, so some sites showed a local edition (ESPN showed its India page). Adverts differ by country and by day. I tested home pages only, not logged-in apps.</li>
+    <li><b>Three sites dropped out.</b> In my first attempt, Reddit, Amazon and IMDb showed a human-check or blank page, so I swapped them for The Guardian, Yahoo and Microsoft and re-ran everything.</li>
+    <li><b>I did not test Memory Saver, other browsers or extensions.</b> Those are separate questions.</li>
+  </ul>
+
+  <h2>What should you do about high Chrome memory usage?</h2>
+  <ul>
+    <li><b>Find the heavy tabs, not the many tabs.</b> Open Chrome's own Task Manager (the Window menu on Mac, or Shift+Esc on Windows) and sort by memory. In my test a few news and portal pages made most of the memory.</li>
+    <li><b>Close or bookmark news front pages and video pages you are not reading.</b> They cost far more than documentation and text pages.</li>
+    <li><b>Try Chrome's Memory Saver.</b> Google's <a href="https://support.google.com/chrome/answer/12929150">help page</a> explains how it frees memory from tabs you are not using. I did not measure it.</li>
+    <li><b>Restart Chrome now and then.</b> My test showed memory staying behind after tabs were closed.</li>
+    <li><b>If you build websites,</b> remember that your page's weight is the user's memory. The same care that makes a page <a href="/blog/lazy-loading-images-test/">load faster with lazy images</a> also lowers its memory.</li>
+  </ul>
+
+  <h2>FAQ</h2><section class="faq"><h3>How much memory does Chrome use?</h3><p>On my Mac an empty Chrome used about 185 MB, one plain tab added about 19 MB, and a heavy news page added 720 to 1,210 MB. Twelve popular sites together used about 3.2 GB.</p><h3>How much RAM does each Chrome tab use?</h3><p>From about 10 MB for a blank tab and 30 MB for a simple page such as Hacker News to around 1 GB for the heaviest news front pages I tried (CNN, Yahoo, The New York Times). The average plain tab in my 40-tab test was 19 MB.</p><h3>Why does Chrome use so much memory?</h3><p>Chrome runs each site in its own process for speed and security, and heavy pages bring many frames, scripts and adverts. In my test, CNN used 20 to 32 page processes and Hacker News used 4.</p><h3>How do I check Chrome memory usage per tab?</h3><p>Use Chrome's Task Manager and sort by memory footprint. Be careful with tools that add up per-process sizes: in my test that made 12 sites look 2.8 to 2.9 times bigger than they were.</p><h3>Does closing tabs free memory in Chrome?</h3><p>Mostly, but not all of it. After I closed 12 tabs, Chrome still held about 376 MB more than a fresh start. Restarting Chrome clears it.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>Chromium project: <a href="https://www.chromium.org/developers/memory-usage-backgrounder/">Memory Usage Backgrounder</a> and <a href="https://www.chromium.org/Home/chromium-security/site-isolation/">Site Isolation</a>.</li>
+    <li>Google Chrome Help: <a href="https://support.google.com/chrome/answer/12929150">Memory Saver</a>.</li>
+    <li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Google_Chrome">Google Chrome</a>.</li>
+    <li>Test scripts and raw results: <code>mem.mjs</code>, <code>exp1.mjs</code>, <code>exp3.mjs</code>, <code>exp4.mjs</code> and the JSON files, run on 27 Dec 2026.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-27.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/accessibility-checker-test/"><b>Accessibility checker test: I planted 13 problems in a patient portal. The scanner found 3.</b><span>Test · Web performance</span></a><a class="r" href="/blog/mp3-vs-aac-test/"><b>MP3 vs AAC: 128 kbps cuts everything above 16.7 kHz, Apple AAC keeps 18.3</b><span>Test · Web performance</span></a><a class="r" href="/blog/how-long-to-crack-a-password/"><b>How long to crack a password? My Mac guessed 16 million a second</b><span>Test · Web performance</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
