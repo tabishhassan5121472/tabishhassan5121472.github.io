@@ -1,0 +1,319 @@
+{
+ "when": "2026-12-26T15:24:41.990Z",
+ "browser": "Chrome/159.0.8154.113",
+ "bookTabOrder": [
+  {
+   "el": "a.skip",
+   "text": "Skip to content",
+   "inDialog": false
+  },
+  {
+   "el": "a",
+   "text": "Sign in",
+   "inDialog": false
+  },
+  {
+   "el": "a",
+   "text": "Book a visit",
+   "inDialog": false
+  },
+  {
+   "el": "a",
+   "text": "Results and bills",
+   "inDialog": false
+  },
+  {
+   "el": "input#name",
+   "text": "Full name",
+   "inDialog": false
+  },
+  {
+   "el": "input#dob",
+   "text": "Date of birth",
+   "inDialog": false
+  },
+  {
+   "el": "input#phone",
+   "text": "Mobile number",
+   "inDialog": false
+  },
+  {
+   "el": "input#ins",
+   "text": "Insurance member ID",
+   "inDialog": false
+  },
+  {
+   "el": "select#why",
+   "text": "New problem\nFollow-up\nVaccination",
+   "inDialog": false
+  },
+  {
+   "el": "button.btn",
+   "text": "Review booking",
+   "inDialog": false
+  },
+  {
+   "el": "body",
+   "text": "Skip to content\nFictional product. Made ",
+   "inDialog": false
+  },
+  {
+   "el": "a.skip",
+   "text": "Skip to content",
+   "inDialog": false
+  },
+  {
+   "el": "a",
+   "text": "Sign in",
+   "inDialog": false
+  },
+  {
+   "el": "a",
+   "text": "Book a visit",
+   "inDialog": false
+  },
+  {
+   "el": "a",
+   "text": "Results and bills",
+   "inDialog": false
+  },
+  {
+   "el": "input#name",
+   "text": "Full name",
+   "inDialog": false
+  }
+ ],
+ "dayReachedByKeyboard": false,
+ "names": {},
+ "axControls": [
+  {
+   "role": "textbox",
+   "name": "Full name"
+  },
+  {
+   "role": "textbox",
+   "name": "Date of birth"
+  },
+  {
+   "role": "textbox",
+   "name": "Mobile number"
+  },
+  {
+   "role": "textbox",
+   "name": "Insurance member ID"
+  },
+  {
+   "role": "combobox",
+   "name": "Reason for visit"
+  },
+  {
+   "role": "button",
+   "name": "Review booking"
+  }
+ ],
+ "fields": [
+  {
+   "id": "name",
+   "visibleLabel": null,
+   "autocomplete": null
+  },
+  {
+   "id": "dob",
+   "visibleLabel": null,
+   "autocomplete": null
+  },
+  {
+   "id": "phone",
+   "visibleLabel": null,
+   "autocomplete": null
+  },
+  {
+   "id": "ins",
+   "visibleLabel": null,
+   "autocomplete": null
+  },
+  {
+   "id": "why",
+   "visibleLabel": "Reason for visit",
+   "autocomplete": null
+  }
+ ],
+ "error": {
+  "message": "Please fix the highlighted fields.",
+  "focus": {
+   "el": "button.btn",
+   "text": "Review booking",
+   "inDialog": false
+  },
+  "live": null,
+  "ariaInvalid": 0,
+  "missedDayMentioned": false
+ },
+ "slots": [
+  {
+   "text": "9:00",
+   "colour": "rgb(169, 224, 195)",
+   "disabled": null
+  },
+  {
+   "text": "9:20",
+   "colour": "rgb(243, 185, 179)",
+   "disabled": null
+  },
+  {
+   "text": "9:40",
+   "colour": "rgb(169, 224, 195)",
+   "disabled": null
+  },
+  {
+   "text": "10:00",
+   "colour": "rgb(169, 224, 195)",
+   "disabled": null
+  },
+  {
+   "text": "10:20",
+   "colour": "rgb(243, 185, 179)",
+   "disabled": null
+  },
+  {
+   "text": "10:40",
+   "colour": "rgb(169, 224, 195)",
+   "disabled": null
+  }
+ ],
+ "slotSelectedState": null,
+ "dialog": {
+  "opened": true,
+  "role": null,
+  "focusOnOpen": {
+   "el": "button.btn",
+   "text": "Review booking",
+   "inDialog": false
+  },
+  "escapeCloses": false,
+  "tabFromFieldBehind": [
+   {
+    "el": "select#why",
+    "text": "New problem\nFollow-up\nVaccination",
+    "inDialog": false
+   },
+   {
+    "el": "button.btn",
+    "text": "Review booking",
+    "inDialog": false
+   },
+   {
+    "el": "button#yes.btn",
+    "text": "Confirm booking",
+    "inDialog": true
+   },
+   {
+    "el": "button#no.btn alt",
+    "text": "Go back",
+    "inDialog": true
+   }
+  ]
+ },
+ "signIn": {
+  "lang": null,
+  "emailAutocomplete": null,
+  "passAutocomplete": null
+ },
+ "signInFocus": [
+  {
+   "el": "A#",
+   "text": "Skip to content",
+   "outline": "none 3px",
+   "shadow": "none"
+  },
+  {
+   "el": "A#",
+   "text": "Sign in",
+   "outline": "none 3px",
+   "shadow": "none"
+  },
+  {
+   "el": "A#",
+   "text": "Book a visit",
+   "outline": "none 3px",
+   "shadow": "none"
+  },
+  {
+   "el": "A#",
+   "text": "Results and bills",
+   "outline": "none 3px",
+   "shadow": "none"
+  },
+  {
+   "el": "INPUT#email",
+   "text": "",
+   "outline": "none 3px",
+   "shadow": "none"
+  },
+  {
+   "el": "INPUT#pass",
+   "text": "",
+   "outline": "none 3px",
+   "shadow": "none"
+  },
+  {
+   "el": "BUTTON#",
+   "text": "",
+   "outline": "none 3px",
+   "shadow": "none"
+  },
+  {
+   "el": "BUTTON#",
+   "text": "Sign in",
+   "outline": "none 3px",
+   "shadow": "none"
+  }
+ ],
+ "signInControls": [
+  {
+   "role": "textbox",
+   "name": "Email address"
+  },
+  {
+   "role": "textbox",
+   "name": "Password"
+  },
+  {
+   "role": "button",
+   "name": ""
+  },
+  {
+   "role": "button",
+   "name": "Sign in"
+  }
+ ],
+ "results": {
+  "th": 0,
+  "statusText": [
+   {
+    "text": "",
+    "aria": null
+   },
+   {
+    "text": "",
+    "aria": null
+   },
+   {
+    "text": "",
+    "aria": null
+   }
+  ]
+ },
+ "reflow": {
+  "viewport": 320,
+  "client": 320,
+  "scrollWidth": 476,
+  "payWidth": 460
+ },
+ "timeout": {
+  "signedOutAfterSeconds": 121,
+  "endedOn": "sign-in.html",
+  "warningSeenBefore": false,
+  "reasonShownAfter": false
+ }
+}

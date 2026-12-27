@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Sample healthcare accessibility report: fictional patient portal</title>
+<style>
+  :root { --ink:#1b1d22; --soft:#4a4f5a; --line:#d5d8de; --bg:#ffffff; --tint:#f4f6f9; --high:#a3261c; --med:#8a5200; --low:#1f5d8c; --ok:#1d6b3a; }
+  * { box-sizing: border-box; }
+  body { font: 17px/1.6 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); margin: 0; }
+  main, header.top, footer { max-width: 54rem; margin: 0 auto; padding: 0 1.25rem; }
+  header.top { padding-top: 2.5rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .4rem; }
+  h2 { font-size: 1.45rem; margin: 2.6rem 0 .6rem; padding-top: 1rem; border-top: 2px solid var(--ink); }
+  h3 { font-size: 1.15rem; margin: 0 0 .5rem; }
+  h4 { font-size: 1rem; margin: 1rem 0 .2rem; }
+  p, ul, ol { margin: .5rem 0 1rem; }
+  a { color: #0b4fa8; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid #0b4fa8; outline-offset: 2px; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 5; }
+  .meta { color: var(--soft); margin: 0; }
+  .note { background: #fff6d6; border: 2px solid #8a6d00; padding: .8rem 1rem; border-radius: 6px; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  th, td { text-align: left; vertical-align: top; padding: .55rem .6rem; border-bottom: 1px solid var(--line); }
+  thead th { border-bottom: 2px solid var(--ink); }
+  .scroll { overflow-x: auto; }
+  .scroll:focus-visible { outline: 3px solid #0b4fa8; outline-offset: 2px; }
+  caption { text-align: left; font-weight: 600; padding-bottom: .4rem; }
+  .tag { display: inline-block; font-weight: 700; font-size: .85rem; padding: .1rem .5rem; border-radius: 4px; color: #fff; white-space: nowrap; }
+  .high { background: var(--high); } .med { background: var(--med); } .low { background: var(--low); } .ok { background: var(--ok); }
+  .finding { border: 1px solid var(--line); border-left: 6px solid var(--ink); border-radius: 6px; padding: 1.1rem 1.2rem; margin: 1.4rem 0; break-inside: avoid; }
+  .finding.h { border-left-color: var(--high); } .finding.m { border-left-color: var(--med); } .finding.l { border-left-color: var(--low); }
+  dl { display: grid; grid-template-columns: 9.5rem 1fr; gap: .3rem 1rem; margin: .6rem 0; }
+  dt { font-weight: 600; } dd { margin: 0; }
+  figure { margin: 1rem 0; } figure img { max-width: 100%; height: auto; border: 1px solid var(--line); }
+  figcaption { font-size: .92rem; color: var(--soft); }
+  pre { background: var(--tint); border: 1px solid var(--line); padding: .8rem; overflow-x: auto; border-radius: 6px; font-size: .9rem; line-height: 1.45; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
+  .statement { background: var(--tint); border: 1px solid var(--line); padding: 1rem 1.2rem; border-radius: 6px; }
+  footer { color: var(--soft); padding-bottom: 3rem; margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem; font-size: .95rem; }
+  @media (max-width: 40rem) { dl { grid-template-columns: 1fr; } dt { margin-top: .4rem; } }
+  @media print { body { font-size: 11.5pt; } a { color: inherit; } .skip { display: none; } h2 { break-after: avoid; } }
+
+ pre:focus-visible { outline: 3px solid #0b4fa8; outline-offset: 2px; }
+ td:last-child { min-width: 13rem; }
+</style></head><body>
+<a class="skip" href="#summary">Skip to summary</a>
+<header class="top"><p class="meta">Sample report on a fictional product</p>
+<h1>Accessibility audit: Willowmere Clinic Portal</h1>
+<p class="meta">Prepared by Tabish Hassan · Checks run December 26, 2026 · Measured against WCAG 2.1 level AA</p></header>
+<main>
+<p class="note"><strong>This is a sample.</strong> Willowmere Clinic, its portal and its patient are made up. I built three small pages with common problems in them, then tested the pages for real. The findings are true of those pages. They are not from a client, and they do not describe any real company's product. <a href="sample-product/book.html">Open the sample portal</a></p>
+<p class="note"><strong>Not done for this sample: a screen reader test by a person.</strong> Where this report says what a screen reader would meet, that comes from reading the page code and the names Chrome gives to assistive technology. A paid audit includes a separate pass by hand with a screen reader. See <a href="#not-done">what was not checked</a>.</p>
+
+<h2 id="summary">Summary</h2>
+<p><strong>A patient who cannot use a mouse cannot book a visit.</strong> The calendar only responds to clicks. Two more problems touch patient information: an abnormal lab result is shown only by a red dot, and patients are signed out without warning.</p>
+<p>There are <strong>13 issues</strong>: 5 high, 6 medium and 2 low priority. The automated scan found 3 of them (issues 9, 11 and 13). It did not find any of the five high-priority ones. This sample was built with known problems, so do not read that as a rate for real products.</p>
+<div class="scroll" role="region" aria-label="Issues in priority order, scrollable table" tabindex="0"><table><caption>Issues in priority order</caption>
+<thead><tr><th scope="col">#</th><th scope="col">Issue</th><th scope="col">Priority</th><th scope="col">Page</th><th scope="col">WCAG</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="#f1">The calendar cannot be used without a mouse</a></td><td><span class="tag high">High</span></td><td>Book a visit</td><td>2.1.1 Keyboard (A), 4.1.2 Name, Role, Value (A)</td></tr>
+<tr><td>2</td><td><a href="#f2">Lab results show high or normal by color only</a></td><td><span class="tag high">High</span></td><td>Results and bills</td><td>1.1.1 Non-text Content (A), 1.4.1 Use of Color (A), 1.3.1 Info and Relationships (A)</td></tr>
+<tr><td>3</td><td><a href="#f3">The patient is signed out with no warning</a></td><td><span class="tag high">High</span></td><td>Results and bills</td><td>2.2.1 Timing Adjustable (A)</td></tr>
+<tr><td>4</td><td><a href="#f4">Booking errors do not say what is wrong</a></td><td><span class="tag high">High</span></td><td>Book a visit</td><td>3.3.1 Error Identification (A), 4.1.3 Status Messages (AA)</td></tr>
+<tr><td>5</td><td><a href="#f5">The confirmation window leaves keyboard users behind</a></td><td><span class="tag high">High</span></td><td>Book a visit</td><td>2.4.3 Focus Order (A), 4.1.2 Name, Role, Value (A)</td></tr>
+<tr><td>6</td><td><a href="#f6">Free and full times look the same without color</a></td><td><span class="tag med">Medium</span></td><td>Book a visit</td><td>1.4.1 Use of Color (A), 4.1.2 Name, Role, Value (A)</td></tr>
+<tr><td>7</td><td><a href="#f7">Keyboard position is invisible on the sign-in page</a></td><td><span class="tag med">Medium</span></td><td>Sign in</td><td>2.4.7 Focus Visible (AA)</td></tr>
+<tr><td>8</td><td><a href="#f8">Field names disappear when you type</a></td><td><span class="tag med">Medium</span></td><td>Book a visit</td><td>3.3.2 Labels or Instructions (A)</td></tr>
+<tr><td>9</td><td><a href="#f9">The show-password button has no name</a></td><td><span class="tag med">Medium</span></td><td>Sign in</td><td>4.1.2 Name, Role, Value (A)</td></tr>
+<tr><td>10</td><td><a href="#f10">The payment box is cut off on small screens</a></td><td><span class="tag med">Medium</span></td><td>Results and bills</td><td>1.4.10 Reflow (AA)</td></tr>
+<tr><td>11</td><td><a href="#f11">Small help text is too faint</a></td><td><span class="tag med">Medium</span></td><td>Book a visit, Results and bills</td><td>1.4.3 Contrast, Minimum (AA)</td></tr>
+<tr><td>12</td><td><a href="#f12">The browser is not told what personal fields are for</a></td><td><span class="tag low">Low</span></td><td>Sign in, Book a visit</td><td>1.3.5 Identify Input Purpose (AA)</td></tr>
+<tr><td>13</td><td><a href="#f13">The sign-in page does not state its language</a></td><td><span class="tag low">Low</span></td><td>Sign in</td><td>3.1.1 Language of Page (A)</td></tr>
+</tbody></table></div>
+<h3>What to fix first</h3>
+<ol><li>Issues 1, 4 and 5, so that every patient can finish a booking.</li><li>Issues 2 and 3, because they affect health information.</li><li>Issues 9, 10, 11 and 13. Each is a change of a few lines.</li><li>The rest, together with the next form update.</li></ol>
+
+<h2 id="scope">What was tested and how</h2>
+<p>Three pages: sign in, book a visit, and results and bills. All tests ran in Chrome 159 on macOS.</p>
+<ul>
+<li><strong>Keyboard.</strong> A script pressed Tab through each page, recorded every stop, and compared pictures of each control with and without focus.</li>
+<li><strong>The booking journey.</strong> Sending the form with missing answers, choosing a day and time, opening the confirmation window, pressing Escape, and moving on with Tab. The day had to be chosen by mouse, because the keyboard cannot reach it.</li>
+<li><strong>Timeout.</strong> The results page was left alone until it signed the patient out (121 seconds).</li>
+<li><strong>Small screens and zoom.</strong> Each page at 320 px wide and at a 200% zoom equivalent.</li>
+<li><strong>Structure.</strong> Labels, table headers, page language, and the names Chrome gives to assistive technology.</li>
+<li><strong>Automated scan.</strong> axe-core 4.14.1 on every page. The scan also noted that the yellow "fictional product" bar sits outside the page's main areas. That bar belongs to the sample, so it is not counted.</li>
+</ul>
+<h2 id="not-done">What was not checked</h2>
+<ul>
+<li><strong>No person tested these pages with a screen reader</strong> (VoiceOver, NVDA or JAWS). Issues 1 to 6 and 9 should be confirmed that way.</li>
+<li>No testing by people with disabilities.</li>
+<li>No test on a real phone, in Safari, Firefox or Edge, or with voice control or a screen magnifier.</li>
+<li>No check of PDFs, videos, emails, text messages or a mobile app. The sample has none.</li>
+<li>No check of WCAG 2.2, security, privacy or HIPAA.</li>
+<li>The fixes below are suggestions. They were not applied to the sample or re-tested.</li>
+</ul>
+
+<h2 id="issues">Issues and how to fix them</h2>
+<section class="finding h" id="f1">
+<h3>1. The calendar cannot be used without a mouse <span class="tag high">High</span></h3>
+<dl><dt>Who it affects</dt><dd>People who use a keyboard, a switch or a screen reader.</dd><dt>Where</dt><dd>Book a visit: All 14 days in the calendar.</dd><dt>Rule</dt><dd>WCAG 2.1.1 Keyboard (A), 4.1.2 Name, Role, Value (A)</dd></dl>
+<p>Pressing Tab goes from the menu straight to the "Full name" box. No day ever receives focus, and times only appear after a day is chosen. <strong>A keyboard user cannot book a visit at all.</strong> The days are plain <code>&lt;div&gt;</code> elements that respond only to a click.</p><figure><img src="evidence/shots/slots.png" alt="Calendar for March 2027 with day 9 selected, and six time slots below it in green or red." style="max-height:34rem"><figcaption>The days work with a mouse only.</figcaption></figure>
+<h4>How to fix</h4><p>Make each day a real button, say the full date, and mark the chosen one.</p><pre tabindex="0" role="region" aria-label="Code for issue 1"><code>&lt;button type=&quot;button&quot; class=&quot;day&quot; aria-pressed=&quot;false&quot;&gt;
+  &lt;span aria-hidden=&quot;true&quot;&gt;9&lt;/span&gt;
+  &lt;span class=&quot;visually-hidden&quot;&gt;Tuesday, March 9, 2027&lt;/span&gt;
+&lt;/button&gt;
+
+// on click: set aria-pressed=&quot;true&quot; on the chosen day, &quot;false&quot; on the others</code></pre>
+</section><section class="finding h" id="f2">
+<h3>2. Lab results show high or normal by color only <span class="tag high">High</span></h3>
+<dl><dt>Who it affects</dt><dd>Screen reader users and people who cannot tell red from green.</dd><dt>Where</dt><dd>Results and bills: The Status column of the blood test table.</dd><dt>Rule</dt><dd>WCAG 1.1.1 Non-text Content (A), 1.4.1 Use of Color (A), 1.3.1 Info and Relationships (A)</dd></dl>
+<p>Each status is a green or red dot with no text and no label, so a screen reader has nothing to read there. A patient can compare the number with the range, but the warning itself is lost. The table also has no real header cells, so the numbers are not tied to "Your result" or "Usual range".</p><figure><img src="evidence/shots/results.png" alt="Blood test table. Hemoglobin and potassium have a green dot and fasting glucose has a red dot. There are no words in the Status column." style="max-height:34rem"><figcaption>The dot is the only sign that the glucose result is high.</figcaption></figure>
+<h4>How to fix</h4><p>Write the status in words, keep the dot as decoration, and use header cells.</p><pre tabindex="0" role="region" aria-label="Code for issue 2"><code>&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Test&lt;/th&gt; … &lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tr&gt;
+  &lt;th scope=&quot;row&quot;&gt;Fasting glucose&lt;/th&gt; …
+  &lt;td&gt;&lt;span class=&quot;dot r&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt; High&lt;/td&gt;
+&lt;/tr&gt;</code></pre>
+</section><section class="finding h" id="f3">
+<h3>3. The patient is signed out with no warning <span class="tag high">High</span></h3>
+<dl><dt>Who it affects</dt><dd>People who read slowly, use a screen reader, or type with difficulty.</dd><dt>Where</dt><dd>Results and bills: The results and bills page.</dd><dt>Rule</dt><dd>WCAG 2.2.1 Timing Adjustable (A)</dd></dl>
+<p>The page was left alone. After about two minutes it went back to the sign-in page. There was no warning, no way to stay signed in, and no message explaining what happened.</p>
+<h4>How to fix</h4><p>Keep the timeout for privacy, but warn the patient first, with at least 20 seconds to answer, and explain it afterwards.</p><pre tabindex="0" role="region" aria-label="Code for issue 3"><code>&lt;dialog aria-labeledby=&quot;t&quot;&gt;
+  &lt;h2 id=&quot;t&quot;&gt;Are you still there?&lt;/h2&gt;
+  &lt;p&gt;We will sign you out in 60 seconds to protect your information.&lt;/p&gt;
+  &lt;button&gt;Stay signed in&lt;/button&gt; &lt;button&gt;Sign out&lt;/button&gt;
+&lt;/dialog&gt;
+
+// after a timeout, on the sign-in page:
+&lt;p role=&quot;status&quot;&gt;You were signed out because there was no activity.&lt;/p&gt;</code></pre>
+</section><section class="finding h" id="f4">
+<h3>4. Booking errors do not say what is wrong <span class="tag high">High</span></h3>
+<dl><dt>Who it affects</dt><dd>Screen reader users, people with low vision, and people with memory or reading difficulties.</dd><dt>Where</dt><dd>Book a visit: The booking form, after "Review booking".</dd><dt>Rule</dt><dd>WCAG 3.3.1 Error Identification (A), 4.1.3 Status Messages (AA)</dd></dl>
+<p>With the phone, insurance ID and day missing, the only message is "Please fix the highlighted fields." The fields are marked only by a red border. The missing day is not mentioned anywhere. The message is not marked up as an alert, and focus stays on the button, so a screen reader is not told that anything went wrong.</p><figure><img src="evidence/shots/errors.png" alt="Patient details form. Two boxes have red borders. The only message reads: Please fix the highlighted fields." style="max-height:34rem"><figcaption>The missing day is not mentioned, and the red border is the only pointer.</figcaption></figure>
+<h4>How to fix</h4><p>Name each problem next to its field, link the two, and move focus to a short list at the top.</p><pre tabindex="0" role="region" aria-label="Code for issue 4"><code>&lt;div role=&quot;alert&quot; tabindex=&quot;-1&quot; id=&quot;errors&quot;&gt;
+  &lt;h2&gt;3 things to fix&lt;/h2&gt;
+  &lt;ul&gt;&lt;li&gt;&lt;a href=&quot;#days&quot;&gt;Choose a day&lt;/a&gt;&lt;/li&gt; …&lt;/ul&gt;
+&lt;/div&gt;
+
+&lt;input id=&quot;phone&quot; aria-invalid=&quot;true&quot; aria-describedby=&quot;phone-err&quot;&gt;
+&lt;p id=&quot;phone-err&quot;&gt;Enter a mobile number, for example 555-010-0123&lt;/p&gt;</code></pre>
+</section><section class="finding h" id="f5">
+<h3>5. The confirmation window leaves keyboard users behind <span class="tag high">High</span></h3>
+<dl><dt>Who it affects</dt><dd>Screen reader and keyboard users.</dd><dt>Where</dt><dd>Book a visit: The "Confirm your visit" window.</dd><dt>Rule</dt><dd>WCAG 2.4.3 Focus Order (A), 4.1.2 Name, Role, Value (A)</dd></dl>
+<p>When the window opens, focus stays on "Review booking" behind it. Tab can still move through the form underneath, and Escape does not close the window. It has no dialog role, so nothing tells a screen reader user that a last step is waiting.</p><figure><img src="evidence/shots/dialog.png" alt="The confirm window is open in the center, while the blue focus ring is still on the Review booking button in the greyed-out page behind it." style="max-height:34rem"><figcaption>The window is open, but the blue focus ring is still on the button behind it.</figcaption></figure>
+<h4>How to fix</h4><p>Use the browser's own dialog element. It moves focus in, closes on Escape, and blocks the page behind.</p><pre tabindex="0" role="region" aria-label="Code for issue 5"><code>&lt;dialog id=&quot;confirm&quot; aria-labeledby=&quot;ct&quot;&gt;
+  &lt;h2 id=&quot;ct&quot;&gt;Confirm your visit&lt;/h2&gt; …
+&lt;/dialog&gt;
+
+document.getElementById(&#x27;confirm&#x27;).showModal();</code></pre>
+</section><section class="finding m" id="f6">
+<h3>6. Free and full times look the same without color <span class="tag med">Medium</span></h3>
+<dl><dt>Who it affects</dt><dd>Color-blind patients and screen reader users.</dd><dt>Where</dt><dd>Book a visit: The six time slots.</dd><dt>Rule</dt><dd>WCAG 1.4.1 Use of Color (A), 4.1.2 Name, Role, Value (A)</dd></dl>
+<p>Free times are green and full times are red, with no other difference. Pressing a full time does nothing and gives no reason. The chosen time gets a dark outline, but its state is not available to a screen reader.</p>
+<h4>How to fix</h4><p>Say "full" in words, disable the button, and mark the chosen time.</p><pre tabindex="0" role="region" aria-label="Code for issue 6"><code>&lt;button type=&quot;button&quot; class=&quot;slot full&quot; disabled&gt;9:20 (full)&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;slot&quot; aria-pressed=&quot;true&quot;&gt;9:00&lt;/button&gt;</code></pre>
+</section><section class="finding m" id="f7">
+<h3>7. Keyboard position is invisible on the sign-in page <span class="tag med">Medium</span></h3>
+<dl><dt>Who it affects</dt><dd>Sighted people who use a keyboard.</dd><dt>Where</dt><dd>Sign in: The three menu links, the show-password button and the "Sign in" button.</dd><dt>Rule</dt><dd>WCAG 2.4.7 Focus Visible (AA)</dd></dl>
+<p>A style rule removes the focus outline from the whole page. Those five controls look exactly the same with and without focus.</p><figure><img src="evidence/shots/sign-in-focus.png" alt="Sign-in form. The Sign in button has keyboard focus but looks no different from normal." style="max-height:34rem"><figcaption>The &quot;Sign in&quot; button has focus in this picture. Nothing shows it.</figcaption></figure>
+<h4>How to fix</h4><p>Delete the rule that removes the outline, and add a clear one.</p><pre tabindex="0" role="region" aria-label="Code for issue 7"><code>/* remove: .nofocus :focus { outline: none; } */
+:focus-visible { outline: 3px solid #0b4fa8; outline-offset: 2px; }</code></pre>
+</section><section class="finding m" id="f8">
+<h3>8. Field names disappear when you type <span class="tag med">Medium</span></h3>
+<dl><dt>Who it affects</dt><dd>People with memory or attention difficulties, and anyone checking a form before sending it.</dd><dt>Where</dt><dd>Book a visit: Full name, date of birth, mobile number and insurance member ID.</dd><dt>Rule</dt><dd>WCAG 3.3.2 Labels or Instructions (A)</dd></dl>
+<p>The only name for each box is its placeholder text, which goes away with the first letter. The date box also gives no format, so 1/2/1980 could mean two different dates.</p><figure><img src="evidence/shots/labels-gone.png" alt="Patient details form. The first two boxes contain Jordan Example and 1/2/1980, with no label to say what each box is for." style="max-height:34rem"><figcaption>Two filled boxes, with nothing to say what they are.</figcaption></figure>
+<h4>How to fix</h4><p>Add a label that stays on screen, and show the date format.</p><pre tabindex="0" role="region" aria-label="Code for issue 8"><code>&lt;label for=&quot;dob&quot;&gt;Date of birth&lt;/label&gt;
+&lt;p id=&quot;dob-hint&quot;&gt;For example, 01/31/1980 (month/day/year)&lt;/p&gt;
+&lt;input id=&quot;dob&quot; aria-describedby=&quot;dob-hint&quot; autocomplete=&quot;bday&quot;&gt;</code></pre>
+</section><section class="finding m" id="f9">
+<h3>9. The show-password button has no name <span class="tag med">Medium</span></h3>
+<dl><dt>Who it affects</dt><dd>Screen reader and voice control users.</dd><dt>Where</dt><dd>Sign in: The eye icon in the password box.</dd><dt>Rule</dt><dd>WCAG 4.1.2 Name, Role, Value (A)</dd></dl>
+<p>The button contains only a picture. Chrome gives it an empty name, so a screen reader has only "button" to work with.</p>
+<h4>How to fix</h4><p>Give it a name and a state.</p><pre tabindex="0" role="region" aria-label="Code for issue 9"><code>&lt;button type=&quot;button&quot; aria-label=&quot;Show password&quot; aria-pressed=&quot;false&quot;&gt;
+  &lt;svg aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+</section><section class="finding m" id="f10">
+<h3>10. The payment box is cut off on small screens <span class="tag med">Medium</span></h3>
+<dl><dt>Who it affects</dt><dd>People with low vision who zoom in, and people on small phones.</dd><dt>Where</dt><dd>Results and bills: The "Pay a bill" box at 320 px wide (the same as 400% zoom on a 1280 px screen).</dd><dt>Rule</dt><dd>WCAG 1.4.10 Reflow (AA)</dd></dl>
+<p>The box is fixed at 460 px, so on a 320 px screen the page is 476 px wide and must be scrolled sideways to read the payment form.</p><figure><img src="evidence/shots/reflow.png" alt="Results page on a 320 pixel wide screen. The payment box runs off the right edge." style="max-height:34rem"><figcaption>The box runs off the right side of the screen.</figcaption></figure>
+<h4>How to fix</h4><p>Let the box shrink.</p><pre tabindex="0" role="region" aria-label="Code for issue 10"><code>.pay { width: 100%; max-width: 460px; }</code></pre>
+</section><section class="finding m" id="f11">
+<h3>11. Small help text is too faint <span class="tag med">Medium</span></h3>
+<dl><dt>Who it affects</dt><dd>People with low vision, and anyone on a phone in bright light.</dd><dt>Where</dt><dd>Book a visit, Results and bills: Three lines of help text.</dd><dt>Rule</dt><dd>WCAG 1.4.3 Contrast, Minimum (AA)</dd></dl>
+<p>The text is <code>#93a3a1</code> on white, which is 2.62 to 1. Text this size needs at least 4.5 to 1.</p>
+<h4>How to fix</h4><p>Change one color. This value gives 6.0 to 1 on white.</p><pre tabindex="0" role="region" aria-label="Code for issue 11"><code>--pale: #566664;   /* was #93a3a1 */</code></pre>
+</section><section class="finding l" id="f12">
+<h3>12. The browser is not told what personal fields are for <span class="tag low">Low</span></h3>
+<dl><dt>Who it affects</dt><dd>People who rely on autofill because typing or remembering is hard.</dd><dt>Where</dt><dd>Sign in, Book a visit: Email, password, name, date of birth and phone.</dd><dt>Rule</dt><dd>WCAG 1.3.5 Identify Input Purpose (AA)</dd></dl>
+<p>None of these fields has an <code>autocomplete</code> value.</p>
+<h4>How to fix</h4><p>Add the standard values. The insurance ID has no standard value, so leave it out.</p><pre tabindex="0" role="region" aria-label="Code for issue 12"><code>autocomplete=&quot;username&quot;   autocomplete=&quot;current-password&quot;
+autocomplete=&quot;name&quot;       autocomplete=&quot;bday&quot;       autocomplete=&quot;tel&quot;</code></pre>
+</section><section class="finding l" id="f13">
+<h3>13. The sign-in page does not state its language <span class="tag low">Low</span></h3>
+<dl><dt>Who it affects</dt><dd>Screen reader users.</dd><dt>Where</dt><dd>Sign in: The whole page.</dd><dt>Rule</dt><dd>WCAG 3.1.1 Language of Page (A)</dd></dl>
+<p>The <code>&lt;html&gt;</code> tag has no language, so a screen reader may read the page with the wrong voice.</p>
+<h4>How to fix</h4><p>Add the language, as the other two pages already do.</p><pre tabindex="0" role="region" aria-label="Code for issue 13"><code>&lt;html lang=&quot;en&quot;&gt;</code></pre>
+</section>
+
+<h2 id="passed">What already works</h2>
+<ul><li>Every page has a skip link, a clear title and one main heading.</li><li>The booking and results pages show keyboard focus clearly.</li><li>The sign-in and booking pages fit a 320 px screen, and all three work at the 200% zoom size without sideways scrolling.</li><li>The wide results table scrolls inside its own area, and that area can be reached by keyboard.</li><li>The sign-in, payment amount and "Reason for visit" fields have proper labels.</li></ul>
+
+<h2 id="limits">Limits of this report</h2>
+<p>This is a technical review of three pages on one day. It is not legal advice, a certificate, or a promise that a product meets any law. A report cannot find every problem.</p>
+<p>A paid report also includes the screen reader pass and one re-check of the fixed pages.</p>
+</main><footer>Tabish Hassan · <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a> · tabishapps.com<br>Raw test output: <a href="evidence/portal-checks.json">journey checks</a>, <a href="evidence/evidence.json">scan and keyboard record</a>.</footer></body></html>

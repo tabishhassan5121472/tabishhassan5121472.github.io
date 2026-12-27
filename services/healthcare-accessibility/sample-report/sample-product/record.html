@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Results and bills - Willowmere sample portal</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo" role="note"><strong>Fictional product.</strong> Made for a sample accessibility report. It has deliberate problems. Please do not enter real information.</div>
+<header><div class="in"><b>Willowmere Clinic Portal</b><a href="sign-in.html">Sign in</a><a href="book.html">Book a visit</a><a href="record.html">Results and bills</a></div></header>
+<main id="main" tabindex="-1">
+<h1>Results and bills</h1>
+<p>Sample patient: Jordan Example</p>
+<section class="card"><h2>Blood test, February 2, 2027</h2>
+ <div class="scrollx" tabindex="0" role="region" aria-label="Blood test results"><table class="grid">
+  <tr class="h"><td>Test</td><td>Your result</td><td>Usual range</td><td>Status</td></tr>
+  <tr><td>Hemoglobin</td><td>13.9 g/dL</td><td>12.0 to 16.0</td><td><span class="dot g"></span></td></tr>
+  <tr><td>Fasting glucose</td><td>128 mg/dL</td><td>70 to 99</td><td><span class="dot r"></span></td></tr>
+  <tr><td>Potassium</td><td>4.2 mmol/L</td><td>3.5 to 5.1</td><td><span class="dot g"></span></td></tr>
+ </table></div>
+ <p class="hint">Your care team has reviewed these results.</p>
+</section>
+<section class="card pay"><h2>Pay a bill</h2>
+ <p>Office visit, February 2, 2027: <strong>$40.00</strong></p>
+ <div class="field"><label for="amt">Amount to pay (US dollars)</label><input id="amt" inputmode="decimal" value="40.00"></div>
+ <button class="btn" type="button" onclick="note.textContent='This is a sample. No payment is taken.'">Pay bill</button><p id="note"></p>
+</section>
+</main>
+<script>
+// Signs the patient out after 2 minutes without activity. Two minutes keeps the sample quick to test.
+let t;const out=()=>{location.href='sign-in.html'},reset=()=>{clearTimeout(t);t=setTimeout(out,120000)};['click','keydown'].forEach(e=>addEventListener(e,reset));reset();
+</script></body></html>

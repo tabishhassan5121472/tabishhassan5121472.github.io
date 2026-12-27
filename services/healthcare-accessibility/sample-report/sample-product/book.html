@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Book a visit - Willowmere sample portal</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo" role="note"><strong>Fictional product.</strong> Made for a sample accessibility report. It has deliberate problems. Please do not enter real information.</div>
+<header><div class="in"><b>Willowmere Clinic Portal</b><a href="sign-in.html">Sign in</a><a href="book.html">Book a visit</a><a href="record.html">Results and bills</a></div></header>
+<main id="main" tabindex="-1">
+<h1>Book a visit</h1>
+<p>Choose a day and time, then tell us who the visit is for.</p>
+<form id="f" novalidate>
+<div class="cols">
+ <section class="card"><h2>1. Day and time</h2>
+  <p class="hint">Visits last about 20 minutes. All times are Central Time.</p>
+  <p><strong>March 2027</strong></p>
+  <div class="days" id="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+  <div class="slots" id="slots"></div>
+ </section>
+ <section class="card"><h2>2. Patient details</h2>
+  <p class="hint">Please enter details as they appear on your insurance card.</p>
+  <div class="field"><input id="name" placeholder="Full name"></div>
+  <div class="field"><input id="dob" placeholder="Date of birth"></div>
+  <div class="field"><input id="phone" placeholder="Mobile number"></div>
+  <div class="field"><input id="ins" placeholder="Insurance member ID"></div>
+  <div class="field"><label for="why">Reason for visit</label><select id="why"><option>New problem</option><option>Follow-up</option><option>Vaccination</option></select></div>
+  <div class="msg" id="msg"></div>
+  <button class="btn">Review booking</button>
+ </section>
+</div>
+</form>
+</main>
+<div class="shade" id="shade"><div class="pop"><h2>Confirm your visit</h2><p id="sum"></p><button class="btn" id="yes">Confirm booking</button> <button class="btn alt" id="no">Go back</button></div></div>
+<script>
+const $=i=>document.getElementById(i);let day='',time='';
+for(let d=1;d<=14;d++){const e=document.createElement('div');e.className='day';e.textContent=d;e.onclick=()=>{document.querySelectorAll('.day').forEach(x=>x.classList.remove('on'));e.classList.add('on');day=d;show()};$('days').append(e)}
+function show(){$('slots').innerHTML='';time='';['9:00','9:20','9:40','10:00','10:20','10:40'].forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='slot'+(i%3==1?' full':'');b.textContent=t;b.onclick=()=>{if(i%3==1)return;document.querySelectorAll('.slot').forEach(x=>x.classList.remove('on'));b.classList.add('on');time=t};$('slots').append(b)})}
+$('f').onsubmit=e=>{e.preventDefault();let bad=!day||!time;['name','dob','phone','ins'].forEach(i=>{const v=!$(i).value.trim();$(i).classList.toggle('bad',v);bad=bad||v});$('msg').textContent=bad?'Please fix the highlighted fields.':'';if(!bad){$('sum').textContent='March '+day+', 2027 at '+time+' for '+$('name').value;$('shade').classList.add('open')}};
+$('no').onclick=()=>$('shade').classList.remove('open');$('yes').onclick=()=>{$('shade').classList.remove('open');$('msg').textContent='Your visit is booked.'};
+</script></body></html>

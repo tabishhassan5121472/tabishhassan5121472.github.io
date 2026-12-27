@@ -245,7 +245,7 @@ STEPS = [("Scope", "We turn your idea into a written spec and a fixed quote, so 
          ("Launch", "I handle deployment, App Store submission, data migration and handover notes. You own all the code."),
          ("Support", "Fixes, updates and new features after launch.")]
 HISTORY = [("2023 to now", "Freelance developer", "A volunteer-matching platform for a US non-profit, plus business systems for clients in Pakistan. My own apps and products alongside."),
-           ("July 2022 to Oct 2026", "Frontend developer, CitrusBits", "React and TypeScript across five portals of RadiusXR, an AR healthcare platform. Before that, the online ordering site for Rubio's Coastal Grill: 40% faster page loads, and it passed ADA audits."),
+           ("July 2022 to Oct 2026", "Frontend developer, CitrusBits", "React and TypeScript across five portals of a US healthcare product, with WCAG 2.1 AA accessibility work. Before that, the online ordering site for Rubio's Coastal Grill: 40% faster page loads, and it passed ADA audits."),
            ("2017 to 2021", "BS Software Engineering, The University of Lahore", "")]
 PRODUCTS = {
     "product:mlx-caption": "Subtitles for any video in up to 100 languages, made on your own Mac.",

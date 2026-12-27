@@ -1,0 +1,106 @@
+{
+ "when": "2026-12-27T08:21:51.657Z",
+ "browser": "Chrome/159.0.8154.113",
+ "note": "true means the barrier was found. Scripted checks, not a screen reader test.",
+ "results": {
+  "website-before": {
+   "barriers": {
+    "Main message is too faint": true,
+    "Opening hours are a picture with no useful text": true,
+    "Services menu cannot be opened by keyboard": true,
+    "Pop-up notice cannot be closed by keyboard": true,
+    "News moves and cannot be paused": true
+   },
+   "axe": [
+    "region x1: #pop"
+   ],
+   "sidewaysScrollAt320": false
+  },
+  "website-after": {
+   "barriers": {
+    "Opening hours are a picture with no useful text": false,
+    "Main message is too faint": false,
+    "Services menu cannot be opened by keyboard": false,
+    "Pop-up notice cannot be closed by keyboard": false,
+    "News moves and cannot be paused": false
+   },
+   "axe": [],
+   "sidewaysScrollAt320": false
+  },
+  "intake-before": {
+   "barriers": {
+    "Pain question is not linked to its answers": true,
+    "Required field is marked by red alone": true,
+    "Yes and No cannot be chosen by keyboard": true,
+    "Missing name is not explained": true,
+    "Form can only be signed with a mouse": true,
+    "Focus is lost when the step changes": true
+   },
+   "axe": [],
+   "sidewaysScrollAt320": false
+  },
+  "intake-after": {
+   "barriers": {
+    "Pain question is not linked to its answers": false,
+    "Required field is marked by red alone": false,
+    "Yes and No cannot be chosen by keyboard": false,
+    "Missing name is not explained": false,
+    "Form can only be signed with a mouse": false,
+    "Focus is lost when the step changes": false
+   },
+   "axe": [],
+   "sidewaysScrollAt320": false
+  },
+  "video-before": {
+   "barriers": {
+    "Call buttons have no names": true,
+    "Doctor joining is not announced": true,
+    "Muted is shown by color alone": true,
+    "Chat box traps the keyboard": true,
+    "No captions": true
+   },
+   "axe": [
+    "button-name x4: #mic"
+   ],
+   "sidewaysScrollAt320": false
+  },
+  "video-after": {
+   "barriers": {
+    "Call buttons have no names": false,
+    "Doctor joining is not announced": false,
+    "Muted is shown by color alone": false,
+    "Chat box traps the keyboard": false,
+    "No captions": false
+   },
+   "axe": [],
+   "sidewaysScrollAt320": false
+  },
+  "booking-before": {
+   "barriers": {
+    "Field labels disappear when typing": true,
+    "Full times are shown by color alone": true,
+    "Day cannot be chosen by keyboard": true,
+    "Focus does not move to the errors": true,
+    "Errors do not name the problem": true,
+    "Confirm window does not take focus or close with Escape": true
+   },
+   "axe": [
+    "color-contrast x2: section:nth-child(1) > .hint",
+    "region x1: .demo"
+   ],
+   "sidewaysScrollAt320": false
+  },
+  "booking-after": {
+   "barriers": {
+    "Field labels disappear when typing": false,
+    "Full times are shown by color alone": false,
+    "Day cannot be chosen by keyboard": false,
+    "Errors do not name the problem": false,
+    "Focus does not move to the errors": false,
+    "Confirm window does not take focus or close with Escape": false
+   },
+   "axe": [],
+   "sidewaysScrollAt320": false
+  }
+ }
+}

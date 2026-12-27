@@ -1,0 +1,838 @@
+[
+ {
+  "name": "sign-in",
+  "url": "sample-product/sign-in.html",
+  "when": "2026-12-26T15:24:42.191Z",
+  "facts": {
+   "title": "Sign in - Willowmere sample portal",
+   "lang": "",
+   "viewport": "width=device-width, initial-scale=1",
+   "headings": [
+    "H1 Sign in to your account"
+   ],
+   "landmarks": {
+    "header": 1,
+    "nav": 0,
+    "main": 1,
+    "footer": 0
+   },
+   "navLabels": [],
+   "skipLink": "Skip to content",
+   "images": 0,
+   "imagesNoAlt": 0,
+   "imagesEmptyAlt": 0,
+   "svgsNoName": 0,
+   "newTabLinks": 0,
+   "newTabNoWarning": 0,
+   "vagueLinks": [],
+   "duplicateIds": [],
+   "smallTargets": [],
+   "smallTargetCount": 0,
+   "autoplay": 0,
+   "animations": 0,
+   "inputs": [
+    {
+     "type": "email",
+     "id": "email",
+     "label": "Email address",
+     "placeholder": "",
+     "autocomplete": "",
+     "required": false
+    },
+    {
+     "type": "password",
+     "id": "pass",
+     "label": "Password",
+     "placeholder": "",
+     "autocomplete": "",
+     "required": false
+    }
+   ]
+  },
+  "axe": {
+   "violations": [
+    {
+     "id": "button-name",
+     "impact": "critical",
+     "help": "Buttons must have discernible text",
+     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+     "tags": [
+      "wcag2a",
+      "wcag412"
+     ],
+     "count": 1,
+     "nodes": [
+      {
+       "target": ".eye",
+       "html": "<button type=\"button\" class=\"eye\" onclick=\"pass.type=pass.type=='password'?'text':'password'\">",
+       "summary": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element do",
+       "data": ""
+      }
+     ],
+     "shot": "sign-in-button-name.png"
+    },
+    {
+     "id": "html-has-lang",
+     "impact": "serious",
+     "help": "<html> element must have a lang attribute",
+     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=axeAPI",
+     "tags": [
+      "wcag2a",
+      "wcag311"
+     ],
+     "count": 1,
+     "nodes": [
+      {
+       "target": "html",
+       "html": "<html>",
+       "summary": "Fix any of the following: The <html> element does not have a lang attribute",
+       "data": "{\"messageKey\":\"noLang\"}"
+      }
+     ],
+     "shot": "sign-in-html-has-lang.png"
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "help": "All page content should be contained by landmarks",
+     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+     "tags": [
+      "best-practice"
+     ],
+     "count": 1,
+     "nodes": [
+      {
+       "target": ".demo",
+       "html": "<div class=\"demo\" role=\"note\"><strong>Fictional product.</strong> Made for a sample accessibility report. It has deliberate problems. Please do not enter real information.</div>",
+       "summary": "Fix any of the following: Some page content is not contained by landmarks",
+       "data": "{\"isIframe\":false}"
+      }
+     ],
+     "shot": "sign-in-region.png"
+    }
+   ],
+   "incomplete": [],
+   "passes": 31
+  },
+  "keyboard": {
+   "stops": [
+    {
+     "i": 0,
+     "sel": "a.skip",
+     "name": "Skip to content",
+     "href": "#main",
+     "x": 12,
+     "y": 44,
+     "w": 138,
+     "h": 40,
+     "inView": true,
+     "hidden": false,
+     "outline": "",
+     "shadow": "",
+     "focusVisible": true
+    },
+    {
+     "i": 1,
+     "sel": "a",
+     "name": "Sign in",
+     "href": "sign-in.html",
+     "x": 894,
+     "y": 57,
+     "w": 50,
+     "h": 24,
+     "inView": true,
+     "hidden": false,
+     "outline": "",
+     "shadow": "",
+     "focusVisible": false
+    },
+    {
+     "i": 2,
+     "sel": "a",
+     "name": "Book a visit",
+     "href": "book.html",
+     "x": 972,
+     "y": 57,
+     "w": 82,
+     "h": 24,
+     "inView": true,
+     "hidden": false,
+     "outline": "",
+     "shadow": "",
+     "focusVisible": false
+    },
+    {
+     "i": 3,
+     "sel": "a",
+     "name": "Results and bills",
+     "href": "record.html",
+     "x": 1082,
+     "y": 57,
+     "w": 117,
+     "h": 24,
+     "inView": true,
+     "hidden": false,
+     "outline": "",
+     "shadow": "",
+     "focusVisible": false
+    },
+    {
+     "i": 4,
+     "sel": "input#email",
+     "name": "",
+     "href": "",
+     "x": 192,
+     "y": 285,
+     "w": 410,
+     "h": 50,
+     "inView": true,
+     "hidden": false,
+     "outline": "",
+     "shadow": "",
+     "focusVisible": true
+    },
+    {
+     "i": 5,
+     "sel": "input#pass",
+     "name": "",
+     "href": "",
+     "x": 192,
+     "y": 377,
+     "w": 410,
+     "h": 50,
+     "inView": true,
+     "hidden": false,
+     "outline": "",
+     "shadow": "",
+     "focusVisible": true
+    },
+    {
+     "i": 6,
+     "sel": "button.eye",
+     "name": "",
+     "href": "",
+     "x": 558,
+     "y": 383,
+     "w": 38,
+     "h": 38,
+     "inView": true,
+     "hidden": false,
+     "outline": "",
+     "shadow": "",
+     "focusVisible": false
+    },
+    {
+     "i": 7,
+     "sel": "button.btn",
+     "name": "Sign in",
+     "href": "",
+     "x": 192,
+     "y": 441,
+     "w": 85,
+     "h": 46,
+     "inView": true,
+     "hidden": false,
+     "outline": "",
+     "shadow": "",
+     "focusVisible": false
+    },
+    {
+     "i": 8,
+     "none": true
+    },
+    {
+     "i": 9,
+     "sel": "a.skip",
+     "name": "Skip to content",
+     "href": "#main",
+     "x": 12,
+     "y": 44,
+     "w": 138,
+     "h": 40,
+     "inView": true,
+     "hidden": false,
+     "outline": "",
+     "shadow": "",
+     "focusVisible": true
+    }
+   ],
+   "count": 10
+  },
+  "mobile320": {
+   "viewport": 320,
+   "scrollWidth": 320,
+   "horizontalScroll": false,
+   "overflowing": [
+    "a.skip -889px"
+   ]
+  },
+  "zoom200": {
+   "viewport": 683,
+   "scrollWidth": 683,
+   "horizontalScroll": false,
+   "overflowing": [
+    "a.skip -889px"
+   ]
+  }
+ },
+ {
+  "name": "book",
+  "url": "sample-product/book.html",
+  "when": "2026-12-26T15:24:42.196Z",
+  "facts": {
+   "title": "Book a visit - Willowmere sample portal",
+   "lang": "en",
+   "viewport": "width=device-width, initial-scale=1",
+   "headings": [
+    "H1 Book a visit",
+    "H2 1. Day and time",
+    "H2 2. Patient details"
+   ],
+   "landmarks": {
+    "header": 1,
+    "nav": 0,
+    "main": 1,
+    "footer": 0
+   },
+   "navLabels": [],
+   "skipLink": "Skip to content",
+   "images": 0,
+   "imagesNoAlt": 0,
+   "imagesEmptyAlt": 0,
+   "svgsNoName": 0,
+   "newTabLinks": 0,
+   "newTabNoWarning": 0,
+   "vagueLinks": [],
+   "duplicateIds": [],
+   "smallTargets": [],
+   "smallTargetCount": 0,
+   "autoplay": 0,
+   "animations": 0,
+   "inputs": [
+    {
+     "type": "text",
+     "id": "name",
+     "label": "",
+     "placeholder": "Full name",
+     "autocomplete": "",
+     "required": false
+    },
+    {
+     "type": "text",
+     "id": "dob",
+     "label": "",
+     "placeholder": "Date of birth",
+     "autocomplete": "",
+     "required": false
+    },
+    {
+     "type": "text",
+     "id": "phone",
+     "label": "",
+     "placeholder": "Mobile number",
+     "autocomplete": "",
+     "required": false
+    },
+    {
+     "type": "text",
+     "id": "ins",
+     "label": "",
+     "placeholder": "Insurance member ID",
+     "autocomplete": "",
+     "required": false
+    },
+    {
+     "type": "select-one",
+     "id": "why",
+     "label": "Reason for visit",
+     "placeholder": "",
+     "autocomplete": "",
+     "required": false
+    }
+   ]
+  },
+  "axe": {
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "count": 2,
+     "nodes": [
+      {
+       "target": "section:nth-child(1) > .hint",
+       "html": "<p class=\"hint\">Visits last about 20 minutes. All times are Central Time.</p>",
+       "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground color: #93a3a1, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+       "data": "{\"fgColor\":\"#93a3a1\",\"bgColor\":\"#ffffff\",\"contrastRatio\":2.62,\"fontSize\":\"10.5pt (14px)\",\"fontWeight\":\"normal\",\"messageKey\":null,\"expectedContrastRatio\":\"4.5:1\"}"
+      },
+      {
+       "target": "section:nth-child(2) > .hint",
+       "html": "<p class=\"hint\">Please enter details as they appear on your insurance card.</p>",
+       "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground color: #93a3a1, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+       "data": "{\"fgColor\":\"#93a3a1\",\"bgColor\":\"#ffffff\",\"contrastRatio\":2.62,\"fontSize\":\"10.5pt (14px)\",\"fontWeight\":\"normal\",\"messageKey\":null,\"expectedContrastRatio\":\"4.5:1\"}"
+      }
+     ],
+     "shot": "book-color-contrast.png"
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "help": "All page content should be contained by landmarks",
+     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+     "tags": [
+      "best-practice"
+     ],
+     "count": 1,
+     "nodes": [
+      {
+       "target": ".demo",
+       "html": "<div class=\"demo\" role=\"note\"><strong>Fictional product.</strong> Made for a sample accessibility report. It has deliberate problems. Please do not enter real information.</div>",
+       "summary": "Fix any of the following: Some page content is not contained by landmarks",
+       "data": "{\"isIframe\":false}"
+      }
+     ],
+     "shot": "book-region.png"
+    }
+   ],
+   "incomplete": [],
+   "passes": 33
+  },
+  "keyboard": {
+   "stops": [
+    {
+     "i": 0,
+     "sel": "a.skip",
+     "name": "Skip to content",
+     "href": "#main",
+     "x": 12,
+     "y": 44,
+     "w": 138,
+     "h": 40,
+     "inView": true,
+     "hidden": false,
+     "outline": "1px auto rgb(0, 95, 204)",
+     "shadow": "",
+     "focusVisible": true
+    },
+    {
+     "i": 1,
+     "sel": "a",
+     "name": "Sign in",
+     "href": "sign-in.html",
+     "x": 894,
+     "y": 57,
+     "w": 50,
+     "h": 24,
+     "inView": true,
+     "hidden": false,
+     "outline": "1px auto rgb(0, 95, 204)",
+     "shadow": "",
+     "focusVisible": true
+    },
+    {
+     "i": 2,
+     "sel": "a",
+     "name": "Book a visit",
+     "href": "book.html",
+     "x": 972,
+     "y": 57,
+     "w": 82,
+     "h": 24,
+     "inView": true,
+     "hidden": false,
+     "outline": "1px auto rgb(0, 95, 204)",
+     "shadow": "",
+     "focusVisible": true
+    },
+    {
+     "i": 3,
+     "sel": "a",
+     "name": "Results and bills",
+     "href": "record.html",
+     "x": 1082,
+     "y": 57,
+     "w": 117,
+     "h": 24,
+     "inView": true,
+     "hidden": false,
+     "outline": "1px auto rgb(0, 95, 204)",
+     "shadow": "",
+     "focusVisible": true
+    },
+    {
+     "i": 4,
+     "sel": "input#name",
+     "name": "",
+     "href": "",
+     "x": 719,
+     "y": 352,
+     "w": 455,
+     "h": 50,
+     "inView": true,
+     "hidden": false,
+     "outline": "1px auto rgb(0, 95, 204)",
+     "shadow": "",
+     "focusVisible": true
+    },
+    {
+     "i": 5,
+     "sel": "input#dob",
+     "name": "",
+     "href": "",
+     "x": 719,
+     "y": 416,
+     "w": 455,
+     "h": 50,
+     "inView": true,
+     "hidden": false,
+     "outline": "1px auto rgb(0, 95, 204)",
+     "shadow": "",
+     "focusVisible": true
+    },
+    {
+     "i": 6,
+     "sel": "input#phone",
+     "name": "",
+     "href": "",
+     "x": 719,
+     "y": 480,
+     "w": 455,
+     "h": 50,
+     "inView": true,
+     "hidden": false,
+     "outline": "1px auto rgb(0, 95, 204)",
+     "shadow": "",
+     "focusVisible": true
+    },
+    {
+     "i": 7,
+     "sel": "input#ins",
+     "name": "",
+     "href": "",
+     "x": 719,
+     "y": 544,
+     "w": 455,
+     "h": 50,
+     "inView": true,
+     "hidden": false,
+     "outline": "1px auto rgb(0, 95, 204)",
+     "shadow": "",
+     "focusVisible": true
+    },
+    {
+     "i": 8,
+     "sel": "select#why",
+     "name": "New problem Follow-up Vaccination",
+     "href": "",
+     "x": 719,
+     "y": 636,
+     "w": 455,
+     "h": 50,
+     "inView": true,
+     "hidden": false,
+     "outline": "1px auto rgb(0, 95, 204)",
+     "shadow": "",
+     "focusVisible": true
+    },
+    {
+     "i": 9,
+     "sel": "button.btn",
+     "name": "Review booking",
+     "href": "",
+     "x": 719,
+     "y": 732,
+     "w": 141,
+     "h": 46,
+     "inView": true,
+     "hidden": false,
+     "outline": "1px auto rgb(0, 95, 204)",
+     "shadow": "",
+     "focusVisible": true
+    },
+    {
+     "i": 10,
+     "none": true
+    },
+    {
+     "i": 11,
+     "sel": "a.skip",
+     "name": "Skip to content",
+     "href": "#main",
+     "x": 12,
+     "y": 44,
+     "w": 138,
+     "h": 40,
+     "inView": true,
+     "hidden": false,
+     "outline": "1px auto rgb(0, 95, 204)",
+     "shadow": "",
+     "focusVisible": true
+    }
+   ],
+   "count": 12
+  },
+  "mobile320": {
+   "viewport": 320,
+   "scrollWidth": 320,
+   "horizontalScroll": false,
+   "overflowing": [
+    "a.skip -889px"
+   ]
+  },
+  "zoom200": {
+   "viewport": 683,
+   "scrollWidth": 683,
+   "horizontalScroll": false,
+   "overflowing": [
+    "a.skip -889px"
+   ]
+  }
+ },
+ {
+  "name": "record",
+  "url": "sample-product/record.html",
+  "when": "2026-12-26T15:24:42.256Z",
+  "facts": {
+   "title": "Results and bills - Willowmere sample portal",
+   "lang": "en",
+   "viewport": "width=device-width, initial-scale=1",
+   "headings": [
+    "H1 Results and bills",
+    "H2 Blood test, February 2, 2027",
+    "H2 Pay a bill"
+   ],
+   "landmarks": {
+    "header": 1,
+    "nav": 0,
+    "main": 1,
+    "footer": 0
+   },
+   "navLabels": [],
+   "skipLink": "Skip to content",
+   "images": 0,
+   "imagesNoAlt": 0,
+   "imagesEmptyAlt": 0,
+   "svgsNoName": 0,
+   "newTabLinks": 0,
+   "newTabNoWarning": 0,
+   "vagueLinks": [],
+   "duplicateIds": [],
+   "smallTargets": [],
+   "smallTargetCount": 0,
+   "autoplay": 0,
+   "animations": 0,
+   "inputs": [
+    {
+     "type": "text",
+     "id": "amt",
+     "label": "Amount to pay (US dollars)",
+     "placeholder": "",
+     "autocomplete": "",
+     "required": false
+    }
+   ]
+  },
+  "axe": {
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "count": 1,
+     "nodes": [
+      {
+       "target": ".hint",
+       "html": "<p class=\"hint\">Your care team has reviewed these results.</p>",
+       "summary": "Fix any of the following: Element has insufficient color contrast of 2.62 (foreground color: #93a3a1, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+       "data": "{\"fgColor\":\"#93a3a1\",\"bgColor\":\"#ffffff\",\"contrastRatio\":2.62,\"fontSize\":\"10.5pt (14px)\",\"fontWeight\":\"normal\",\"messageKey\":null,\"expectedContrastRatio\":\"4.5:1\"}"
+      }
+     ],
+     "shot": "record-color-contrast.png"
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "help": "All page content should be contained by landmarks",
+     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+     "tags": [
+      "best-practice"
+     ],
+     "count": 1,
+     "nodes": [
+      {
+       "target": ".demo",
+       "html": "<div class=\"demo\" role=\"note\"><strong>Fictional product.</strong> Made for a sample accessibility report. It has deliberate problems. Please do not enter real information.</div>",
+       "summary": "Fix any of the following: Some page content is not contained by landmarks",
+       "data": "{\"isIframe\":false}"
+      }
+     ],
+     "shot": "record-region.png"
+    }
+   ],
+   "incomplete": [],
+   "passes": 40
+  },
+  "keyboard": {
+   "stops": [
+    {
+     "i": 0,
+     "sel": "a.skip",
+     "name": "Skip to content",
+     "href": "#main",
+     "x": 12,
+     "y": 44,
+     "w": 138,
+     "h": 40,
+     "inView": true,
+     "hidden": false,
+     "outline": "1px auto rgb(0, 95, 204)",
+     "shadow": "",
+     "focusVisible": true
+    },
+    {
+     "i": 1,
+     "sel": "a",
+     "name": "Sign in",
+     "href": "sign-in.html",
+     "x": 894,
+     "y": 57,
+     "w": 50,
+     "h": 24,
+     "inView": true,
+     "hidden": false,
+     "outline": "1px auto rgb(0, 95, 204)",
+     "shadow": "",
+     "focusVisible": true
+    },
+    {
+     "i": 2,
+     "sel": "a",
+     "name": "Book a visit",
+     "href": "book.html",
+     "x": 972,
+     "y": 57,
+     "w": 82,
+     "h": 24,
+     "inView": true,
+     "hidden": false,
+     "outline": "1px auto rgb(0, 95, 204)",
+     "shadow": "",
+     "focusVisible": true
+    },
+    {
+     "i": 3,
+     "sel": "a",
+     "name": "Results and bills",
+     "href": "record.html",
+     "x": 1082,
+     "y": 57,
+     "w": 117,
+     "h": 24,
+     "inView": true,
+     "hidden": false,
+     "outline": "1px auto rgb(0, 95, 204)",
+     "shadow": "",
+     "focusVisible": true
+    },
+    {
+     "i": 4,
+     "sel": "div.scrollx",
+     "name": "Blood test results",
+     "href": "",
+     "x": 192,
+     "y": 301,
+     "w": 982,
+     "h": 196,
+     "inView": true,
+     "hidden": false,
+     "outline": "1px auto rgb(0, 95, 204)",
+     "shadow": "",
+     "focusVisible": true
+    },
+    {
+     "i": 5,
+     "sel": "input#amt",
+     "name": "40.00",
+     "href": "",
+     "x": 192,
+     "y": 723,
+     "w": 410,
+     "h": 50,
+     "inView": true,
+     "hidden": false,
+     "outline": "1px auto rgb(0, 95, 204)",
+     "shadow": "",
+     "focusVisible": true
+    },
+    {
+     "i": 6,
+     "sel": "button.btn",
+     "name": "Pay bill",
+     "href": "",
+     "x": 192,
+     "y": 787,
+     "w": 86,
+     "h": 46,
+     "inView": true,
+     "hidden": false,
+     "outline": "1px auto rgb(0, 95, 204)",
+     "shadow": "",
+     "focusVisible": true
+    },
+    {
+     "i": 7,
+     "none": true
+    },
+    {
+     "i": 8,
+     "sel": "a.skip",
+     "name": "Skip to content",
+     "href": "#main",
+     "x": 12,
+     "y": 44,
+     "w": 138,
+     "h": 40,
+     "inView": true,
+     "hidden": false,
+     "outline": "1px auto rgb(0, 95, 204)",
+     "shadow": "",
+     "focusVisible": true
+    }
+   ],
+   "count": 9
+  },
+  "mobile320": {
+   "viewport": 320,
+   "scrollWidth": 476,
+   "horizontalScroll": true,
+   "overflowing": [
+    "a.skip -889px",
+    "table.grid 346px",
+    "tbody 346px",
+    "tr.h 346px",
+    "td 346px",
+    "tr 346px",
+    "td 346px",
+    "tr 346px"
+   ]
+  },
+  "zoom200": {
+   "viewport": 683,
+   "scrollWidth": 683,
+   "horizontalScroll": false,
+   "overflowing": [
+    "a.skip -889px"
+   ]
+  }
+ }
+]

@@ -156,7 +156,8 @@ PAGES = [
   },
 ]
 
-HUB_EXTRA = [("websites", "Websites for local businesses", "A modern website for a restaurant, clinic, gym or shop. Free preview before you pay, $499 one payment.", "../websites/")]
+HUB_EXTRA = [("healthcare-accessibility", "Healthcare accessibility audits", "Keyboard and screen reader testing for patient portals, booking, intake forms and clinic websites. Free first check, $750 audit, and a sample report to read first.", "healthcare-accessibility/"),
+             ("websites", "Websites for local businesses", "A modern website for a restaurant, clinic, gym or shop. Free preview before you pay, $499 one payment.", "../websites/")]
 
 CSS = """
 <style>
@@ -216,7 +217,7 @@ CSS = """
     .cards, .steps { grid-template-columns: 1fr; }
     .proof div { grid-template-columns: 1fr; gap: 6px; }
     .nav .bar .btn { padding: 10px 14px; font-size: 13px; }
-    .logo .full { display: none; }
+    .logo .full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   }
 </style>"""
 
