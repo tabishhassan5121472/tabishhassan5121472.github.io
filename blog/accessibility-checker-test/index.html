@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility checker test: it found 3 of 13 problems</title>
+<meta name="description" content="Accessibility checker test: I planted 13 problems in a made-up patient portal. The automated scan found 3 and missed all 5 high-priority ones.">
+<link rel="canonical" href="https://tabishapps.com/blog/accessibility-checker-test/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="Accessibility checker test: I planted 13 problems in a patient portal. The scanner found 3.">
+<meta property="og:description" content="An automated accessibility scan found 3 of 13 planted problems in a made-up patient portal and none of the 5 high-priority ones. A keyboard and a few hand checks found the rest.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/accessibility-checker-test/">
+<meta property="og:image" content="https://tabishapps.com/blog/accessibility-checker-test/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/accessibility-checker-test/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/accessibility-checker-test/#article", "headline": "Accessibility checker test: I planted 13 problems in a patient portal. The scanner found 3.", "description": "Accessibility checker test: I planted 13 problems in a made-up patient portal. The automated scan found 3 and missed all 5 high-priority ones.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/accessibility-checker-test/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/accessibility-checker-test/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Accessibility checker test: I planted 13 problems in a patient portal. The scann", "item": "https://tabishapps.com/blog/accessibility-checker-test/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the best free accessibility checker?", "acceptedAnswer": {"@type": "Answer", "text": "axe-core, WAVE and Lighthouse are free and widely used, and Lighthouse runs axe-core rules inside Chrome. I only tested axe-core here, so I cannot rank them. Whichever you pick, add a keyboard pass, because all of them read the code and none of them uses the page."}}, {"@type": "Question", "name": "Can an accessibility checker make a website meet WCAG?", "acceptedAnswer": {"@type": "Answer", "text": "No. A checker can show some failures. It cannot show that a page has none. In this test the scan passed 104 rule checks on pages where a keyboard user could not book a visit."}}, {"@type": "Question", "name": "How many problems does an automated accessibility checker find?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how you count and on the page. Here it was 3 of 13 planted problems. The UK government's audit found 40% for the best tool on its test page. Deque reports 57% when counting total issue volume."}}, {"@type": "Question", "name": "Is a WCAG checker Chrome extension enough?", "acceptedAnswer": {"@type": "Answer", "text": "It is a good first step and not enough alone. An extension scans the page you are looking at in its current state. Errors, pop-up windows and timeouts only appear when someone uses the page, so check those by hand."}}, {"@type": "Question", "name": "How do I check a website for accessibility by hand?", "acceptedAnswer": {"@type": "Answer", "text": "Start with the keyboard. Do your main task with Tab, Enter, Space and Escape only. Then send forms with mistakes, zoom to 400%, and check that nothing is shown by color alone. After that, try a screen reader."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Test</span><span>27 December 2026</span><span>10 min read</span></div>
+  <h1>Accessibility checker test: I planted 13 problems in a patient portal. The scanner found 3.</h1>
+  <ul class="summary">
+    <li><b>The test:</b> I built three pages of a made-up patient portal (sign in, book a visit, results and bills) with 13 accessibility problems in them. Then I ran an automated accessibility checker, axe-core, and after that a keyboard pass and a few checks by hand.</li>
+    <li><b>The result:</b> the scan found 3 of the 13 problems. It found none of the 5 high-priority ones, including a booking calendar that cannot be used without a mouse.</li>
+    <li><b>The advice:</b> run the scanner, because it is free and fast. Then put the mouse away and finish your main task with the keyboard. That second step found most of what the scan missed.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: the automated scan found 3 of 13 planted accessibility problems (a button with no name, faint help text, missing page language) and missed 10, including all 5 high-priority ones." width="1200" height="675">
+    <figcaption>All 13 planted problems. Green was found by the automated scan. Red was found only by keyboard and hand checks.</figcaption>
+  </figure>
+
+  <p class="lede">An accessibility checker gives a page a clean report in a few seconds, and a clean report feels like the job is done. I wanted to know how much a clean report really tells you. So I made a small patient portal, put known problems in it, and counted what the checker saw.</p>
+  <p><b>Read this first.</b> This is one made-up portal with problems I planted on purpose. The result, 3 of 13, is true of these three pages. It is not a rate for real products, and another set of planted problems would give another number. Also, no person has tested these pages with a screen reader yet. I say more about both limits below.</p>
+
+  <h2>What is an accessibility checker, and what did I test?</h2>
+  <p>An accessibility checker is a program that reads a web page and reports problems that would stop people with disabilities from using it. The rules it checks come mostly from WCAG, the Web Content Accessibility Guidelines. I used <a href="https://github.com/dequelabs/axe-core">axe-core</a>, a free and widely used engine. Several browser extensions and testing tools are built on it.</p>
+  <ul>
+    <li><b>The pages:</b> a fictional clinic portal with three pages. Sign in. Book a visit, with a calendar, time slots, a form and a confirmation window. Results and bills, with a lab table, a payment box and an automatic sign-out. The clinic and the patient are invented.</li>
+    <li><b>The problems:</b> 13, written down before any test ran. I chose ones I have seen in real booking and account pages. I ranked 5 as high priority because they stop a task or hide health information, 6 as medium and 2 as low.</li>
+    <li><b>The scan:</b> axe-core 4.14.1 with its default rules, in Chrome 159 on macOS, on 26 December 2026. It ran once on each page as the page loads.</li>
+    <li><b>The other checks:</b> a script pressed Tab through every page and recorded each stop. It then walked through the booking: it sent the form with answers missing, opened the confirmation window, pressed Escape and pressed Tab again. It left the results page alone until the page signed out. It also loaded each page at 320 pixels wide. These are the steps a person does with a keyboard. I scripted them so the output is saved.</li>
+  </ul>
+  <p>I built the pages and the test scripts with an AI assistant's help. Every number here comes from the saved output of the scan and the scripts.</p>
+
+  <h2>What did the accessibility checker find?</h2>
+  <p>Three things, and each report was correct:</p>
+  <ul>
+    <li><b>The show-password button has no name.</b> It holds only an eye icon, so a screen reader can say only "button". The scan rated this critical.</li>
+    <li><b>Small help text is too faint.</b> The gray text has a contrast of 2.62 to 1 against white. Text of that size needs 4.5 to 1.</li>
+    <li><b>The sign-in page does not state its language.</b> The <code>html</code> tag has no <code>lang</code> value, so a screen reader may read the page with the wrong voice.</li>
+  </ul>
+  <p>The scan also made one more report: the yellow "fictional product" notice sits outside the page's main areas. That notice belongs to the sample, not to the portal, so I did not count it either way. Across the three pages, 104 rule checks passed. The scan's list of items that need a human to review was empty.</p>
+
+  <h2>What did it miss?</h2>
+  <p>Ten of the 13, including all five that I ranked high priority.</p>
+  <table>
+    <thead><tr><th>Planted problem</th><th>Priority</th><th>Found by scan?</th><th>What found it</th></tr></thead>
+    <tbody>
+      <tr><td>The calendar cannot be used without a mouse</td><td>High</td><td>No</td><td>Pressing Tab: no day ever gets focus</td></tr>
+      <tr><td>Lab results show high or normal by color only</td><td>High</td><td>No</td><td>Reading the table: the status cell is an empty colored dot</td></tr>
+      <tr><td>The patient is signed out with no warning</td><td>High</td><td>No</td><td>Waiting: sign-out came after 121 seconds</td></tr>
+      <tr><td>Booking errors do not say what is wrong</td><td>High</td><td>No</td><td>Sending the form with answers missing</td></tr>
+      <tr><td>The confirmation window leaves keyboard users behind</td><td>High</td><td>No</td><td>Opening it, then pressing Tab and Escape</td></tr>
+      <tr><td>Free and full times look the same without color</td><td>Medium</td><td>No</td><td>Looking at the time slots</td></tr>
+      <tr><td>Keyboard position is invisible on the sign-in page</td><td>Medium</td><td>No</td><td>Pressing Tab and looking</td></tr>
+      <tr><td>Field names disappear when you type</td><td>Medium</td><td>No</td><td>Typing in the form</td></tr>
+      <tr><td>The show-password button has no name</td><td>Medium</td><td>Yes</td><td>The scan</td></tr>
+      <tr><td>The payment box is cut off on small screens</td><td>Medium</td><td>No</td><td>Loading the page at 320 pixels wide</td></tr>
+      <tr><td>Small help text is too faint</td><td>Medium</td><td>Yes</td><td>The scan</td></tr>
+      <tr><td>The browser is not told what personal fields are for</td><td>Low</td><td>No</td><td>Reading the form code</td></tr>
+      <tr><td>The sign-in page does not state its language</td><td>Low</td><td>Yes</td><td>The scan</td></tr>
+    </tbody>
+  </table>
+  <p>The worst one is the first. On the booking page, Tab goes from the menu straight to the "Full name" box. None of the 14 days can be reached, and the times only appear after a day is chosen. A person who cannot use a mouse cannot book a visit at all. The scan report for that page listed faint text and nothing else.</p>
+
+  <figure>
+    <img src="errors.jpg" alt="Screenshot of the sample booking form after sending it with answers missing. Two boxes have a red border and one line of text says: Please fix the highlighted fields." width="993" height="1100" loading="lazy">
+    <figcaption>The form after sending it with the phone, insurance ID and day missing. One vague message, red borders as the only pointer, and no word about the missing day.</figcaption>
+  </figure>
+
+  <h2>Why does a scanner miss problems like these?</h2>
+  <p>Not because the tool is bad. A scan reads the code of a page at one moment. It does not use the page. Most of the misses come from that.</p>
+  <ul>
+    <li><b>It cannot see what is not there.</b> Each calendar day is a plain <code>div</code> that listens for a click. To a program, a <code>div</code> with a number in it is just text. Nothing in the code says "this was meant to be a button".</li>
+    <li><b>It does not act.</b> The vague error message does not exist until someone sends the form. The confirmation window does not exist until the form is valid. The sign-out does not happen until two minutes pass. The scan ran on the page as it loads, so it never met these states.</li>
+    <li><b>It cannot judge meaning.</b> A red dot next to a glucose result is an empty <code>span</code> with a background color. Empty elements are common and harmless. Only a person knows that this one carries a warning.</li>
+    <li><b>Some rules pass on a technicality.</b> The four booking fields have no visible label, only placeholder text that vanishes with the first letter. But the placeholder still gives each field a name in the browser's accessibility data, so the "fields need a name" rule passes. The name exists. The problem for a sighted person with a poor memory is a different one.</li>
+    <li><b>It tested one screen size.</b> The payment box is 460 pixels wide. At 320 pixels the page becomes 476 pixels wide and scrolls sideways. The scan ran at desktop width, where nothing is cut off.</li>
+  </ul>
+
+  <figure>
+    <img src="dialog.jpg" alt="Screenshot of the sample booking page with the Confirm your visit window open. The blue keyboard focus ring is still on the Review booking button behind the window." width="1400" height="1145" loading="lazy">
+    <figcaption>The confirmation window is open, but keyboard focus is still on the button behind it. Tab keeps moving through the form underneath, and Escape does not close the window.</figcaption>
+  </figure>
+
+  <h2>Is 3 of 13 a normal result for an accessibility checker?</h2>
+  <p>It is low, and my sample explains part of that. I planted many problems that depend on behavior, because booking and account pages are full of behavior. A page of articles and images would give a scanner more to find. Two public studies give useful context.</p>
+  <ul>
+    <li><b>The UK government's tool audit.</b> The Government Digital Service put 142 barriers into a test page and ran 13 automated tools on it. The best tool found 40% of them. The axe version of that time found 29%. The page was last updated in 2018, so the tools have changed since.</li>
+    <li><b>Deque's own study.</b> Deque, the company behind axe-core, reported in 2021 that automated tests found 57% of issues. That figure counts the total volume of issues across more than 2,000 audits. One faint color used on 200 lines counts 200 times. One calendar that locks out keyboard users counts once.</li>
+  </ul>
+  <p>Both numbers can be true together with mine. Counted by volume, a scanner finds a lot, because the problems it can see repeat on every page. Counted by "can a person finish the task", it can find much less. On my booking page, the scanner's count and the patient's experience had almost nothing in common.</p>
+  <p>The W3C says the same thing in plain words on its page about choosing tools: "Tools cannot check all accessibility aspects automatically."</p>
+
+  <figure>
+    <img src="results.jpg" alt="Screenshot of the sample lab results table. The status column shows only green and red dots, with a red dot next to a fasting glucose result of 128." width="1400" height="446" loading="lazy">
+    <figcaption>The red dot is the only sign that the glucose result is high. There is no text for a screen reader, or for someone who cannot tell red from green.</figcaption>
+  </figure>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>It is not a rate for real websites.</b> I chose the 13 problems. Someone who planted 13 missing image descriptions would see the scanner find all 13.</li>
+    <li><b>No screen reader test by a person.</b> Where I say what a screen reader would meet, that comes from the page code and from the names Chrome gives to assistive technology. Nobody has yet listened to these pages with VoiceOver, NVDA or JAWS.</li>
+    <li><b>One tool, default settings.</b> I ran axe-core once per page as it loads. Tools that click through a page, or guided tests that ask a person questions, can find more.</li>
+    <li><b>One browser and one day.</b> Chrome 159 on macOS. I did not test Safari, Firefox, a real phone, voice control or a screen magnifier.</li>
+    <li><b>Three small pages.</b> No PDFs, videos or emails, which are common trouble spots in real portals.</li>
+  </ul>
+
+  <h2>What should you do?</h2>
+  <ul>
+    <li><b>Keep running the scanner.</b> Its three reports here were right, and each fix is a few lines. Put it in your build so those problems never come back.</li>
+    <li><b>Then do the main task with the keyboard only.</b> Tab, Shift+Tab, Enter, Space, Escape and the arrow keys. Can you reach every control? Can you always see where you are? This takes about ten minutes per task and would have found 3 of the 10 misses here: the calendar, the invisible focus and the confirmation window.</li>
+    <li><b>Make mistakes on purpose.</b> Send every form empty. Is each problem named in words, next to its field?</li>
+    <li><b>Ask what color is doing.</b> If a status, an error or a free slot is shown by color alone, add a word.</li>
+    <li><b>Zoom to 400%, or set the window to 320 pixels wide.</b> Nothing should need sideways scrolling.</li>
+    <li><b>Leave the page alone.</b> If it signs people out, it should warn first and let them stay.</li>
+    <li><b>Do not treat a clean scan as proof.</b> It means the scanner found nothing. It does not mean people can use the page.</li>
+  </ul>
+  <p>Forms and loading behavior are where most of this hides, and they also affect speed. Our <a href="/blog/lazy-loading-images-test/">lazy loading test</a> and <a href="/blog/http-cache-control-test/">Cache-Control test</a> measure that side of the same pages.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>What is the best free accessibility checker?</h3><p>axe-core, WAVE and Lighthouse are free and widely used, and Lighthouse runs axe-core rules inside Chrome. I only tested axe-core here, so I cannot rank them. Whichever you pick, add a keyboard pass, because all of them read the code and none of them uses the page.</p><h3>Can an accessibility checker make a website meet WCAG?</h3><p>No. A checker can show some failures. It cannot show that a page has none. In this test the scan passed 104 rule checks on pages where a keyboard user could not book a visit.</p><h3>How many problems does an automated accessibility checker find?</h3><p>It depends on how you count and on the page. Here it was 3 of 13 planted problems. The UK government's audit found 40% for the best tool on its test page. Deque reports 57% when counting total issue volume.</p><h3>Is a WCAG checker Chrome extension enough?</h3><p>It is a good first step and not enough alone. An extension scans the page you are looking at in its current state. Errors, pop-up windows and timeouts only appear when someone uses the page, so check those by hand.</p><h3>How do I check a website for accessibility by hand?</h3><p>Start with the keyboard. Do your main task with Tab, Enter, Space and Escape only. Then send forms with mistakes, zoom to 400%, and check that nothing is shown by color alone. After that, try a screen reader.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>Deque: <a href="https://github.com/dequelabs/axe-core">axe-core on GitHub</a> and <a href="https://www.deque.com/blog/automated-testing-study-identifies-57-percent-of-digital-accessibility-issues/">the 2021 study that reports 57%</a>.</li>
+    <li>UK Government Digital Service: <a href="https://alphagov.github.io/accessibility-tool-audit/">accessibility tool audit</a> (142 barriers, 13 tools, last updated April 2018).</li>
+    <li>W3C: <a href="https://www.w3.org/WAI/test-evaluate/tools/selecting/">Selecting Web Accessibility Evaluation Tools</a> and <a href="https://www.w3.org/TR/WCAG21/">WCAG 2.1</a>.</li>
+    <li>Raw output of this test: the axe-core results and the keyboard and journey checks for each page, saved as JSON on 26 Dec 2026.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-27.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/mp3-vs-aac-test/"><b>MP3 vs AAC: 128 kbps cuts everything above 16.7 kHz, Apple AAC keeps 18.3</b><span>Test · Web performance</span></a><a class="r" href="/blog/how-long-to-crack-a-password/"><b>How long to crack a password? My Mac guessed 16 million a second</b><span>Test · Web performance</span></a><a class="r" href="/blog/qr-code-damage-test/"><b>QR code damage test: scans worked at 4-21% covered, not the 7-30% on the label</b><span>Test · Web performance</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
