@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emoji length in JavaScript: 3,963 emoji counted</title>
+<meta name="description" content="Emoji length tested on all 3,963 Unicode 18.0 emoji: a family is 11 in JavaScript, 67% are longer than 2, and reversing the Pakistan flag gives North Korea.">
+<link rel="canonical" href="https://tabishapps.com/blog/emoji-length-test/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="Emoji length: a family emoji is 11 characters in JavaScript, but 1 to a person">
+<meta property="og:description" content="A family emoji is 11 characters in JavaScript, 7 in Python, 25 bytes in UTF-8 and 1 to a person. 67% of all emoji are longer than 2, and reversing the Pakistan flag gives the North Korea flag.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/emoji-length-test/">
+<meta property="og:image" content="https://tabishapps.com/blog/emoji-length-test/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/emoji-length-test/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/emoji-length-test/#article", "headline": "Emoji length: a family emoji is 11 characters in JavaScript, but 1 to a person", "description": "Emoji length tested on all 3,963 Unicode 18.0 emoji: a family is 11 in JavaScript, 67% are longer than 2, and reversing the Pakistan flag gives North Korea.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/emoji-length-test/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/emoji-length-test/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Emoji length: a family emoji is 11 characters in JavaScript, but 1 to a person", "item": "https://tabishapps.com/blog/emoji-length-test/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long is an emoji in JavaScript?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the emoji. A simple smile is 2 ( .length ), a thumbs up with a skin tone is 4, a flag is 4 and a family is 11. Of the 3,963 emoji in Unicode 18.0, 67% are longer than 2 and the longest is 15."}}, {"@type": "Question", "name": "Why is the length of an emoji more than 1?", "acceptedAnswer": {"@type": "Answer", "text": "JavaScript counts 16-bit units and Python counts code points, and most emoji are made of several parts: a base symbol, a skin tone, an invisible joiner or two flag letters. A person still sees one symbol."}}, {"@type": "Question", "name": "How do I count emoji as one character?", "acceptedAnswer": {"@type": "Answer", "text": "Count graphemes. Use Intl.Segmenter in JavaScript, String.count in Swift, or a library that follows Unicode's UAX #29 rules in Python."}}, {"@type": "Question", "name": "How many bytes is an emoji?", "acceptedAnswer": {"@type": "Answer", "text": "A simple emoji is 4 bytes in UTF-8. Combined emoji are more: 8 for a flag or a skin-tone thumbs up, 25 for a family and 35 for the longest one I found."}}, {"@type": "Question", "name": "Why does an emoji make my SMS more expensive?", "acceptedAnswer": {"@type": "Answer", "text": "One emoji forces the message into UCS-2, where a segment holds 70 characters instead of 160 (67 and 153 when a long message is split). A 160-character message becomes 3 segments."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Test</span><span>28 December 2026</span><span>7 min read</span></div>
+  <h1>Emoji length: a family emoji is 11 characters in JavaScript, but 1 to a person</h1>
+  <ul class="summary">
+    <li><b>The test:</b> I measured the length of every emoji in the official Unicode 18.0 list (3,963 emoji) in JavaScript, Python and Swift, in bytes and in "characters", and then reversed and cut some strings.</li>
+    <li><b>The result:</b> every emoji is one symbol to a person, but in JavaScript only 1 in 3 has length 2. A family emoji is 11, the longest is 15, and the median is 4. In Python 70% are longer than 1. Reversing the Pakistan flag by code points gives the flag of North Korea.</li>
+    <li><b>The advice:</b> never count, cut or reverse text with <code>.length</code> or <code>len()</code>. Count "graphemes" with <code>Intl.Segmenter</code> in JavaScript or <code>count</code> in Swift.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: length of one emoji in JavaScript. Letter a 1, smile 2, thumbs up with skin tone 4, flag 4, woman technologist 5, family of four 11, kiss with two skin tones 15." width="1200" height="675">
+    <figcaption>The JavaScript <code>.length</code> of one emoji. All of them look like a single symbol on screen.</figcaption>
+  </figure>
+
+  <p class="lede">What is the emoji length? The honest answer is "it depends who is counting", and that is the cause of cut-off messages, wrong character counters and garbled text in many apps. I counted all of them, on my own Mac, with the code anyone can run.</p>
+
+  <h2>What is the emoji length in code?</h2>
+  <p>Text has several different lengths. A person sees one symbol (a "grapheme"). Unicode stores it as one or more numbers called code points. JavaScript counts in 16-bit units, so many code points count as two. A file or network message counts in bytes, and UTF-8 uses 1 to 4 bytes per code point. The Unicode rules for what a user sees as one character are in <a href="https://www.unicode.org/reports/tr29/">UAX #29</a>, and <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length">MDN</a> says plainly that <code>String.length</code> counts UTF-16 code units.</p>
+  <p>Here is the same set of emoji counted five ways. "Symbols" is what a person sees. The others are what code sees.</p>
+  <table>
+    <tr><th>Emoji</th><th>Symbols</th><th>Code points (Python <code>len</code>)</th><th>JavaScript <code>.length</code></th><th>UTF-8 bytes</th></tr>
+    <tr><td>a (control)</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><td>😀 smile</td><td>1</td><td>1</td><td>2</td><td>4</td></tr>
+    <tr><td>❤️ red heart</td><td>1</td><td>2</td><td>2</td><td>6</td></tr>
+    <tr><td>👍🏽 thumbs up, medium skin</td><td>1</td><td>2</td><td>4</td><td>8</td></tr>
+    <tr><td>🇵🇰 flag of Pakistan</td><td>1</td><td>2</td><td>4</td><td>8</td></tr>
+    <tr><td>👩‍💻 woman technologist</td><td>1</td><td>3</td><td>5</td><td>11</td></tr>
+    <tr><td>👨‍👩‍👧‍👦 family of four</td><td>1</td><td>7</td><td>11</td><td>25</td></tr>
+    <tr><td>👩🏽‍❤️‍💋‍👨🏻 kiss, two skin tones</td><td>1</td><td>10</td><td>15</td><td>35</td></tr>
+  </table>
+  <p>Swift's <code>String.count</code> returned 1 for every one of these eight emoji, because Swift counts what a person sees. JavaScript's <code>Intl.Segmenter</code> did the same.</p>
+
+  <h2>How many emoji are longer than "2"?</h2>
+  <p>Many people assume an emoji is "2 characters in JavaScript". I tested that against the official file <a href="https://unicode.org/Public/emoji/latest/emoji-test.txt">emoji-test.txt</a> from Unicode (version 18.0, dated 30 April 2026). It lists 3,963 fully-qualified emoji.</p>
+  <table>
+    <tr><th>JavaScript <code>.length</code></th><th>Emoji</th><th>Share</th></tr>
+    <tr><td>1</td><td>60</td><td>1.5%</td></tr>
+    <tr><td>2</td><td>1,243</td><td>31%</td></tr>
+    <tr><td>3 to 15</td><td>2,660</td><td>67%</td></tr>
+  </table>
+  <p>The median length is 4 and the maximum is 15. In Python, 1,193 emoji (30%) have <code>len</code> 1 and 2,770 (70%) are longer, up to 10. The longest in UTF-8 is 35 bytes. Every one of the 3,963 counted as exactly 1 symbol with <code>Intl.Segmenter</code>.</p>
+  <p>The reason is that most new emoji are built from parts: a base emoji, a skin tone, an invisible joiner (ZWJ) and a flag is two "regional indicator" letters. The <a href="https://www.unicode.org/reports/tr51/">Unicode emoji specification</a> describes these sequences.</p>
+
+  <h2>What breaks when you reverse or cut an emoji?</h2>
+  <p>I ran the same string, <code>Hi 👨‍👩‍👧‍👦 🇵🇰</code>, through three kinds of reverse.</p>
+  <table>
+    <tr><th>Method</th><th>Result</th></tr>
+    <tr><td><code>split('').reverse()</code> (JavaScript units)</td><td>broken characters (lone halves of pairs)</td></tr>
+    <tr><td><code>[...text].reverse()</code> or Python <code>text[::-1]</code> (code points)</td><td>🇰🇵 👦‍👧‍👩‍👨 iH</td></tr>
+    <tr><td><code>Intl.Segmenter</code> by symbol</td><td>🇵🇰 👨‍👩‍👧‍👦 iH (correct)</td></tr>
+  </table>
+  <p>The middle row is the surprise. The code-point reverse looks fine, but <b>the Pakistan flag turned into the flag of North Korea</b>, because a flag is two letters (PK) and reversing them gives KP. The family also came out as four separate people. Cutting is no safer: <code>"🇵🇰".slice(0,2)</code> gave only the half-flag 🇵, and cutting the family at 5 units gave a single man.</p>
+
+  <h2>Why do emoji make a text message cost more?</h2>
+  <p>This part is a calculation, not a carrier test. Twilio's documentation says a plain SMS fits <a href="https://www.twilio.com/docs/glossary/what-is-gsm-7-character-encoding">160 characters</a> (GSM-7), but a message with any character outside that set, such as one emoji, switches to <a href="https://www.twilio.com/docs/glossary/what-is-ucs-2-character-encoding">UCS-2</a> with 70 per segment (67 when a long message is split). I applied those limits:</p>
+  <table>
+    <tr><th>Text length</th><th>Segments, plain text</th><th>Segments, with one emoji</th></tr>
+    <tr><td>60</td><td>1</td><td>1</td></tr>
+    <tr><td>100</td><td>1</td><td>2</td></tr>
+    <tr><td>160</td><td>1</td><td>3</td></tr>
+    <tr><td>200</td><td>2</td><td>3</td></tr>
+  </table>
+  <p>One emoji can triple the number of segments you are billed for. Each emoji also counts as more than one of the 70 units, so the true limit is lower still.</p>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>One machine, a few languages.</b> I used Node 26, Python 3.9 and Swift on a Mac. Other languages count in their own way: Rust, Go and Java count bytes, code points or UTF-16 units, so check yours.</li>
+    <li><b>The SMS table is arithmetic, not a measurement.</b> Carriers and apps differ, and some replace emoji with images.</li>
+    <li><b>The Swift check used 8 emoji, not all 3,963.</b> The all-emoji counts used JavaScript and Python only.</li>
+    <li><b>Fonts differ.</b> Some systems cannot draw newer sequences and show their parts side by side. Counting is not affected, but what you see is.</li>
+    <li><b>The list changes.</b> Unicode adds emoji every year, so the 3,963 will grow. The idea does not change.</li>
+  </ul>
+
+  <h2>How should you count emoji correctly?</h2>
+  <ul>
+    <li><b>JavaScript:</b> <code>[...new Intl.Segmenter().segment(text)].length</code> counts what people see. Avoid <code>text.length</code> for anything shown to a user.</li>
+    <li><b>Swift:</b> <code>text.count</code> is already correct.</li>
+    <li><b>Python:</b> <code>len()</code> counts code points, so it is not enough. A library that follows UAX #29, such as the <code>regex</code> module with <code>\X</code>, counts symbols.</li>
+    <li><b>Databases and limits:</b> set field limits in bytes or symbols on purpose, and test with 👨‍👩‍👧‍👦. A "20 character" column can hold only one family.</li>
+    <li><b>If you store data in files,</b> the encoding matters as much: the same care applies when choosing a <a href="/blog/json-vs-csv-test/">data format</a>.</li>
+  </ul>
+
+  <h2>FAQ</h2><section class="faq"><h3>How long is an emoji in JavaScript?</h3><p>It depends on the emoji. A simple smile is 2 (<code>.length</code>), a thumbs up with a skin tone is 4, a flag is 4 and a family is 11. Of the 3,963 emoji in Unicode 18.0, 67% are longer than 2 and the longest is 15.</p><h3>Why is the length of an emoji more than 1?</h3><p>JavaScript counts 16-bit units and Python counts code points, and most emoji are made of several parts: a base symbol, a skin tone, an invisible joiner or two flag letters. A person still sees one symbol.</p><h3>How do I count emoji as one character?</h3><p>Count graphemes. Use <code>Intl.Segmenter</code> in JavaScript, <code>String.count</code> in Swift, or a library that follows Unicode's UAX #29 rules in Python.</p><h3>How many bytes is an emoji?</h3><p>A simple emoji is 4 bytes in UTF-8. Combined emoji are more: 8 for a flag or a skin-tone thumbs up, 25 for a family and 35 for the longest one I found.</p><h3>Why does an emoji make my SMS more expensive?</h3><p>One emoji forces the message into UCS-2, where a segment holds 70 characters instead of 160 (67 and 153 when a long message is split). A 160-character message becomes 3 segments.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>Unicode Consortium: <a href="https://unicode.org/Public/emoji/latest/emoji-test.txt">emoji-test.txt</a> (version 18.0), <a href="https://www.unicode.org/reports/tr29/">UAX #29, text segmentation</a> and <a href="https://www.unicode.org/reports/tr51/">UTS #51, Unicode emoji</a>.</li>
+    <li>MDN Web Docs: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length">String.length</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter">Intl.Segmenter</a>.</li>
+    <li>Twilio: <a href="https://www.twilio.com/docs/glossary/what-is-gsm-7-character-encoding">GSM-7</a> and <a href="https://www.twilio.com/docs/glossary/what-is-ucs-2-character-encoding">UCS-2</a> segment limits.</li>
+    <li>Test scripts and raw results: <code>emoji.js</code>, <code>all.js</code>, <code>demo.js</code>, <code>emoji.py</code>, <code>e.swift</code>, <code>sms.py</code>, run on 28 Dec 2026.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-28.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/accessibility-checker-test/"><b>Accessibility checker test: I planted 13 problems in a patient portal. The scanner found 3.</b><span>Test · Web performance</span></a><a class="r" href="/blog/chrome-memory-usage-test/"><b>Chrome memory usage: one CNN page took 970 MB, Hacker News took 30 MB</b><span>Test · Web performance</span></a><a class="r" href="/blog/mp3-vs-aac-test/"><b>MP3 vs AAC: 128 kbps cuts everything above 16.7 kHz, Apple AAC keeps 18.3</b><span>Test · Web performance</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
