@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR code colors test: which colors still scan?</title>
+<meta name="description" content="I tested 17 QR code colour pairs with blur and noise. Red, orange and inverted codes scanned. Red on green, red on blue and blue on purple failed.">
+<link rel="canonical" href="https://tabishapps.com/blog/qr-code-colors-test/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="QR code colors test: 13 of 17 colour pairs scanned fine. Red on green did not">
+<meta property="og:description" content="QR code colors test: 13 of 17 colour pairs held up under blur and noise. Contrast decides, not colour. Red on green, red on blue and blue on purple failed.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/qr-code-colors-test/">
+<meta property="og:image" content="https://tabishapps.com/blog/qr-code-colors-test/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/qr-code-colors-test/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/qr-code-colors-test/#article", "headline": "QR code colors test: 13 of 17 colour pairs scanned fine. Red on green did not", "description": "I tested 17 QR code colour pairs with blur and noise. Red, orange and inverted codes scanned. Red on green, red on blue and blue on purple failed.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/qr-code-colors-test/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/qr-code-colors-test/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "QR code colors test: 13 of 17 colour pairs scanned fine. Red on green did not", "item": "https://tabishapps.com/blog/qr-code-colors-test/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the best colors for a QR code?", "acceptedAnswer": {"@type": "Answer", "text": "Dark colours on white, such as black, navy, dark green or dark red, work best. In my test they scanned as well as black on white. What matters is the brightness difference between the two colours, not the colour itself."}}, {"@type": "Question", "name": "Can a QR code be colored?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In my test 13 of 17 colour pairs, including red, orange, green and pink on white, held up under blur and noise. Red on green, red on blue and blue on purple failed."}}, {"@type": "Question", "name": "Can you invert QR code colors?", "acceptedAnswer": {"@type": "Answer", "text": "Apple's scanner read white on black, white on navy and yellow on black without trouble. Some other scanner apps only read dark on light, so test an inverted code on several phones before printing."}}, {"@type": "Question", "name": "How much contrast does a QR code need?", "acceptedAnswer": {"@type": "Answer", "text": "Keep the contrast ratio above about 2:1. Pairs near 1.1:1 to 1.4:1 failed or were weak in my test, while 2:1 and above held up. Use a higher ratio for small or distant codes."}}, {"@type": "Question", "name": "Does the logo colour matter in a QR code?", "acceptedAnswer": {"@type": "Answer", "text": "Barely. The size of the logo matters. A solid square in the middle could cover about 9% at level M and 19% to 23% at level H, whatever its colour."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Test</span><span>29 December 2026</span><span>6 min read</span></div>
+  <h1>QR code colors test: 13 of 17 colour pairs scanned fine. Red on green did not</h1>
+  <ul class="summary">
+    <li><b>The test:</b> I made the same QR code in 17 colour pairs, blurred it and added camera-style noise, and checked how much each pair could take before the macOS scanner failed. I also tried 6 gradients and 4 logo colours at all four error-correction levels.</li>
+    <li><b>The result:</b> 13 of 17 pairs held up as well as black on white, including red, orange, green, pink and inverted (light on dark) codes. Yellow on white was weak. Red on green, red on blue and blue on purple failed with a little blur or noise.</li>
+    <li><b>The advice:</b> pick any colour you like, but keep the light and dark parts clearly different in brightness. Stay above about 2:1 contrast, and always test the final print with two phones.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: QR codes in eight colour pairs. Red on white, orange on white, white on black and black on red scan. Yellow on white is weak. Red on green, red on blue and blue on purple fail. 13 of 17 colour pairs held up under blur and noise." width="1200" height="675">
+    <figcaption>Colour does not matter for a QR code. Brightness contrast does.</figcaption>
+  </figure>
+
+  <p class="lede">Most QR code generators let you pick any colour. Plenty of guides say "black on white only" and others say "any colour works". I wanted to know which one is true, and how far you can go before a code stops scanning.</p>
+
+  <p>The short version is that a scanner does not see colour. It turns the picture into light and dark first, then reads the pattern. So two colours can look very different to you and still look the same to the scanner. That is why red on blue fails and orange on white does not.</p>
+
+  <h2>How did I test QR code colors?</h2>
+  <ul>
+    <li><b>The code:</b> one web address, 33 characters (<code>https://example.com/menu/table-12</code>), made with Apple's QR generator at error-correction level M, 8 pixels per square.</li>
+    <li><b>The pairs:</b> 17 colour pairs, from black on white to nasty ones like red on blue. For each I worked out the <a href="https://www.w3.org/TR/WCAG21/#dfn-contrast-ratio">WCAG contrast ratio</a>, a number from 1:1 (no difference) to 21:1 (black on white).</li>
+    <li><b>The scanner:</b> the barcode reader built into macOS (Apple Vision), plus a second one, Core Image, for the clean images.</li>
+    <li><b>The stress:</b> a clean picture is too easy. So I blurred each code in steps of half a pixel and added random noise, like a phone camera in dim light. A pair counts as "holding up" at the largest blur where 9 of 10 noisy copies still scanned. I also found the most noise (with no blur) that 9 of 10 copies survived.</li>
+    <li><b>The rule I set first:</b> "Scans" means it survived blur 3 or more and noise 50 or more. "Weak" is below that. "Fails" means it did not survive blur 1.</li>
+  </ul>
+
+  <h2>Which QR code colors still scan?</h2>
+  <p>Almost all of them, as long as one colour is clearly darker than the other. Here is every pair. "Blur" is the largest blur that 9 of 10 noisy copies survived. "Noise" is the largest noise level, on a 0 to 255 brightness scale.</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Colour pair</th><th>Contrast</th><th>Max blur</th><th>Max noise</th><th>Verdict</th></tr></thead>
+    <tbody><tr><td>Black on white</td><td>21.0:1</td><td>3.5</td><td>120</td><td>Scans</td></tr><tr><td>Navy on white</td><td>14.8:1</td><td>3.5</td><td>120</td><td>Scans</td></tr><tr><td>Dark green on white</td><td>7.4:1</td><td>3.5</td><td>120</td><td>Scans</td></tr><tr><td>Red on white</td><td>4.9:1</td><td>3.5</td><td>120</td><td>Scans</td></tr><tr><td>Blue on white</td><td>5.7:1</td><td>3.5</td><td>120</td><td>Scans</td></tr><tr><td>Orange on white</td><td>2.6:1</td><td>3.5</td><td>100</td><td>Scans</td></tr><tr><td>Green on white</td><td>2.4:1</td><td>3.5</td><td>100</td><td>Scans</td></tr><tr><td>Light grey on white</td><td>1.9:1</td><td>3.0</td><td>50</td><td>Scans</td></tr><tr><td>Pink on white</td><td>2.0:1</td><td>3.0</td><td>60</td><td>Scans</td></tr><tr><td>Yellow on white</td><td>1.4:1</td><td>2.5</td><td>50</td><td>Weak</td></tr><tr><td>White on black (inverted)</td><td>21.0:1</td><td>3.0</td><td>120</td><td>Scans</td></tr><tr><td>Yellow on black (inverted)</td><td>15.3:1</td><td>3.0</td><td>120</td><td>Scans</td></tr><tr><td>Black on yellow</td><td>15.3:1</td><td>3.5</td><td>120</td><td>Scans</td></tr><tr><td>Black on red</td><td>4.2:1</td><td>3.0</td><td>80</td><td>Scans</td></tr><tr><td>Red on green</td><td>1.4:1</td><td>0.0</td><td>20</td><td>Fails</td></tr><tr><td>Red on blue</td><td>1.1:1</td><td>none</td><td>0</td><td>Fails</td></tr><tr><td>Blue on purple</td><td>1.1:1</td><td>none</td><td>0</td><td>Fails</td></tr></tbody>
+  </table></div>
+  <figure>
+    <img src="figure.jpg" alt="All 17 QR code colour pairs shown as small codes, each with its contrast ratio and a verdict: scans, weak or fails." width="1200" height="780" loading="lazy">
+    <figcaption>All 17 pairs, with contrast and verdict.</figcaption>
+  </figure>
+
+  <h2>How much contrast does a QR code need?</h2>
+  <p>In this test the line sat between about 1.4:1 and 1.9:1. Light grey on white (1.9:1) and pink on white (2.0:1) both survived the stress. Yellow on white (1.4:1) got weak, and red on green (1.4:1) failed with a little blur. Red on blue and blue on purple, both near 1.1:1, only scanned when the picture was perfect. With the second scanner, Core Image, they did not scan even then.</p>
+  <p>I ran a second check with a plain grey ramp, from black to light grey on white, in 16 steps. Every step down to a contrast of 1.3:1 scanned on a clean image. So on a perfect picture the limit is very low. The limit moves up fast once the picture gets worse, which is what happens with a phone camera in a shop or on a bus stop.</p>
+
+  <h2>Does an inverted QR code work?</h2>
+  <p>Yes, in this test. White on black, white on navy and yellow on black all scanned as well as normal codes. Apple's scanner reads both. Some other scanner apps are known to read only dark-on-light codes, so I would not print an inverted code for the public without testing it. I did not test those apps.</p>
+
+  <h2>Do gradients and logo colours matter?</h2>
+  <ul>
+    <li><b>Gradients:</b> six dark-to-colour gradients scanned on a clean image with both scanners: navy to purple, dark blue to teal, red to orange, purple to pink, black to light grey and blue to yellow. The dark end must stay dark enough everywhere.</li>
+    <li><b>Logo colour:</b> I put a solid square in the middle and grew it until the code failed. The colour of the square barely changed the limit. At level M it was 9% for white, red and black and 11% for grey. At level H it was 19% to 23%. The size is what matters, and it matches our <a href="/blog/qr-code-damage-test/">QR code damage test</a>: 4% at level L, 9% at M, 14% at Q and about 21% at H.</li>
+  </ul>
+
+  <h2>What surprised me?</h2>
+  <ul>
+    <li><b>On a clean image, nearly everything scans.</b> If you only test on your screen, you will think any colour is fine. Add blur and noise and the weak pairs show up.</li>
+    <li><b>Hue is not the problem.</b> Red on white (4.9:1) was as good as black on white. Red on green looks very different to you, but has the same brightness, so a scanner sees a grey blob.</li>
+    <li><b>Yellow is a trap.</b> Yellow on white looks fine on a screen but is the lightest of the common colours, so it was the weakest of the white backgrounds.</li>
+  </ul>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>One scanner family.</b> Both decoders are Apple's. Google's ML Kit, ZXing and other camera apps may be stricter, especially for inverted codes.</li>
+    <li><b>Simulated cameras.</b> Blur and random noise are a rough copy of a phone camera. They do not include glare, tilt, curved surfaces or print texture.</li>
+    <li><b>Screen colours, not print.</b> Printed inks, paper colour and shiny finishes change contrast. Check a real print.</li>
+    <li><b>One short address at one size.</b> A longer text makes a bigger grid with smaller squares, which tolerates less blur.</li>
+  </ul>
+
+  <h2>What should you do with QR code colors?</h2>
+  <ul>
+    <li><b>Safe choice:</b> a dark colour on white or a very light colour. Navy, dark green, dark red and black all behaved the same.</li>
+    <li><b>Branded colours:</b> check the contrast ratio with any free checker. Stay above about 2:1, and above 3:1 if the code will be small or far away.</li>
+    <li><b>Avoid:</b> yellow or light grey on white, and any pair where both colours have the same brightness, such as red and green.</li>
+    <li><b>Always:</b> scan the final print with at least two different phones, in poor light, from a bit too far away.</li>
+  </ul>
+  <p>For another test of an everyday file choice, see our <a href="/blog/png-vs-jpg-vs-webp-vs-avif-test/">PNG vs JPG vs WebP vs AVIF test</a>.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>What are the best colors for a QR code?</h3><p>Dark colours on white, such as black, navy, dark green or dark red, work best. In my test they scanned as well as black on white. What matters is the brightness difference between the two colours, not the colour itself.</p><h3>Can a QR code be colored?</h3><p>Yes. In my test 13 of 17 colour pairs, including red, orange, green and pink on white, held up under blur and noise. Red on green, red on blue and blue on purple failed.</p><h3>Can you invert QR code colors?</h3><p>Apple's scanner read white on black, white on navy and yellow on black without trouble. Some other scanner apps only read dark on light, so test an inverted code on several phones before printing.</p><h3>How much contrast does a QR code need?</h3><p>Keep the contrast ratio above about 2:1. Pairs near 1.1:1 to 1.4:1 failed or were weak in my test, while 2:1 and above held up. Use a higher ratio for small or distant codes.</p><h3>Does the logo colour matter in a QR code?</h3><p>Barely. The size of the logo matters. A solid square in the middle could cover about 9% at level M and 19% to 23% at level H, whatever its colour.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>W3C: <a href="https://www.w3.org/TR/WCAG21/#dfn-contrast-ratio">WCAG 2.1 definition of contrast ratio</a> (the formula I used).</li>
+    <li>Denso Wave: <a href="https://www.qrcode.com/en/about/error_correction.html">QR Code error correction</a>.</li>
+    <li>Wikipedia: <a href="https://en.wikipedia.org/wiki/QR_code">QR code</a>.</li>
+    <li>Apple: <a href="https://developer.apple.com/documentation/vision/vndetectbarcodesrequest">VNDetectBarcodesRequest</a> and <a href="https://developer.apple.com/documentation/coreimage/cidetector">CIDetector</a>.</li>
+  </ul>
+  <p>Test code: AI agents helped write the Swift test harness; the numbers come from running it on a Mac.</p>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-29.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/emoji-length-test/"><b>Emoji length: a family emoji is 11 characters in JavaScript, but 1 to a person</b><span>Test · Web performance</span></a><a class="r" href="/blog/accessibility-checker-test/"><b>Accessibility checker test: I planted 13 problems in a patient portal. The scanner found 3.</b><span>Test · Web performance</span></a><a class="r" href="/blog/chrome-memory-usage-test/"><b>Chrome memory usage: one CNN page took 970 MB, Hacker News took 30 MB</b><span>Test · Web performance</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
