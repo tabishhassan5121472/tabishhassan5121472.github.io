@@ -48,7 +48,7 @@ CLUSTER = {
     "gta-6-update": "trending",
     "social-security-double-payment-explanation": "trending",
     "add-subtitles-to-video-offline-mac": "local-ai", "local-llm-macbook-long-context": "local-ai",
-    "small-business-website-cost": "business", "how-long-to-build-an-app": "business", "how-much-does-a-mobile-app-cost": "business", "how-much-does-it-cost-to-keep-a-website-running": "business", "how-much-does-an-ecommerce-website-cost": "business",
+    "small-business-website-cost": "business", "how-long-to-build-an-app": "business", "how-much-does-a-mobile-app-cost": "business", "how-much-does-it-cost-to-keep-a-website-running": "business", "how-much-does-an-ecommerce-website-cost": "business", "how-much-does-it-cost-to-maintain-an-app": "business",
 }
 CLUSTER_NAME = {"ai-coding": "AI coding agents", "local-ai": "Local AI on the Mac",
                 "build-with-ai": "Building apps with AI", "web": "Web performance", "business": "Guides for businesses", "trending": "Trending questions"}
