@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gmail attachment size limit: only 18.5 MB fits</title>
+<meta name="description" content="Gmail's attachment limit is 25 MB, but email adds 35% to every file. We measured: the biggest file that fits is 18.5 MB, and zipping photos saves 0%.">
+<link rel="canonical" href="https://tabishapps.com/blog/gmail-attachment-size-limit-test/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="Gmail attachment size limit: a 25 MB limit fits only an 18.5 MB file">
+<meta property="og:description" content="Every email attachment grows by 35% when it is sent, so Gmail's 25 MB limit fits an 18.5 MB file. Zip saves 52% on text, 10% on PDF and 0% on photos and video.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/gmail-attachment-size-limit-test/">
+<meta property="og:image" content="https://tabishapps.com/blog/gmail-attachment-size-limit-test/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/gmail-attachment-size-limit-test/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/gmail-attachment-size-limit-test/#article", "headline": "Gmail attachment size limit: a 25 MB limit fits only an 18.5 MB file", "description": "Gmail's attachment limit is 25 MB, but email adds 35% to every file. We measured: the biggest file that fits is 18.5 MB, and zipping photos saves 0%.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/gmail-attachment-size-limit-test/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/gmail-attachment-size-limit-test/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Gmail attachment size limit: a 25 MB limit fits only an 18.5 MB file", "item": "https://tabishapps.com/blog/gmail-attachment-size-limit-test/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the Gmail attachment size limit?", "acceptedAnswer": {"@type": "Answer", "text": "It is 25 MB for a personal Gmail account. Work and school accounts use a limit set by their administrator. Gmail turns attachments over the limit into Google Drive links."}}, {"@type": "Question", "name": "Why does Gmail say my file is too large when it is under 25 MB?", "acceptedAnswer": {"@type": "Answer", "text": "Email grows every attachment by about 35 to 37% when it is encoded. A file of about 18.5 MB becomes a 25 MB email, so a 20 MB file is already too big."}}, {"@type": "Question", "name": "How can I send a file larger than 25 MB?", "acceptedAnswer": {"@type": "Answer", "text": "Upload it to Google Drive or another file host and send the link. Gmail does this automatically when you attach a file that is too big."}}, {"@type": "Question", "name": "Does zipping a file make it smaller for email?", "acceptedAnswer": {"@type": "Answer", "text": "Only for text, spreadsheets and some PDFs. In my test, ZIP saved 52% on text and 10% on a PDF, but about 0% on JPEG, HEIC and MP4 files, which are already compressed."}}, {"@type": "Question", "name": "How many photos can I attach to one Gmail message?", "acceptedAnswer": {"@type": "Answer", "text": "Divide about 18 MB by the size of one photo. With 4 MB photos that is 4 photos, not 6."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Test</span><span>31 December 2026</span><span>6 min read</span></div>
+  <h1>Gmail attachment size limit: a 25 MB limit fits only an 18.5 MB file</h1>
+  <ul class="summary">
+    <li><b>The test:</b> I built real email messages with Python's standard email library, attached files from 1 MB to 20 MB, measured the size of what is actually sent, and then compressed five file types with ZIP.</li>
+    <li><b>The result:</b> every attachment grows by 35.1% (1.351 times) on its way. Google's own help page says "about 37%". So the largest file that fits in 25 MB is 18.5 MB. ZIP made a text file 52% smaller and a PDF 10% smaller, but photos and video 0%.</li>
+    <li><b>The advice:</b> treat 18 MB as your real limit, not 25. If a file is bigger, send a link (Google Drive, iCloud, any file host) instead of trying to zip it.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: a 10 MB file becomes a 13.5 MB email, an 18.5 MB file becomes 25.0 MB and just fits, a 20 MB file becomes 27.0 MB and is over the 25 MB limit." width="1200" height="675">
+    <figcaption>File size against the size of the email that carries it. The red line is the 25 MB limit.</figcaption>
+  </figure>
+
+  <p class="lede">What is the Gmail attachment size limit? Google says 25 MB. But people often see "file too large" with a 23 MB file, and the reason is a rule of email that most guides skip. I measured it on my own Mac.</p>
+
+  <h2>What is the Gmail attachment size limit?</h2>
+  <p>For personal Gmail accounts it is 25 MB. <a href="https://support.google.com/mail/answer/6584">Google's help page</a> says that if your total attachment size is above the limit, Gmail removes the attachment and adds it as a Google Drive link instead. For work and school accounts the limit is set by the administrator. On the Google Workspace page about <a href="https://support.google.com/a/answer/1366776">Gmail limits</a>, Google lists 50 MB for receiving email, and adds a footnote: those values are "the limit after encoding, which adds about a 37% increase."</p>
+  <p>That footnote is the whole story. A file is not sent as it is. Email can only carry text, so every attachment is turned into text (base64, defined in the <a href="https://www.rfc-editor.org/rfc/rfc2045">MIME standard</a>) and split into short lines. The text is bigger than the original file.</p>
+
+  <h2>How much bigger does an attachment get?</h2>
+  <p>I wrote a small script that builds a real email message (sender, subject, a short body and one attachment) with Python's <code>email</code> library, and measured the message in bytes. I used random data, so nothing could be shrunk on the way.</p>
+  <table>
+    <tr><th>File size</th><th>Email size</th><th>Growth</th></tr>
+    <tr><td>1 MB</td><td>1.35 MB</td><td>×1.351</td></tr>
+    <tr><td>5 MB</td><td>6.75 MB</td><td>×1.351</td></tr>
+    <tr><td>10 MB</td><td>13.51 MB</td><td>×1.351</td></tr>
+    <tr><td>15 MB</td><td>20.26 MB</td><td>×1.351</td></tr>
+    <tr><td>20 MB</td><td>27.02 MB</td><td>×1.351</td></tr>
+  </table>
+  <p>The growth is the same at every size, and it was the same when I split 10 MB across five attachments (also ×1.351). It does not depend on the file type. It is the base64 rule: every 3 bytes become 4 characters, plus a line break every 76 characters. My 35.1% is a little lower than Google's "about 37%", most likely because real messages carry more headers. Either way, the size of the effect is the same.</p>
+
+  <h2>What is the biggest file I can attach to Gmail?</h2>
+  <p>I searched for the largest file whose email stays at or under 25 MB.</p>
+  <ul>
+    <li><b>18.5 MB</b> if "25 MB" means 25,000,000 bytes.</li>
+    <li><b>19.4 MB</b> if it means 25 MiB (26,214,400 bytes).</li>
+  </ul>
+  <p>Google does not say which one Gmail uses for sending, so the safe answer is the smaller one: about <b>18 MB</b>. For the 50 MB receiving limit on Workspace, the same sum gives about 37 MB of file. A 24 MB video that "should fit" does not.</p>
+
+  <h2>How many photos can I send in one email?</h2>
+  <p>I made a 12-megapixel test photo (4032 × 3024) and saved it as HEIC and as JPEG. It was built from a macOS wallpaper with grain added, so it is not a real phone photo, but the sizes are in the normal range of 3 to 4 MB.</p>
+  <table>
+    <tr><th>File</th><th>File size</th><th>Email size</th><th>Fit in 25 MB</th></tr>
+    <tr><td>HEIC photo</td><td>4.16 MB</td><td>5.61 MB</td><td>4 photos (22.5 MB); a 5th makes it 28.1 MB</td></tr>
+    <tr><td>JPEG photo</td><td>3.59 MB</td><td>4.85 MB</td><td>5 photos (24.3 MB); a 6th makes it 29.1 MB</td></tr>
+  </table>
+  <p>If you read "you can attach 25 MB", it is easy to plan for six or seven photos. In my test the real number was four or five. With real phone photos, divide 18 MB by the size of your photos to get your number. A phone video of one minute is usually much bigger than 18 MB, so it will not fit at all.</p>
+
+  <h2>Does zipping a file help?</h2>
+  <p>Only if the file is not compressed yet. I compressed five files with ZIP (maximum level) and compared the sizes.</p>
+  <table>
+    <tr><th>File</th><th>Size</th><th>After ZIP</th><th>Saved</th></tr>
+    <tr><td>Plain text</td><td>7.61 MB</td><td>3.66 MB</td><td>52%</td></tr>
+    <tr><td>PDF (text report)</td><td>6.38 MB</td><td>5.75 MB</td><td>10%</td></tr>
+    <tr><td>JPEG photo</td><td>3.59 MB</td><td>3.58 MB</td><td>0.3%</td></tr>
+    <tr><td>HEIC photo</td><td>4.16 MB</td><td>4.16 MB</td><td>0%</td></tr>
+    <tr><td>MP4 video (10 s)</td><td>1.48 MB</td><td>1.48 MB</td><td>0.1%</td></tr>
+  </table>
+  <p>The reason: JPEG, HEIC and MP4 are already compressed, so a second compression finds nothing to remove. This matches the <a href="/blog/png-vs-jpg-vs-webp-vs-avif-test/">image format test</a>, where the format, not a zip, decided the size. Plain text, spreadsheets and some PDFs do shrink. The zipped file is also encoded for email, so it still grows by 35%.</p>
+
+  <h2>What should you do with a file that is too big?</h2>
+  <ul>
+    <li><b>Send a link.</b> Gmail does this for you when the file is over the limit, as a Google Drive link. Any file host works the same way.</li>
+    <li><b>Make the file smaller at the source.</b> Export the photo at a lower quality, or export the video again at a lower resolution. This works much better than ZIP.</li>
+    <li><b>Use ZIP only for text, documents or data.</b> It will not help with photos or video.</li>
+    <li><b>Do not plan for exactly 25 MB.</b> Keep the file under 18 MB.</li>
+  </ul>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>I did not send mail through Gmail.</b> I measured the size of the message that email software builds. Google confirms the 37% in its footnote, but its 25 MB sentence does not say whether sending counts the encoded size. The small gap between my 35% and Google's 37% shows that Gmail's own number may differ a little.</li>
+    <li><b>The photos and video are test files.</b> They came from a wallpaper with grain, not a camera. ZIP savings near 0% hold for any JPEG, HEIC or MP4, but exact sizes will differ.</li>
+    <li><b>One mail library.</b> Other apps may wrap lines in a slightly different way, which changes the overhead by about 1 point.</li>
+    <li><b>Limits can change.</b> Google says its limits may change without notice. The 35% does not change, because it is part of the email standard.</li>
+  </ul>
+  <p>AI helped write the test script; I ran it and checked the numbers myself.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>What is the Gmail attachment size limit?</h3><p>It is 25 MB for a personal Gmail account. Work and school accounts use a limit set by their administrator. Gmail turns attachments over the limit into Google Drive links.</p><h3>Why does Gmail say my file is too large when it is under 25 MB?</h3><p>Email grows every attachment by about 35 to 37% when it is encoded. A file of about 18.5 MB becomes a 25 MB email, so a 20 MB file is already too big.</p><h3>How can I send a file larger than 25 MB?</h3><p>Upload it to Google Drive or another file host and send the link. Gmail does this automatically when you attach a file that is too big.</p><h3>Does zipping a file make it smaller for email?</h3><p>Only for text, spreadsheets and some PDFs. In my test, ZIP saved 52% on text and 10% on a PDF, but about 0% on JPEG, HEIC and MP4 files, which are already compressed.</p><h3>How many photos can I attach to one Gmail message?</h3><p>Divide about 18 MB by the size of one photo. With 4 MB photos that is 4 photos, not 6.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>Google: <a href="https://support.google.com/mail/answer/6584">Send attachments with your Gmail message</a> (25 MB, Drive links).</li>
+    <li>Google Workspace Admin Help: <a href="https://support.google.com/a/answer/1366776">Gmail sending and receiving limits</a> (50 MB and 70 MB, "after encoding, which adds about a 37% increase").</li>
+    <li>IETF: <a href="https://www.rfc-editor.org/rfc/rfc2045">RFC 2045, MIME Part One</a> (base64 transfer encoding) and the Python <a href="https://docs.python.org/3/library/email.html">email library</a>.</li>
+    <li>Test script and raw results: <code>run.py</code> and <code>results.json</code>, run on a Mac on 31 Dec 2026.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-31.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/hhs-accessibility-rule-small-clinics/"><b>The HHS accessibility rule for small clinics and their software suppliers</b><span>Guide · Web performance</span></a><a class="r" href="/blog/qr-code-colors-test/"><b>QR code colors test: 13 of 17 colour pairs scanned fine. Red on green did not</b><span>Test · Web performance</span></a><a class="r" href="/blog/emoji-length-test/"><b>Emoji length: a family emoji is 11 characters in JavaScript, but 1 to a person</b><span>Test · Web performance</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
