@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HHS accessibility rule for small clinics: 2027 and 2028</title>
+<meta name="description" content="HHS accessibility rule in plain English: WCAG 2.1 AA by 11 May 2027 for 15 or more employees, 10 May 2028 for fewer. What to ask your software vendor.">
+<link rel="canonical" href="https://tabishapps.com/blog/hhs-accessibility-rule-small-clinics/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="The HHS accessibility rule for small clinics and their software suppliers">
+<meta property="og:description" content="Dates, who is covered, what WCAG 2.1 AA means in practice, and the questions clinics and suppliers should ask. Not legal advice.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/hhs-accessibility-rule-small-clinics/">
+<meta property="og:image" content="https://tabishapps.com/blog/hhs-accessibility-rule-small-clinics/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/hhs-accessibility-rule-small-clinics/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/hhs-accessibility-rule-small-clinics/#article", "headline": "The HHS accessibility rule for small clinics and their software suppliers", "description": "HHS accessibility rule in plain English: WCAG 2.1 AA by 11 May 2027 for 15 or more employees, 10 May 2028 for fewer. What to ask your software vendor.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/hhs-accessibility-rule-small-clinics/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/hhs-accessibility-rule-small-clinics/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "The HHS accessibility rule for small clinics and their software suppliers", "item": "https://tabishapps.com/blog/hhs-accessibility-rule-small-clinics/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the HHS web accessibility rule?", "acceptedAnswer": {"@type": "Answer", "text": "It is the part of HHS's 2024 Section 504 rule that sets a technical standard for websites and mobile apps. Recipients of HHS money must meet WCAG 2.1 levels A and AA by their date, subject to limited exceptions and defenses."}}, {"@type": "Question", "name": "Does the rule apply to a clinic with fewer than 15 employees?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if it receives HHS financial assistance. Its date is 10 May 2028 instead of 11 May 2027. Other Section 504 duties apply before that."}}, {"@type": "Question", "name": "Does a software vendor have to meet the HHS rule?", "acceptedAnswer": {"@type": "Answer", "text": "The duty is written for the recipient. A clinic cannot hand it off, so it needs suppliers whose tools meet the standard. A supplier that receives HHS money, or signs a contract promising the standard, has its own duties."}}, {"@type": "Question", "name": "Does the HHS digital accessibility rule require a VPAT?", "acceptedAnswer": {"@type": "Answer", "text": "I found no VPAT or accessibility report requirement in the web and mobile part of the regulation. A buyer may still ask for one."}}, {"@type": "Question", "name": "Has the Section 504 web accessibility deadline been delayed?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In May 2026 HHS moved both dates back one year, to 11 May 2027 and 10 May 2028. A lawsuit challenges that delay, and I found no ruling as of 31 December 2026."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Guide</span><span>31 December 2026</span><span>8 min read</span></div>
+  <h1>The HHS accessibility rule for small clinics and their software suppliers</h1>
+  <ul class="summary">
+    <li><b>The rule:</b> clinics and other organizations that get money from the US Department of Health and Human Services (HHS) must make their web content and mobile apps meet WCAG 2.1, levels A and AA.</li>
+    <li><b>The dates:</b> 11 May 2027 with 15 or more employees. 10 May 2028 with fewer than 15.</li>
+    <li><b>The advice:</b> list the screens patients use, ask each software supplier for specific answers in writing, and start testing now.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Card with the two dates of the HHS web accessibility rule: 11 May 2027 for 15 or more employees and 10 May 2028 for fewer than 15. Standard: WCAG 2.1 levels A and AA." width="1200" height="675">
+    <figcaption>The two dates, as they stood on 31 December 2026.</figcaption>
+  </figure>
+
+  <p class="lede">The HHS accessibility rule reaches further than many small clinics expect. It covers your website, and also the patient portal or booking tool that another company runs for you. This guide explains it for a clinic manager or a small software supplier, not for a lawyer.</p>
+  <p><b>This is not legal advice.</b> I am a software developer. I read the official texts on 31 December 2026 and put them in plain words. For a decision about your own organization, ask a lawyer.</p>
+
+  <h2>Who does the HHS accessibility rule apply to?</h2>
+  <p>It applies to "recipients" of HHS financial assistance. The <a href="https://www.ecfr.gov/current/title-45/section-84.10">definition</a> includes private organizations that receive it directly or through another recipient. It does not include the person who finally benefits, such as the patient.</p>
+  <ul>
+    <li><b>Medicare and Medicaid money counts.</b> The <a href="https://www.govinfo.gov/content/pkg/FR-2024-05-09/html/2024-09237.htm">2024 rule</a> cites a court decision that says so. In a <a href="https://www.govinfo.gov/content/pkg/FR-2024-05-06/html/2024-08711.htm">separate 2024 notice</a>, HHS also changed its long-held view and said Medicare Part B money counts too.</li>
+    <li><b>Small size does not remove the duty.</b> It only gives a later date.</li>
+    <li><b>No HHS money means this rule does not apply.</b> Other laws, such as the Americans with Disabilities Act, may still apply.</li>
+  </ul>
+  <p>What about the company that supplies the software? The duties are written for recipients. As I read the text, selling to a clinic does not by itself put a supplier under the rule. A supplier that receives HHS money itself can be covered. A contract can also place duties on you.</p>
+
+  <h2>When are the deadlines?</h2>
+  <table>
+    <thead><tr><th>Size of the recipient</th><th>Current date</th><th>Earlier date</th></tr></thead>
+    <tbody>
+      <tr><td>15 or more employees</td><td>11 May 2027</td><td>11 May 2026</td></tr>
+      <tr><td>Fewer than 15 employees</td><td>10 May 2028</td><td>10 May 2027</td></tr>
+    </tbody>
+  </table>
+  <p>HHS moved both dates back by one year in an <a href="https://www.govinfo.gov/content/pkg/FR-2026-05-11/html/2026-09266.htm">interim final rule published on 11 May 2026</a>. The official code shows the new dates in <a href="https://www.ecfr.gov/current/title-45/section-84.84">45 CFR 84.84</a>. If a page still says May 2026 for larger clinics, it is out of date.</p>
+  <p>The later date is not a pause. In the same notice, HHS says recipients still have an ongoing duty to make web and app services accessible under their other Section 504 obligations. It also notes that private people can sue under Section 504. If you are close to 15 employees, ask a lawyer how to count.</p>
+
+  <h2>What does WCAG 2.1 AA mean in practice?</h2>
+  <p>WCAG is the Web Content Accessibility Guidelines, a public standard from the W3C. <a href="https://www.w3.org/TR/WCAG21/">Version 2.1</a> has 30 checks at level A and 20 at level AA. The rule asks for both sets. Here is what some of them mean on a clinic site.</p>
+  <table>
+    <thead><tr><th>A patient must be able to</th><th>What it asks of the screen</th><th>WCAG item</th></tr></thead>
+    <tbody>
+      <tr><td>Book a visit without a mouse</td><td>Every control works with a keyboard</td><td>2.1.1</td></tr>
+      <tr><td>See where they are on the page</td><td>Keyboard focus is visible</td><td>2.4.7</td></tr>
+      <tr><td>Read the text</td><td>Normal text has a contrast of at least 4.5 to 1</td><td>1.4.3</td></tr>
+      <tr><td>Understand a lab result without seeing color</td><td>Color is not the only signal</td><td>1.4.1</td></tr>
+      <tr><td>Use a screen reader on buttons and fields</td><td>Each control has a name and a role</td><td>4.1.2</td></tr>
+      <tr><td>Fix a mistake in a form</td><td>The error is found and described in text</td><td>3.3.1</td></tr>
+      <tr><td>Zoom in or use a narrow screen</td><td>Content fits 320 pixels wide without sideways scrolling, with limited exceptions</td><td>1.4.10</td></tr>
+      <tr><td>Finish before a session times out</td><td>People can turn off, adjust or extend most time limits</td><td>2.2.1</td></tr>
+      <tr><td>Follow a video</td><td>Recorded video with sound has captions</td><td>1.2.2</td></tr>
+    </tbody>
+  </table>
+  <p>An automated scan helps, but it sees only part of this. In my <a href="/blog/accessibility-checker-test/">accessibility checker test</a>, a scan found 3 of 13 problems I had planted in a made-up patient portal. That is one sample, not a rate for real products. It still shows why someone has to try the tasks by hand. For an example of how findings can be written up, see the <a href="/services/healthcare-accessibility/sample-report/">sample report</a> for that made-up portal.</p>
+
+  <h2>What should a clinic ask its software supplier?</h2>
+  <p>The rule covers web content and apps you provide "directly or through contractual, licensing, or other arrangements". HHS wrote in 2024 that a recipient relying on third-party content this way must choose content that meets the requirements, and cannot delegate the duty away. Its examples include scheduling tools, reservation systems and payment systems built by outside companies.</p>
+  <p>So ask each supplier, in writing:</p>
+  <ol>
+    <li>Which parts of your product do our patients see? This includes pages opened from emails, pop-ups, forms and payment pages.</li>
+    <li>Have you tested those parts against WCAG 2.1 levels A and AA? When, on which version, and by whom?</li>
+    <li>How did you test? Scanner only, or also keyboard, zoom and screen reader?</li>
+    <li>Which problems do you know about today?</li>
+    <li>When will each one be fixed, and is that before our date?</li>
+    <li>What can a patient do meanwhile to finish the same task?</li>
+    <li>Will you put the standard and the fix dates in our contract?</li>
+    <li>Do you use another company's widget or app inside yours?</li>
+  </ol>
+
+  <h2>What should a supplier be ready to answer?</h2>
+  <p>Expect the questions above. A short, honest answer is more useful than a broad promise.</p>
+  <ul>
+    <li><b>A scope:</b> the screens and user tasks you checked, with the product version and the date.</li>
+    <li><b>A method:</b> the tools, browsers and screen readers used, and what you did not test.</li>
+    <li><b>A problem list:</b> each with the WCAG item, who it affects, how to repeat it and how you will fix it.</li>
+    <li><b>A plan:</b> dates for fixes, starting with anything that stops a patient finishing a task.</li>
+    <li><b>A contact:</b> where a clinic or patient reports a new problem.</li>
+  </ul>
+  <p>Some buyers ask for a VPAT. That is a template for describing how accessible a product is. A filled-in one is often called an accessibility conformance report. Fill it in only for what you have tested, and write "partially supports" where that is true.</p>
+
+  <h2>What does the rule not require?</h2>
+  <ul>
+    <li><b>No VPAT, audit or certificate.</b> I found none required in the <a href="https://www.ecfr.gov/current/title-45/part-84/subpart-I">web and mobile part of the regulation</a>. A clinic or buyer can still ask for one in a contract.</li>
+    <li><b>Not every old file.</b> The <a href="https://www.ecfr.gov/current/title-45/section-84.85">exceptions</a> include archived web content, and older PDF, word processor, slide and spreadsheet files. An old file stops being exempt if people still use it to apply for, get or take part in services.</li>
+    <li><b>Not every third-party post.</b> A public comment is exempt. A supplier working for you under a contract or licence is not that kind of third party.</li>
+    <li><b>Not a patient's own secured documents.</b> A password-protected PDF bill is one example. This exception is for documents. The portal screens around it are a different matter.</li>
+    <li><b>Not older social media posts</b> from before your date.</li>
+  </ul>
+  <p>There are also two limited defenses. A recipient may show that the work would fundamentally alter a program or cause an undue financial and administrative burden. The head of the organization, or a designee, must decide this and <a href="https://www.ecfr.gov/current/title-45/section-84.88">put the reasons in writing</a>, and the organization must still do what it can. Or it may show that a failure has so little effect that people with disabilities get the <a href="https://www.ecfr.gov/current/title-45/section-84.89">same information and transactions</a>, with similar ease, privacy and independence. Do not plan around either without legal advice. The rule also has a section on kiosks, which this guide does not cover.</p>
+
+  <h2>Could the HHS rule still change?</h2>
+  <p>Yes. Here is what I found on 31 December 2026.</p>
+  <ul>
+    <li><b>HHS plans more rulemaking.</b> The <a href="https://www.govinfo.gov/content/pkg/FR-2026-05-11/html/2026-09266.htm">May 2026 notice</a> says it will consider proposing changes, including to the web requirements. It also says that without a proposal or new reasons for delay, it expects to apply the new dates.</li>
+    <li><b>The government's rulemaking agenda</b> says HHS <a href="https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&amp;RIN=0945-AA30">contemplates a later proposal</a> that could make some provisions less burdensome. It gives no date. I did not find a published proposal.</li>
+    <li><b>A court case could bring back the earlier dates.</b> The National Federation of the Blind has <a href="https://www.courtlistener.com/docket/73378158/national-federation-of-the-blind-v-department-of-justice/">sued over the delay</a>. It asked for summary judgment in September 2026. I found no ruling in the public docket, where the latest filings I saw were from 25 November.</li>
+  </ul>
+  <p>So the date could move, the text could change, or a court could act. The work of letting a patient book with a keyboard is useful in every one of those cases.</p>
+
+  <h2>A short checklist for this month</h2>
+  <ul>
+    <li>Write down whether you receive HHS money, including Medicare or Medicaid.</li>
+    <li>Note your employee count and your date.</li>
+    <li>List every site, portal, booking tool, payment page and app patients use.</li>
+    <li>Name the supplier of each, and send the eight questions.</li>
+    <li>Try booking, signing in, reading a result and paying with the keyboard only.</li>
+    <li>Fix or work around anything that stops a task, then the rest.</li>
+    <li>Give patients a phone number or email for reporting a barrier.</li>
+    <li>Check the official sources again before your date.</li>
+  </ul>
+
+  <p><b>A note from me:</b> I do accessibility testing as paid work, described on my <a href="/services/healthcare-accessibility/">page for healthcare software</a>.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>What is the HHS web accessibility rule?</h3><p>It is the part of HHS's 2024 Section 504 rule that sets a technical standard for websites and mobile apps. Recipients of HHS money must meet WCAG 2.1 levels A and AA by their date, subject to limited exceptions and defenses.</p><h3>Does the rule apply to a clinic with fewer than 15 employees?</h3><p>Yes, if it receives HHS financial assistance. Its date is 10 May 2028 instead of 11 May 2027. Other Section 504 duties apply before that.</p><h3>Does a software vendor have to meet the HHS rule?</h3><p>The duty is written for the recipient. A clinic cannot hand it off, so it needs suppliers whose tools meet the standard. A supplier that receives HHS money, or signs a contract promising the standard, has its own duties.</p><h3>Does the HHS digital accessibility rule require a VPAT?</h3><p>I found no VPAT or accessibility report requirement in the web and mobile part of the regulation. A buyer may still ask for one.</p><h3>Has the Section 504 web accessibility deadline been delayed?</h3><p>Yes. In May 2026 HHS moved both dates back one year, to 11 May 2027 and 10 May 2028. A lawsuit challenges that delay, and I found no ruling as of 31 December 2026.</p></section>
+
+  <p>To repeat: this is a plain-English summary, not legal advice. Rules and court cases change, so check the sources and ask a lawyer about your own case.</p>
+
+  <h2>Sources</h2>
+  <p>All read on 31 December 2026.</p>
+  <ul>
+    <li>eCFR, 45 CFR Part 84: <a href="https://www.ecfr.gov/current/title-45/section-84.10">84.10 definitions</a>, <a href="https://www.ecfr.gov/current/title-45/section-84.84">84.84 requirements and dates</a>, <a href="https://www.ecfr.gov/current/title-45/section-84.85">84.85 exceptions</a>, <a href="https://www.ecfr.gov/current/title-45/section-84.88">84.88 duties</a>, <a href="https://www.ecfr.gov/current/title-45/section-84.89">84.89 minimal impact</a>.</li>
+    <li>Federal Register: <a href="https://www.govinfo.gov/content/pkg/FR-2024-05-09/html/2024-09237.htm">the 2024 Section 504 rule</a>, <a href="https://www.govinfo.gov/content/pkg/FR-2026-05-11/html/2026-09266.htm">the 2026 date extension</a> and <a href="https://www.govinfo.gov/content/pkg/FR-2024-05-06/html/2024-08711.htm">the 2024 notice on Medicare Part B</a>.</li>
+    <li>HHS: <a href="https://www.hhs.gov/civil-rights/for-individuals/disability/section-504-rehabilitation-act-of-1973/part-84-final-rule-fact-sheet/index.html">Part 84 final rule fact sheet</a> (last reviewed April 2024, so it predates the new dates).</li>
+    <li>Reginfo.gov: <a href="https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&amp;RIN=0945-AA30">rulemaking agenda entry 0945-AA30</a>.</li>
+    <li>CourtListener: <a href="https://www.courtlistener.com/docket/73378158/national-federation-of-the-blind-v-department-of-justice/">National Federation of the Blind v. Department of Justice, 1:26-cv-02007</a>.</li>
+    <li>W3C: <a href="https://www.w3.org/TR/WCAG21/">WCAG 2.1</a>.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-31.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/qr-code-colors-test/"><b>QR code colors test: 13 of 17 colour pairs scanned fine. Red on green did not</b><span>Test · Web performance</span></a><a class="r" href="/blog/emoji-length-test/"><b>Emoji length: a family emoji is 11 characters in JavaScript, but 1 to a person</b><span>Test · Web performance</span></a><a class="r" href="/blog/accessibility-checker-test/"><b>Accessibility checker test: I planted 13 problems in a patient portal. The scanner found 3.</b><span>Test · Web performance</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
