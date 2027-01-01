@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much data does Spotify use? 72 MB an hour on High</title>
+<meta name="description" content="Spotify uses 43 MB an hour on Normal, 72 MB on High and 144 MB on Very high. Per hour, day and month, with a test of the sums on real encoders.">
+<link rel="canonical" href="https://tabishapps.com/blog/how-much-data-does-spotify-use/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="How much data does Spotify use? 72 MB an hour on High, 144 MB on Very high">
+<meta property="og:description" content="Spotify streams 43 MB an hour on Normal, 72 MB on High, 144 MB on Very high and up to about 950 MB on Lossless. The sums, checked with real audio encoders.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/how-much-data-does-spotify-use/">
+<meta property="og:image" content="https://tabishapps.com/blog/how-much-data-does-spotify-use/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/how-much-data-does-spotify-use/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/how-much-data-does-spotify-use/#article", "headline": "How much data does Spotify use? 72 MB an hour on High, 144 MB on Very high", "description": "Spotify uses 43 MB an hour on Normal, 72 MB on High and 144 MB on Very high. Per hour, day and month, with a test of the sums on real encoders.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/how-much-data-does-spotify-use/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/how-much-data-does-spotify-use/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "How much data does Spotify use? 72 MB an hour on High, 144 MB on Very high", "item": "https://tabishapps.com/blog/how-much-data-does-spotify-use/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much data does Spotify use per hour?", "acceptedAnswer": {"@type": "Answer", "text": "About 43 MB an hour on Normal (96 kbit/s), 72 MB on High (160 kbit/s) and 144 MB on Very high (320 kbit/s). Low uses about 11 MB. These are ceilings worked out from Spotify's published bitrates."}}, {"@type": "Question", "name": "How much data does Spotify use per month?", "acceptedAnswer": {"@type": "Answer", "text": "One hour a day for 30 days uses about 1.3 GB on Normal, 2.2 GB on High and 4.3 GB on Very high. Listening for three hours a day triples those numbers."}}, {"@type": "Question", "name": "How much data does a 3-minute Spotify song use?", "acceptedAnswer": {"@type": "Answer", "text": "About 2.2 MB on Normal, 3.6 MB on High and 7.2 MB on Very high."}}, {"@type": "Question", "name": "Does Spotify use more data than YouTube?", "acceptedAnswer": {"@type": "Answer", "text": "Music on Spotify uses far less than video. One hour of Spotify at Very high is 144 MB, which is less than many videos use in a few minutes at HD. I did not measure YouTube."}}, {"@type": "Question", "name": "Does Spotify use data when I play downloaded songs?", "acceptedAnswer": {"@type": "Answer", "text": "No. Songs you downloaded play from the phone's storage. They use storage space set by the download quality, not mobile data."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Guide</span><span>1 January 2027</span><span>6 min read</span></div>
+  <h1>How much data does Spotify use? 72 MB an hour on High, 144 MB on Very high</h1>
+  <ul class="summary">
+    <li><b>The method:</b> I took the audio quality levels from Spotify's own support page, turned each bitrate into megabytes with one formula, and then checked the formula by encoding 10 minutes of audio on my Mac at the same bitrates.</li>
+    <li><b>The result:</b> streaming uses about 11 MB an hour on Low, 43 MB on Normal, 72 MB on High and 144 MB on Very high. Lossless can reach about 950 MB an hour before FLAC compression. Hard-to-compress audio landed within 1 to 5% of the formula; simple audio came in lower, so the formula is a safe ceiling.</li>
+    <li><b>The advice:</b> on a 5 GB mobile plan, listening one hour a day on High costs about 2.2 GB a month. Set streaming to Normal on mobile data and keep High or Very high for Wi-Fi.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: Spotify data use per hour of music. Low 11 MB, Normal 43 MB, High 72 MB, Very high 144 MB, Lossless up to about 950 MB." width="1200" height="675">
+    <figcaption>Data used by one hour of Spotify at each quality level. Bars are drawn to scale, and the Lossless bar is cut short.</figcaption>
+  </figure>
+
+  <p class="lede">Spotify does not print a "megabytes per hour" figure anywhere. It prints a bitrate for each quality level, and one line of arithmetic turns that into data. Here are the numbers, and a check that the arithmetic holds on real encoders.</p>
+
+  <h2>How much data does Spotify use per hour?</h2>
+  <p>Spotify's <a href="https://support.spotify.com/us/article/audio-quality/">audio quality page</a> lists these levels for the mobile, tablet and desktop apps (read on 1 Jan 2027). Each one is "equivalent to approximately" a bitrate:</p>
+  <table>
+    <tr><th>Quality level</th><th>Bitrate</th><th>Per minute</th><th>Per hour</th><th>Who gets it</th></tr>
+    <tr><td>Low</td><td>24 kbit/s</td><td>0.18 MB</td><td>10.8 MB</td><td>Free and Premium</td></tr>
+    <tr><td>Normal</td><td>96 kbit/s</td><td>0.72 MB</td><td>43.2 MB</td><td>Free and Premium</td></tr>
+    <tr><td>High</td><td>160 kbit/s</td><td>1.2 MB</td><td>72 MB</td><td>Free and Premium</td></tr>
+    <tr><td>Very high</td><td>320 kbit/s</td><td>2.4 MB</td><td>144 MB</td><td>Premium</td></tr>
+    <tr><td>Lossless</td><td>up to 24-bit/44.1 kHz FLAC</td><td>up to about 16 MB</td><td>up to about 950 MB</td><td>Premium</td></tr>
+  </table>
+  <p>The formula is: <b>MB per hour = kbit/s × 3,600 ÷ 8 ÷ 1,000</b>. At 160 kbit/s that is 160 × 3,600 ÷ 8 ÷ 1,000 = 72 MB. I use 1 MB = 1,000,000 bytes, the way mobile plans count data.</p>
+  <p>The Lossless row is a ceiling, not a measurement. Spotify gives no bitrate for FLAC. The uncompressed size of 24-bit, 44.1 kHz stereo sound is 2,117 kbit/s, or 953 MB an hour. FLAC makes it smaller, by an amount that depends on the music, and Spotify publishes no figure. Plan for "hundreds of MB an hour" rather than a fixed number.</p>
+
+  <h2>What about the web player, podcasts and the default setting?</h2>
+  <ul>
+    <li><b>Web player:</b> you cannot change it. Spotify Free plays AAC at 128 kbit/s (57.6 MB an hour) and Premium at 256 kbit/s (115.2 MB an hour).</li>
+    <li><b>Podcasts:</b> about 96 kbit/s, or 43.2 MB an hour, on all devices except the web player, where it is 128 kbit/s (57.6 MB). If you pick Low quality in the mobile app, podcasts drop to about 24 kbit/s.</li>
+    <li><b>Automatic:</b> the default setting. Spotify says quality "depends on your network connection", so on a weak signal it can fall to a lower level without telling you. Your real use can be lower than the table, not higher.</li>
+    <li><b>Downloads:</b> the download quality setting decides how much storage a downloaded song uses. The streaming setting decides the data. You can set them separately.</li>
+  </ul>
+
+  <h2>How much data is a song, a day and a month?</h2>
+  <p>A three-minute song, and one hour a day for 30 days:</p>
+  <table>
+    <tr><th>Level</th><th>One 3-minute song</th><th>1 hour a day, 30 days</th><th>Hours in 1 GB</th></tr>
+    <tr><td>Low (24)</td><td>0.54 MB</td><td>0.32 GB</td><td>92.6</td></tr>
+    <tr><td>Normal (96)</td><td>2.2 MB</td><td>1.3 GB</td><td>23.1</td></tr>
+    <tr><td>High (160)</td><td>3.6 MB</td><td>2.2 GB</td><td>13.9</td></tr>
+    <tr><td>Very high (320)</td><td>7.2 MB</td><td>4.3 GB</td><td>6.9</td></tr>
+  </table>
+  <p>So a 5 GB mobile plan disappears in about 35 days of one daily hour at Very high, before you count anything else on the phone. On Normal the same hour costs less than a third of that.</p>
+
+  <h2>Does the formula hold on a real encoder?</h2>
+  <p>Spotify's words are "approximately", so I checked that bitrate really turns into megabytes. I used ffmpeg on my Mac to make two 10-minute stereo test files at 44.1 kHz, and encoded each at 96, 160 and 320 kbit/s with AAC and with Vorbis (the AAC format is the one Spotify's page names for its web player; Vorbis is a second common streaming format). I then measured the file sizes and scaled them to one hour.</p>
+  <p><b>Test 1: dense noise (the worst case for a compressor).</b> Noise cannot be squeezed, so the encoder uses every bit it is given.</p>
+  <table>
+    <tr><th>Encoder and bitrate</th><th>Formula</th><th>Measured</th><th>Difference</th></tr>
+    <tr><td>AAC 96</td><td>43.2 MB</td><td>44.0 MB</td><td>+1.9%</td></tr>
+    <tr><td>AAC 160</td><td>72.0 MB</td><td>72.8 MB</td><td>+1.1%</td></tr>
+    <tr><td>AAC 320</td><td>144.0 MB</td><td>144.8 MB</td><td>+0.6%</td></tr>
+    <tr><td>Vorbis 96</td><td>43.2 MB</td><td>44.8 MB</td><td>+3.7%</td></tr>
+    <tr><td>Vorbis 160</td><td>72.0 MB</td><td>75.6 MB</td><td>+5.0%</td></tr>
+    <tr><td>Vorbis 320</td><td>144.0 MB</td><td>151.2 MB</td><td>+5.0%</td></tr>
+  </table>
+  <p><b>Test 2: simple tones (the easy case).</b> Three sine waves with a little noise, which is much easier than real music.</p>
+  <table>
+    <tr><th>Encoder and bitrate</th><th>Formula</th><th>Measured</th><th>Difference</th></tr>
+    <tr><td>AAC 96</td><td>43.2 MB</td><td>44.0 MB</td><td>+1.8%</td></tr>
+    <tr><td>AAC 160</td><td>72.0 MB</td><td>72.6 MB</td><td>+0.8%</td></tr>
+    <tr><td>AAC 320</td><td>144.0 MB</td><td>90.9 MB</td><td>−37%</td></tr>
+    <tr><td>Vorbis 96</td><td>43.2 MB</td><td>31.9 MB</td><td>−26%</td></tr>
+    <tr><td>Vorbis 160</td><td>72.0 MB</td><td>42.5 MB</td><td>−41%</td></tr>
+    <tr><td>Vorbis 320</td><td>144.0 MB</td><td>95.4 MB</td><td>−34%</td></tr>
+  </table>
+  <p>Two things follow. First, the formula is right: where the audio is hard, the files land within 5% of it. Second, it is a ceiling. Encoders that can vary their bitrate spend fewer bits on easy sound, so the same setting used up to 41% less data on my simple tones. Real music sits between these two tests, and loud, busy music sits closer to the ceiling. Use the table for planning and expect a little less.</p>
+
+  <h2>How do you use less data on Spotify?</h2>
+  <ul>
+    <li><b>Use Normal on mobile data.</b> It is 96 kbit/s, 43 MB an hour: 40% less than High. In Settings and privacy, Media Quality, you can set a different level for Wi-Fi and for cellular.</li>
+    <li><b>Download playlists on Wi-Fi.</b> A downloaded song costs no data when you play it later. It costs storage instead, set by the download quality.</li>
+    <li><b>Save Very high and Lossless for Wi-Fi.</b> On earphones or a car speaker, most people cannot hear the step from High to Very high.</li>
+    <li><b>Remember skipping.</b> Each song you skip still starts to load. I did not measure that, so I give no figure, but a playlist you skip through uses more than its playing time suggests.</li>
+  </ul>
+
+  <h2>What does this not show?</h2>
+  <ul>
+    <li><b>I did not measure the Spotify app.</b> That needs a Spotify account and a network monitor. The bitrates come from Spotify's support page, and the test shows that bitrates become megabytes as the formula says.</li>
+    <li><b>Spotify says "approximately".</b> The real stream may vary from the listed bitrate, and the encoders I used (ffmpeg's AAC and Vorbis) are not Spotify's own.</li>
+    <li><b>Overhead is missing.</b> Album art, lyrics, the home screen, ads on the Free plan and network headers add data on top of the audio. I have no figure for them.</li>
+    <li><b>Spotify can change its levels.</b> The page lists Lossless today, and the list may grow or shrink. The formula will still work if the bitrates change.</li>
+  </ul>
+  <p>AI helped write the test script; I ran it and checked the numbers myself.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>How much data does Spotify use per hour?</h3><p>About 43 MB an hour on Normal (96 kbit/s), 72 MB on High (160 kbit/s) and 144 MB on Very high (320 kbit/s). Low uses about 11 MB. These are ceilings worked out from Spotify's published bitrates.</p><h3>How much data does Spotify use per month?</h3><p>One hour a day for 30 days uses about 1.3 GB on Normal, 2.2 GB on High and 4.3 GB on Very high. Listening for three hours a day triples those numbers.</p><h3>How much data does a 3-minute Spotify song use?</h3><p>About 2.2 MB on Normal, 3.6 MB on High and 7.2 MB on Very high.</p><h3>Does Spotify use more data than YouTube?</h3><p>Music on Spotify uses far less than video. One hour of Spotify at Very high is 144 MB, which is less than many videos use in a few minutes at HD. I did not measure YouTube.</p><h3>Does Spotify use data when I play downloaded songs?</h3><p>No. Songs you downloaded play from the phone's storage. They use storage space set by the download quality, not mobile data.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>Spotify Support: <a href="https://support.spotify.com/us/article/audio-quality/">Audio quality</a> (levels, bitrates, web player and podcast quality, read on 1 Jan 2027).</li>
+    <li>FFmpeg: <a href="https://ffmpeg.org/ffmpeg-codecs.html">codec documentation</a> for the AAC and Vorbis encoders used in the test.</li>
+    <li>Earlier test on this site: <a href="/blog/mp3-vs-aac-test/">MP3 vs AAC</a>, and <a href="/blog/gmail-attachment-size-limit-test/">how large files really are in email</a>.</li>
+    <li>Test scripts and raw results: <code>run.py</code>, <code>run2.py</code> and the two <code>results</code> files, run on a Mac on 1 Jan 2027.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2027-01-01.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/accessible-date-picker-booking-calendar/"><b>Accessible date picker: I fixed a booking calendar that Tab could not reach</b><span>Test · Web performance</span></a><a class="r" href="/blog/gmail-attachment-size-limit-test/"><b>Gmail attachment size limit: a 25 MB limit fits only an 18.5 MB file</b><span>Test · Web performance</span></a><a class="r" href="/blog/hhs-accessibility-rule-small-clinics/"><b>The HHS accessibility rule for small clinics and their software suppliers</b><span>Guide · Web performance</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2027 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
