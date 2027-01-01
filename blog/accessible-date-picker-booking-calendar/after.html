@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Book a visit - Willowmere sample portal</title><link rel="stylesheet" href="style.css">
+<style>
+/* Fix 1: day buttons */
+.cal { width:calc(100% + 12px); table-layout:fixed; border-collapse:separate; border-spacing:6px; text-align:center; margin:0 -6px; }
+.cal th { font-size:13px; font-weight:600; padding:0; }
+.cal td { padding:0; }
+.cal button { width:100%; padding:10px 0; border-radius:8px; border:1px solid #6f8582; background:#fff; color:var(--ink); font:inherit; cursor:pointer; }
+.cal button:hover { border-color:var(--teal); }
+.cal button[aria-pressed="true"] { background:var(--teal); border-color:var(--teal); color:#fff; font-weight:700; }
+/* Fix 2: a focus ring that is easy to see */
+.cal button:focus-visible, .slot:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, .errsum:focus-visible, .errsum a:focus-visible { outline:3px solid #0a3f3b; outline-offset:2px; }
+.slot[aria-pressed="true"] { box-shadow:0 0 0 3px var(--deep); }
+/* Fix 3: errors in words */
+.err { color:#a52318; font-weight:600; margin:6px 0 0; }
+.err:empty { display:none; }
+.errsum { border:3px solid #a52318; border-radius:10px; padding:16px 20px; margin:18px 0 0; background:#fff; }
+.errsum[hidden] { display:none; }
+.errsum h2 { color:#a52318; margin:0 0 6px; }
+.errsum ul { margin:0; padding-left:20px; }
+.errsum a { color:#a52318; font-weight:600; }
+[aria-invalid="true"] { border:2px solid #c22b1e; }
+.status { color:#0a3f3b; font-weight:600; min-height:24px; margin:8px 0; }
+/* Fix 4: a real dialog */
+dialog { border:0; border-radius:14px; padding:28px; max-width:430px; }
+dialog::backdrop { background:rgba(6,30,28,.55); }
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo" role="note"><strong>Fictional product.</strong> Made for a sample accessibility report. This copy has the calendar, error and dialog fixes. Please do not enter real information.</div>
+<header><div class="in"><b>Willowmere Clinic Portal</b><a href="/services/healthcare-accessibility/sample-report/sample-product/sign-in.html">Sign in</a><a href="/services/healthcare-accessibility/sample-report/sample-product/book.html">Book a visit</a><a href="/services/healthcare-accessibility/sample-report/sample-product/record.html">Results and bills</a></div></header>
+<main id="main" tabindex="-1">
+<h1>Book a visit</h1>
+<p>Choose a day and time, then tell us who the visit is for.</p>
+<div class="errsum" id="errsum" role="group" aria-labelledby="errsum-h" tabindex="-1" hidden>
+ <h2 id="errsum-h"></h2>
+ <ul id="errsum-list"></ul>
+</div>
+<form id="f" novalidate>
+<div class="cols">
+ <section class="card"><h2>1. Day and time</h2>
+  <p class="hint">Visits last about 20 minutes. All times are Central Time.</p>
+  <p><strong id="month">March 2027</strong></p>
+  <table class="cal" id="days" role="grid" aria-labelledby="month">
+   <thead><tr><th scope="col" abbr="Monday">Mon</th><th scope="col" abbr="Tuesday">Tue</th><th scope="col" abbr="Wednesday">Wed</th><th scope="col" abbr="Thursday">Thu</th><th scope="col" abbr="Friday">Fri</th><th scope="col" abbr="Saturday">Sat</th><th scope="col" abbr="Sunday">Sun</th></tr></thead>
+   <tbody id="weeks"></tbody>
+  </table>
+  <p class="err" id="err-day"></p>
+  <div class="slots" id="slots" role="group" aria-label="Times"></div>
+  <p class="err" id="err-time"></p>
+ </section>
+ <section class="card"><h2>2. Patient details</h2>
+  <p class="hint">Please enter details as they appear on your insurance card.</p>
+  <div class="field"><label for="name">Full name</label><input id="name"><p class="err" id="err-name"></p></div>
+  <div class="field"><label for="dob">Date of birth (MM/DD/YYYY)</label><input id="dob"><p class="err" id="err-dob"></p></div>
+  <div class="field"><label for="phone">Mobile number</label><input id="phone"><p class="err" id="err-phone"></p></div>
+  <div class="field"><label for="ins">Insurance member ID</label><input id="ins"><p class="err" id="err-ins"></p></div>
+  <div class="field"><label for="why">Reason for visit</label><select id="why"><option>New problem</option><option>Follow-up</option><option>Vaccination</option></select></div>
+  <div class="status" id="msg" role="status"></div>
+  <button class="btn" id="review">Review booking</button>
+ </section>
+</div>
+</form>
+</main>
+<dialog id="dlg" aria-labelledby="dlg-h" aria-describedby="sum">
+ <h2 id="dlg-h">Confirm your visit</h2>
+ <p id="sum"></p>
+ <button class="btn" id="yes">Confirm booking</button> <button class="btn alt" id="no">Go back</button>
+</dialog>
+<script>
+const $ = i => document.getElementById(i);
+let day = 0, time = '';
+const NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const longDate = d => NAMES[(d - 1) % 7] + ', March ' + d + ', 2027';   // 1 March 2027 is a Monday
+
+// ---- Fix 1: real buttons in a grid, one tab stop, arrow keys ----
+const dayBtns = [];
+for (let w = 0; w < 2; w++) {
+  const tr = document.createElement('tr');
+  for (let c = 0; c < 7; c++) {
+    const d = w * 7 + c + 1, td = document.createElement('td'), b = document.createElement('button');
+    td.setAttribute('role', 'gridcell');
+    b.type = 'button';
+    b.textContent = d;
+    b.setAttribute('aria-label', longDate(d));
+    b.setAttribute('aria-pressed', 'false');
+    b.tabIndex = d === 1 ? 0 : -1;             // roving tabindex: only one day is a tab stop
+    b.onclick = () => pickDay(d);
+    dayBtns.push(b); td.append(b); tr.append(td);
+  }
+  $('weeks').append(tr);
+}
+function moveTo(i) {                            // i is 0 to 13
+  dayBtns.forEach((b, n) => b.tabIndex = n === i ? 0 : -1);
+  dayBtns[i].focus();
+}
+$('days').addEventListener('keydown', e => {
+  const i = dayBtns.indexOf(document.activeElement);
+  if (i < 0) return;
+  const row = Math.floor(i / 7) * 7;
+  const to = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + 7, ArrowUp: i - 7, Home: row, End: row + 6 }[e.key];
+  if (to === undefined) return;
+  e.preventDefault();                           // stop the page from scrolling
+  if (to >= 0 && to < dayBtns.length) moveTo(to);
+});
+function pickDay(d) {
+  day = d; time = '';
+  dayBtns.forEach((b, n) => { b.setAttribute('aria-pressed', n === d - 1); b.tabIndex = n === d - 1 ? 0 : -1; });
+  clearError('day');
+  showSlots();
+}
+function showSlots() {
+  const box = $('slots');
+  box.innerHTML = '';
+  box.setAttribute('aria-label', 'Times on ' + longDate(day));
+  ['9:00', '9:20', '9:40', '10:00', '10:20', '10:40'].forEach((t, i) => {
+    const full = i % 3 == 1, b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'slot' + (full ? ' full' : '');
+    b.textContent = full ? t + ' full' : t;      // a word, not only a color
+    if (full) b.setAttribute('aria-disabled', 'true');
+    else b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => {
+      if (full) return;
+      box.querySelectorAll('[aria-pressed]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', 'true');
+      time = t;
+      clearError('time');
+    };
+    box.append(b);
+  });
+}
+
+// ---- Fix 3: errors in words, tied to their fields, with a summary that takes focus ----
+const RULES = [
+  { id: 'day',   test: () => day,   text: 'Choose a day for your visit.',            target: () => dayBtns.find(b => b.tabIndex === 0), owner: () => $('days') },
+  { id: 'time',  test: () => !day || time, text: 'Choose a time for your visit.',    target: () => $('slots').querySelector('button:not([aria-disabled])'), owner: () => $('slots') },
+  { id: 'name',  test: () => $('name').value.trim(),  text: 'Enter your full name.' },
+  { id: 'dob',   test: () => $('dob').value.trim(),   text: 'Enter your date of birth, for example 04/27/1980.' },
+  { id: 'phone', test: () => $('phone').value.trim(), text: 'Enter your mobile number.' },
+  { id: 'ins',   test: () => $('ins').value.trim(),   text: 'Enter your insurance member ID. It is on the front of your card.' },
+];
+function clearError(id) {
+  $('err-' + id).textContent = '';
+  const el = RULES.find(r => r.id === id).owner?.() || $(id);
+  el.removeAttribute('aria-describedby');
+  el.removeAttribute('aria-invalid');
+}
+$('f').onsubmit = e => {
+  e.preventDefault();
+  $('msg').textContent = '';
+  const bad = RULES.filter(r => !r.test());
+  RULES.forEach(r => clearError(r.id));
+  bad.forEach(r => {
+    $('err-' + r.id).textContent = r.text;
+    const el = r.owner ? r.owner() : $(r.id);
+    el.setAttribute('aria-describedby', 'err-' + r.id);
+    if (!r.owner) el.setAttribute('aria-invalid', 'true');   // aria-invalid is for form fields, not for a grid
+  });
+  const sum = $('errsum'), list = $('errsum-list');
+  list.innerHTML = '';
+  sum.hidden = !bad.length;
+  if (bad.length) {
+    $('errsum-h').textContent = bad.length === 1 ? 'There is 1 problem with your booking' : 'There are ' + bad.length + ' problems with your booking';
+    bad.forEach(r => {
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + (r.owner ? r.owner().id : r.id);
+      a.textContent = r.text;
+      a.onclick = ev => { ev.preventDefault(); (r.target ? r.target() : $(r.id)).focus(); };
+      li.append(a); list.append(li);
+    });
+    sum.focus();                                 // the summary is the next thing a screen reader reads
+    return;
+  }
+  // ---- Fix 4: a real dialog ----
+  $('sum').textContent = longDate(day) + ' at ' + time + ' for ' + $('name').value;
+  $('dlg').showModal();                          // focus moves in, Tab stays in, Escape closes, focus goes back
+};
+$('no').onclick = () => $('dlg').close();
+$('yes').onclick = () => { $('dlg').close(); $('msg').textContent = 'Your visit is booked for ' + longDate(day) + ' at ' + time + '.'; };
+</script></body></html>

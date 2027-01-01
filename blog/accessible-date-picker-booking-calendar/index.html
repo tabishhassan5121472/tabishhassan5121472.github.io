@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessible date picker: a booking calendar, fixed and tested</title>
+<meta name="description" content="Accessible date picker how-to: Tab reached 0 of 14 days on a booking calendar. After four fixes it reached all 14. The code, the errors and the test.">
+<link rel="canonical" href="https://tabishapps.com/blog/accessible-date-picker-booking-calendar/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="Accessible date picker: I fixed a booking calendar that Tab could not reach">
+<meta property="og:description" content="Real buttons, one tab stop, arrow keys, errors in words and a real dialog. Before and after numbers from the same scripted keyboard test. No screen reader test by a person.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/accessible-date-picker-booking-calendar/">
+<meta property="og:image" content="https://tabishapps.com/blog/accessible-date-picker-booking-calendar/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/accessible-date-picker-booking-calendar/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto;font-size:14px;line-height:1.5;background:var(--bone-2,#eceae2);padding:14px 16px;border-radius:8px}.article pre code{padding:0;background:none;font-size:1em;font-variant-ligatures:none}.article h3{margin-top:28px}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/accessible-date-picker-booking-calendar/#article", "headline": "Accessible date picker: I fixed a booking calendar that Tab could not reach", "description": "Accessible date picker how-to: Tab reached 0 of 14 days on a booking calendar. After four fixes it reached all 14. The code, the errors and the test.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/accessible-date-picker-booking-calendar/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/accessible-date-picker-booking-calendar/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Accessible date picker: I fixed a booking calendar that Tab could not reach", "item": "https://tabishapps.com/blog/accessible-date-picker-booking-calendar/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What makes a date picker accessible?", "acceptedAnswer": {"@type": "Answer", "text": "Every day can be reached and chosen with the keyboard, has a name a screen reader can read, and shows a visible focus ring. The chosen day is marked in code, not only by color. In this test that took real buttons, a grid with one tab stop, and arrow keys."}}, {"@type": "Question", "name": "Should an accessible date picker use arrow keys or Tab?", "acceptedAnswer": {"@type": "Answer", "text": "Both. Tab enters and leaves the calendar in one press. Arrow keys move between days inside it. The W3C grid pattern describes this. Without it, a 31 day month costs a keyboard user 31 Tab presses."}}, {"@type": "Question", "name": "Is a plain text field better than an accessible date picker?", "acceptedAnswer": {"@type": "Answer", "text": "Often, yes. For a date the person already knows, such as a date of birth, a text field with a clear format is simpler for everyone. A calendar earns its place when people need to see which days are free, as on a booking page."}}, {"@type": "Question", "name": "Do I need aria-live for form errors?", "acceptedAnswer": {"@type": "Answer", "text": "Not if you move focus. Here the summary receives focus after a failed send, so a screen reader reads it next. Use role=\"status\" or role=\"alert\" for messages that appear while focus stays where it is."}}, {"@type": "Question", "name": "Does the dialog element trap focus on its own?", "acceptedAnswer": {"@type": "Answer", "text": "When opened with showModal() , yes, in this test. Chrome moved focus inside, kept Tab away from the page behind, closed on Escape and returned focus. Opening it with show() or the open attribute does not do this."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Test</span><span>1 January 2027</span><span>9 min read</span></div>
+  <h1>Accessible date picker: I fixed a booking calendar that Tab could not reach</h1>
+  <ul class="summary">
+    <li><b>The test:</b> I took a booking page whose calendar cannot be used without a mouse, wrote a fixed copy, and ran the same scripted keyboard test and axe-core scan on both.</li>
+    <li><b>The result:</b> before, Tab reached 0 of 14 days and an empty form gave 1 vague message. After, all 14 days are one tab stop with arrow keys, the form names 5 problems in words, and Escape closes the confirmation window.</li>
+    <li><b>The advice:</b> use real buttons, one tab stop for the grid, error text tied to each field, and the <code>dialog</code> element. Then test with the keyboard, because the scanner reported the same findings on both pages.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: before and after numbers for the booking calendar. Days reachable by keyboard 0 of 14, then 14 of 14. Error messages 1, then 5. Escape closes the window: no, then yes. axe-core findings on load: the same on both pages." width="1200" height="675">
+    <figcaption>The same scripted test on both pages. Every number comes from the saved output.</figcaption>
+  </figure>
+
+  <p class="lede"><b>The short answer.</b> An accessible date picker needs four things. Each day is a real <code>button</code> with a full name such as "Monday, March 1, 2027". The grid takes one Tab press, and arrow keys move inside it. A mistake is named in words next to its field, and a summary of all mistakes receives focus. The confirmation window is a <code>dialog</code> opened with <code>showModal()</code>. I made these changes to a broken booking page and tested both copies. The numbers and the code are below.</p>
+  <p><b>Read this first.</b> The page is made up, and the keyboard checks were run by a script in Chrome. No person has tested either copy with a screen reader. I say more about these limits near the end.</p>
+
+  <h2>What was wrong with the booking page?</h2>
+  <p>The starting page is the "Book a visit" page of a fictional patient portal. It comes from a <a href="/services/healthcare-accessibility/sample-report/">sample accessibility report</a>, where it was built with problems on purpose. In my <a href="/blog/accessibility-checker-test/">accessibility checker test</a>, an automated scan missed all three problems that this article fixes:</p>
+  <ul>
+    <li><b>The calendar.</b> Each of the 14 days is a <code>div</code> with a click handler. Tab skips all of them.</li>
+    <li><b>The errors.</b> Send the form with answers missing and you get one line: "Please fix the highlighted fields." Nothing names a field, and the missing day is not mentioned.</li>
+    <li><b>The confirmation window.</b> It is a styled <code>div</code>. Focus stays on the button behind it, and Escape does nothing.</li>
+  </ul>
+  <p>Booking pages matter more than most. If a patient cannot choose a day, nothing else on the page can help them. For clinics in the United States there is also a deadline, which I explain in the <a href="/blog/hhs-accessibility-rule-small-clinics/">HHS accessibility rule guide</a>.</p>
+
+  <h2>How did I test it?</h2>
+  <ul>
+    <li><b>Two pages.</b> <code>before.html</code> is an unchanged copy of the sample page. <code>after.html</code> is my fixed copy. You can open the <a href="after.html">fixed page</a> and try it with your own keyboard.</li>
+    <li><b>One script.</b> It drives headless Chrome 159 with Puppeteer. It presses Tab 24 times from the top and records every stop. It presses arrow keys, Home and End in the calendar. It sends the form empty and records the messages and attributes. It fills the form, opens the confirmation window, presses Tab 6 times and then Escape.</li>
+    <li><b>One scanner.</b> axe-core 4.14.1 with default rules, run three times per page: as the page loads, with the errors showing, and with the window open.</li>
+    <li><b>Rules set first.</b> A pass means: a day takes focus from Tab, arrow keys never leave the grid, each empty field has its own message, and Escape closes the window with focus back on the button that opened it.</li>
+  </ul>
+  <p>I wrote the fixed page and the test script with an AI assistant's help. Every number in this article comes from the JSON file the script saved on 1 January 2027.</p>
+
+  <h2>What changed, before and after?</h2>
+  <table>
+    <thead><tr><th>Check</th><th>Before</th><th>After</th></tr></thead>
+    <tbody>
+      <tr><td>Days that Tab or arrow keys can reach</td><td>0 of 14</td><td>14 of 14</td></tr>
+      <tr><td>Tab stops in one pass of the page</td><td>10</td><td>11 (the 14 days are 1 stop)</td></tr>
+      <tr><td>Name of a day for a screen reader</td><td>none, the day is plain text</td><td>"Monday, March 1, 2027", button</td></tr>
+      <tr><td>Arrow, Home and End presses that stayed in the grid</td><td>not possible</td><td>10 of 10</td></tr>
+      <tr><td>Focus ring on a day</td><td>never shown</td><td>3 px solid, dark green</td></tr>
+      <tr><td>Messages after sending the form empty</td><td>1</td><td>5, plus a summary</td></tr>
+      <tr><td>Fields marked <code>aria-invalid</code></td><td>0 of 4</td><td>4 of 4</td></tr>
+      <tr><td>Missing day mentioned</td><td>no</td><td>yes</td></tr>
+      <tr><td>Focus after sending</td><td>stays on the button</td><td>moves to the summary</td></tr>
+      <tr><td>Window has a dialog role and a name</td><td>no</td><td>yes, "Confirm your visit"</td></tr>
+      <tr><td>Focus when the window opens</td><td>"Review booking", behind it</td><td>"Confirm booking", inside it</td></tr>
+      <tr><td>Tab stops on the page behind, in 6 presses</td><td>4</td><td>0</td></tr>
+      <tr><td>Escape closes the window</td><td>no</td><td>yes, focus returns to "Review booking"</td></tr>
+      <tr><td>axe-core findings as the page loads</td><td>2 (faint text, notice bar)</td><td>the same 2</td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <img src="focus.jpg" alt="Two screenshots of the calendar side by side. Before: no day has focus. After: day 1 has a thick dark focus ring." width="1400" height="524" loading="lazy">
+    <figcaption>Before, going back with Shift+Tab from "Full name" jumps over the calendar to the menu. After, Tab lands on a day and shows a 3 pixel ring.</figcaption>
+  </figure>
+
+  <h2>How do you make an accessible date picker work with the keyboard?</h2>
+  <p>Start with the element. A <code>div</code> cannot take focus and has no role, so the browser tells a screen reader nothing about it. A <code>button</code> takes focus, answers Enter and Space, and announces itself. Put the buttons in a table so the weekday columns are real, and give the table <code>role="grid"</code>.</p>
+<pre><code>&lt;table role="grid" aria-labelledby="month"&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th scope="col" abbr="Monday"&gt;Mon&lt;/th&gt; ... &lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;
+    &lt;td role="gridcell"&gt;
+      &lt;button type="button" tabindex="0" aria-pressed="false"
+              aria-label="Monday, March 1, 2027"&gt;1&lt;/button&gt;
+    &lt;/td&gt;
+    &lt;!-- the other 13 days have tabindex="-1" --&gt;
+  &lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+  <p>The label matters. A bare "1" tells a listener very little. "Monday, March 1, 2027" tells them the weekday, the month and the year in one go. <code>aria-pressed</code> says which day is chosen, so the choice does not depend on the green fill.</p>
+  <p>Fourteen buttons would mean fourteen Tab presses to get past the calendar. The W3C grid pattern asks for one: only one element in the grid is in the Tab order, and arrow keys do the rest. This is called a roving tabindex.</p>
+<pre><code>function moveTo(i) {                 // i is 0 to 13
+  days.forEach((b, n) =&gt; b.tabIndex = n === i ? 0 : -1)
+  days[i].focus()
+}
+grid.addEventListener('keydown', e =&gt; {
+  const i = days.indexOf(document.activeElement)
+  const row = Math.floor(i / 7) * 7
+  const to = { ArrowRight: i + 1, ArrowLeft: i - 1,
+               ArrowDown: i + 7, ArrowUp: i - 7,
+               Home: row, End: row + 6 }[e.key]
+  if (to === undefined) return
+  e.preventDefault()                 // stop the page from scrolling
+  if (to &gt;= 0 &amp;&amp; to &lt; days.length) moveTo(to)
+})</code></pre>
+  <p>In the test, Tab landed on March 1. Right, Right, Down, Left and Up went to March 2, 3, 10, 9 and 2. End went to Sunday March 7 and Home back to Monday March 1. Left on the first day and Down on the last row stayed put. Enter on March 8 set <code>aria-pressed="true"</code> and showed 6 times. One more Tab left the grid for the first time, and Shift+Tab came back to March 8, not to March 1.</p>
+  <p>The focus ring is three lines of CSS. Use <code>:focus-visible</code> so the ring shows for keyboard users and not on every mouse click.</p>
+<pre><code>.cal button:focus-visible {
+  outline: 3px solid #0a3f3b;
+  outline-offset: 2px;
+}</code></pre>
+
+  <h2>How should form errors be announced?</h2>
+  <p>Each message has three jobs. It says what is wrong in words. It sits next to its field. And it is tied to the field in code, so a screen reader reads it when the field gets focus.</p>
+<pre><code>&lt;label for="dob"&gt;Date of birth (MM/DD/YYYY)&lt;/label&gt;
+&lt;input id="dob" aria-invalid="true" aria-describedby="err-dob"&gt;
+&lt;p class="err" id="err-dob"&gt;Enter your date of birth, for example 04/27/1980.&lt;/p&gt;</code></pre>
+  <p>Where the fix is known, the message gives it: a date format, or where the member ID is printed. The calendar gets a message too: "Choose a day for your visit." I tied it to the grid with <code>aria-describedby</code>. I did not put <code>aria-invalid</code> on the grid, because that attribute is meant for form fields.</p>
+  <p>Then the summary. After a failed send, a sighted person sees red text at once. A screen reader user hears nothing unless focus moves or a live region speaks. I moved focus to a summary box at the top of the form.</p>
+<pre><code>&lt;div id="errsum" role="group" aria-labelledby="errsum-h" tabindex="-1" hidden&gt;
+  &lt;h2 id="errsum-h"&gt;There are 5 problems with your booking&lt;/h2&gt;
+  &lt;ul&gt;&lt;li&gt;&lt;a href="#dob"&gt;Enter your date of birth, ...&lt;/a&gt;&lt;/li&gt; ... &lt;/ul&gt;
+&lt;/div&gt;
+
+// after checking the form
+summary.hidden = false
+summary.focus()</code></pre>
+  <p>Each line in the summary is a link that moves focus to its field. In the test, the first link, "Choose a day for your visit.", put focus on March 1 in the calendar.</p>
+  <p>One message does not take focus: "Your visit is booked for Tuesday, March 9, 2027 at 9:00." It is good news, and the person should stay where they are. That element has <code>role="status"</code>, which asks a screen reader to read it when it changes.</p>
+
+  <figure>
+    <img src="errors.jpg" alt="Two screenshots side by side. Before: four boxes with red borders and one line, Please fix the highlighted fields. After: a summary box listing 5 problems, and a message in words under the calendar and under each field." width="1400" height="744" loading="lazy">
+    <figcaption>The same empty form. Before, 1 message and red borders. After, 5 messages in words and a summary that has focus.</figcaption>
+  </figure>
+
+  <h3>The surprise: my first fix made the scanner report more</h3>
+  <p>My first version kept the placeholder text as the only field names. Once I added <code>aria-describedby</code>, axe-core reported a new finding, <code>label-title-only</code>, on all 4 fields. The fields had lacked a visible label the whole time. The scanner only noticed once the error text was attached. So I added real <code>label</code> elements and the finding went away. Both outputs are saved.</p>
+
+  <h2>How do you make the confirmation window a real dialog?</h2>
+  <p>Use the <code>dialog</code> element and open it with <code>showModal()</code>. The browser then does the hard parts for you.</p>
+<pre><code>&lt;dialog id="dlg" aria-labelledby="dlg-h" aria-describedby="sum"&gt;
+  &lt;h2 id="dlg-h"&gt;Confirm your visit&lt;/h2&gt;
+  &lt;p id="sum"&gt;&lt;/p&gt;
+  &lt;button id="yes"&gt;Confirm booking&lt;/button&gt;
+  &lt;button id="no"&gt;Go back&lt;/button&gt;
+&lt;/dialog&gt;
+
+dlg.showModal()                      // to open
+no.onclick = () =&gt; dlg.close()       // to close</code></pre>
+  <p>I wrote no code for focus or for Escape. In the test, Chrome exposed a dialog named "Confirm your visit" and marked it as modal. Focus moved to "Confirm booking". Six Tab presses touched nothing on the page behind. Escape closed the window and focus went back to "Review booking".</p>
+  <p>One detail to know. In those six presses, focus went around the two buttons, and once it rested on the document itself. In a normal Chrome window, that step is the browser's own toolbar. The page behind stays out of reach either way.</p>
+  <p>If you must support a very old browser, the W3C dialog pattern lists what to build by hand: <code>role="dialog"</code>, <code>aria-modal="true"</code>, focus moved in, Tab kept in, Escape to close, and focus returned.</p>
+
+  <figure>
+    <img src="dialog.jpg" alt="Screenshot of the fixed booking page with the Confirm your visit window open. The focus ring is on the Confirm booking button inside the window." width="1400" height="1145" loading="lazy">
+    <figcaption>After: the window opens with focus inside it, on "Confirm booking".</figcaption>
+  </figure>
+
+  <h2>What did the automated scan say?</h2>
+  <p>Almost nothing changed, and that is the point. As the page loads, axe-core reported the same two findings on both copies: faint help text in 2 places, and the sample's yellow notice bar. I left both alone on purpose, so the comparison stays clean. Passed rules went from 32 to 45, because the fixed page has more for the rules to check.</p>
+  <p>With the window open, the old page had 2 findings and the fixed page had none. Part of that is the modal itself: the page behind is inert, so the scan skips it. But the scan never said "this calendar cannot be used" about the old page, in any of its three runs. A scan reads code. It does not press Tab.</p>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>No screen reader test by a person.</b> The names and roles come from what Chrome exposes to assistive technology. Nobody has listened to either page with VoiceOver, NVDA or JAWS. Screen readers differ in how they handle <code>role="grid"</code>, so this needs a real check.</li>
+    <li><b>A made-up page.</b> One month, 14 days, no closed days, no "next month" button. A real calendar needs Page Up and Page Down, unavailable days and dates in the past.</li>
+    <li><b>Scripted key presses.</b> A script presses keys exactly. It does not get lost, zoom in, or use voice control or a switch.</li>
+    <li><b>One browser.</b> Headless Chrome 159 on macOS. I did not test Safari, Firefox or a phone.</li>
+    <li><b>Problems I left alone.</b> The faint help text is still there, and the fields still have no autofill hints. I did add the word "full" to full time slots, which used to differ by color only.</li>
+    <li><b>Not a claim about WCAG as a whole.</b> The fixes aim at five success criteria. Passing these checks does not show that a page meets all of WCAG 2.1.</li>
+  </ul>
+
+  <h2>A short checklist</h2>
+  <ul>
+    <li>Every day is a <code>button</code>, with a label that includes weekday, month and year.</li>
+    <li>The chosen day has <code>aria-pressed="true"</code>, not only a color.</li>
+    <li>The grid is one tab stop. Arrow keys, Home and End move inside it.</li>
+    <li>Focus is always visible, with a ring of at least 2 pixels.</li>
+    <li>Every field has a visible <code>label</code>. A placeholder is not a label.</li>
+    <li>Every error is text, next to its field, linked with <code>aria-describedby</code>, with <code>aria-invalid="true"</code> on the field.</li>
+    <li>After a failed send, focus moves to a summary that links to each problem.</li>
+    <li>Good news uses <code>role="status"</code> and does not move focus.</li>
+    <li>Pop-up windows use <code>dialog</code> and <code>showModal()</code>.</li>
+    <li>Do the whole task once with the mouse unplugged.</li>
+  </ul>
+
+  <p><b>A note on why I ran this.</b> I do this kind of testing as paid work, and the sample portal was built for that. The details are on my <a href="/services/healthcare-accessibility/">accessibility audit page for healthcare software</a>.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>What makes a date picker accessible?</h3><p>Every day can be reached and chosen with the keyboard, has a name a screen reader can read, and shows a visible focus ring. The chosen day is marked in code, not only by color. In this test that took real buttons, a grid with one tab stop, and arrow keys.</p><h3>Should an accessible date picker use arrow keys or Tab?</h3><p>Both. Tab enters and leaves the calendar in one press. Arrow keys move between days inside it. The W3C grid pattern describes this. Without it, a 31 day month costs a keyboard user 31 Tab presses.</p><h3>Is a plain text field better than an accessible date picker?</h3><p>Often, yes. For a date the person already knows, such as a date of birth, a text field with a clear format is simpler for everyone. A calendar earns its place when people need to see which days are free, as on a booking page.</p><h3>Do I need aria-live for form errors?</h3><p>Not if you move focus. Here the summary receives focus after a failed send, so a screen reader reads it next. Use <code>role="status"</code> or <code>role="alert"</code> for messages that appear while focus stays where it is.</p><h3>Does the dialog element trap focus on its own?</h3><p>When opened with <code>showModal()</code>, yes, in this test. Chrome moved focus inside, kept Tab away from the page behind, closed on Escape and returned focus. Opening it with <code>show()</code> or the <code>open</code> attribute does not do this.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>W3C ARIA Authoring Practices Guide: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/grid/">Grid pattern</a>, <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/">Dialog (Modal) pattern</a> and the <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/">Date Picker Dialog example</a>.</li>
+    <li>WCAG 2.1, Understanding pages: <a href="https://www.w3.org/WAI/WCAG21/Understanding/keyboard.html">2.1.1 Keyboard</a>, <a href="https://www.w3.org/WAI/WCAG21/Understanding/focus-visible.html">2.4.7 Focus Visible</a>, <a href="https://www.w3.org/WAI/WCAG21/Understanding/error-identification.html">3.3.1 Error Identification</a>, <a href="https://www.w3.org/WAI/WCAG21/Understanding/error-suggestion.html">3.3.3 Error Suggestion</a> and <a href="https://www.w3.org/WAI/WCAG21/Understanding/status-messages.html">4.1.3 Status Messages</a>.</li>
+    <li>MDN: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog">the dialog element</a>. Deque: <a href="https://dequeuniversity.com/rules/axe/4.11/label-title-only">the label-title-only rule</a>.</li>
+    <li>This test: the starting page is from the <a href="/services/healthcare-accessibility/sample-report/">sample report</a>. The <a href="after.html">fixed page</a> is online. The script output (tab stops, key presses, messages, attributes and axe-core results for both pages) was saved as JSON on 1 Jan 2027.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2027-01-01.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/gmail-attachment-size-limit-test/"><b>Gmail attachment size limit: a 25 MB limit fits only an 18.5 MB file</b><span>Test · Web performance</span></a><a class="r" href="/blog/hhs-accessibility-rule-small-clinics/"><b>The HHS accessibility rule for small clinics and their software suppliers</b><span>Guide · Web performance</span></a><a class="r" href="/blog/qr-code-colors-test/"><b>QR code colors test: 13 of 17 colour pairs scanned fine. Red on green did not</b><span>Test · Web performance</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
