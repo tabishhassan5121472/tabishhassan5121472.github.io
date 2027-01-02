@@ -49,6 +49,7 @@ CLUSTER = {
     "social-security-double-payment-explanation": "trending",
     "power-grid-emergency": "trending",
     "iphone-update-ios-27-3-1": "trending",
+    "usps-2027-updates": "trending",
     "add-subtitles-to-video-offline-mac": "local-ai", "local-llm-macbook-long-context": "local-ai",
     "small-business-website-cost": "business", "how-long-to-build-an-app": "business", "how-much-does-a-mobile-app-cost": "business", "how-much-does-it-cost-to-keep-a-website-running": "business", "how-much-does-an-ecommerce-website-cost": "business", "how-much-does-it-cost-to-maintain-an-app": "business",
 }
